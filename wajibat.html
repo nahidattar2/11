@@ -131,7 +131,7 @@ function render(){
     const list = raw.filter(n=>fl.includes(n.trim())).concat(raw.filter(n=>!fl.includes(n.trim())));
     const all = list.length >= TOTAL[k];
     const notDone = Math.max(0, TOTAL[k] - list.length);
-    h += `<section class="col"><h2>${CLASS_NAME[k]} <span class="cnt">(${toAr(TOTAL[k])})</span></h2>
+    h += `<section class="col"><h2>${CLASS_NAME[k]} <span class="cnt">(${toAr(TOTAL[k])} طالبة)</span></h2>
       <div class="pbar" title="اضغطي على جزء الدرجة الكاملة لعرض أصحابها فقط">
         ${fl.length?`<div class="seg sf${onlyFull?" on":""}" id="segfull" style="flex:${fl.length}"><b>${toAr(fl.length)}</b>الدرجة الكاملة</div>`:""}
         ${list.length-fl.length?`<div class="seg sp" style="flex:${list.length-fl.length}"><b>${toAr(list.length-fl.length)}</b>حلّت الواجب</div>`:""}
