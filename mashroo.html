@@ -27,7 +27,7 @@ main{flex:1;display:flex;flex-direction:column;padding:4px 16px 16px;min-height:
 .seg{min-width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px;font-weight:800;font-size:clamp(.75rem,1.8vw,1.1rem);line-height:1.2;text-align:center}
 .seg b{font-size:1.4em}
 .seg.s1{background:linear-gradient(135deg,#8f63d6,#5b2fb0);color:#fff}
-.seg.s2{background:linear-gradient(135deg,#f7c6e2,#e58fbf);color:#6b1f55}
+.seg.s2{background:linear-gradient(135deg,#fdeef7,#f8d6ea);color:#7a2f78}
 .seg.s3{background:#ece8f2;color:#7b7290}
 .pcap{text-align:center;color:var(--mut);font-weight:800;font-size:.9rem;margin:0 0 12px}
 .names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start}
@@ -38,14 +38,15 @@ main{flex:1;display:flex;flex-direction:column;padding:4px 16px 16px;min-height:
 .empty{margin:auto;text-align:center;color:var(--mut);font-size:1.3rem;font-weight:800;padding:20px}
 .upd{text-align:center;color:var(--mut);font-size:.8rem;margin-top:6px}
 .back{position:fixed;bottom:10px;left:10px;font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--mut);text-decoration:none}
-.n{text-align:center;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center}
+.n{text-align:center;overflow:hidden;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.cnt{color:var(--mut);font-size:.8em}
 .col{overflow:hidden}
-@media(max-width:700px){.names{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.n{padding:6px 4px!important;border-radius:10px;white-space:normal!important;text-overflow:clip!important;line-height:1.25}header{padding:10px 10px 4px}main{padding:4px 8px 8px}.banner,.thanks{padding:10px}.back{display:none}}
+@media(max-width:700px){.names{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.n{padding:6px 4px!important;border-radius:10px}header{padding:10px 10px 4px}main{padding:4px 8px 8px}.banner,.thanks{padding:10px}.back{display:none}}
 </style>
 </head>
 <body>
 <header><h1>💻 مشروع الرياضيات · برمجة قانونَي الميل والمسافة بلغة بايثون</h1></header>
-<div class="bar"><div class="tg"><button id="vdone">المنجزات</button><button id="vnot">غير المنجزات</button></div><div id="cls" style="display:flex;gap:6px"></div></div>
+<div class="bar"><div id="cls" style="display:flex;gap:6px"></div></div>
 <main id="main"></main>
 <a class="back" href="links.html">↩ لوحة التقويم</a>
 <script>
@@ -59,34 +60,38 @@ const STATUS = {"101": {"تاله عتاب السيامي": "folder", "ريما 
 const CLASS_NAME = {"101":"أولى ١","102":"أولى ٢","103":"أولى ٣"};
 const short = n => { const p = n.trim().split(/\s+/); return p.length>1 ? p[0]+" "+p[p.length-1] : p[0]; };
 const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
-const q = new URLSearchParams(location.search);
-let view = q.get("v")==="not" ? "not" : "done", cls = "101";
+let cls = "101";
 function draw(){
-  document.getElementById("vdone").className = view==="done"?"on":"";
-  document.getElementById("vnot").className = view==="not"?"on":"";
-  document.getElementById("vdone").onclick=()=>{view="done";draw();};
-  document.getElementById("vnot").onclick=()=>{view="not";draw();};
   const c=document.getElementById("cls"); c.innerHTML="";
   ["101","102","103"].forEach(k=>{const b=document.createElement("button");b.className="cb"+(k===cls?" on":"");b.textContent=CLASS_NAME[k];b.onclick=()=>{cls=k;draw();};c.appendChild(b);});
   const st=STATUS[cls]||{}, all=ROSTER[cls];
   const ok=all.filter(n=>st[n]==="ok"), fix=all.filter(n=>st[n]==="fix"), fo=all.filter(n=>st[n]==="folder"), no=all.filter(n=>!st[n]);
-  const msg = view==="done" ? "مبدعات البرمجة… شكرًا لإنجازكنّ المميّز 💜" : "ما زال أمامكنّ الوقت… ننتظر مشاريعكنّ المبدعة 🚀";
+  const msg = "مبدعات البرمجة… شكرًا لإنجازكنّ المميّز 💜";
   let h=`<div class="banner"><div class="t">${msg}</div><div class="h">${STEP}</div></div>`;
-  h+=`<section class="col"><h2>${CLASS_NAME[cls]}</h2><div class="pbar">`
+  h+=`<section class="col"><h2>${CLASS_NAME[cls]} <span class="cnt">(${toAr(all.length)})</span></h2><div class="pbar">`
     +(ok.length?`<div class="seg s1" style="flex:${ok.length}"><b>${toAr(ok.length)}</b>البرنامج صحيح</div>`:"")
     +(fix.length?`<div class="seg s2" style="flex:${fix.length}"><b>${toAr(fix.length)}</b>يحتاج تعديلًا</div>`:"")
     +(fo.length?`<div class="seg s1" style="flex:${fo.length}"><b>${toAr(fo.length)}</b>أنشأت مجلدها</div>`:"")
     +(no.length?`<div class="seg s3" style="flex:${no.length}"><b>${toAr(no.length)}</b>لم تُنجز بعد</div>`:"")
-    +`</div><div class="pcap">أنجزت ${toAr(ok.length+fix.length+fo.length)} من ${toAr(all.length)}</div><div class="names">`;
-  const list = view==="done" ? ok.map(n=>[n,"ok"]).concat(fix.map(n=>[n,"fix"]),fo.map(n=>[n,"ok"])) : no.map(n=>[n,"no"]);
-  h += list.length ? list.map(([n,c])=>`<span class="n ${c}">${short(n)}</span>`).join("") : `<div class="empty">${view==="done"?"لم تُنشئ أي طالبة مجلدها بعد في هذه الشعبة":"🎉 كل طالبات الشعبة أنجزن المشروع!"}</div>`;
+    +`</div><div class="names">`;
+  const list = ok.map(n=>[n,"ok"]).concat(fo.map(n=>[n,"ok"]),fix.map(n=>[n,"fix"]));
+  h += list.length ? list.map(([n,c])=>`<span class="n ${c}">${short(n)}</span>`).join("") : `<div class="empty">لم تُنشئ أي طالبة مجلدها بعد في هذه الشعبة</div>`;
   h += `</div></section><div class="upd">آخر تحديث: ${UPDATED}</div>`;
   document.getElementById("main").innerHTML=h; fit();
 }
 function fit(){
-  let fs = window.innerWidth<700 ? 1.6 : 3.0; const set=()=>document.querySelectorAll(".n").forEach(e=>e.style.setProperty("--fs",fs+"rem")); set();
-  const over=()=>document.documentElement.scrollHeight>window.innerHeight+2||[...document.querySelectorAll(".col")].some(c=>c.scrollHeight>c.clientHeight+1)||[...document.querySelectorAll(".n")].some(e=>e.scrollWidth>e.clientWidth+1);
-  let g=0; while(over()&&fs>.65&&g++<80){fs-=.05;set();}
+  const mob = window.innerWidth<700;
+  let fs = mob ? 1.7 : 3.0;
+  const names = [...document.querySelectorAll(".n")];
+  const set = () => names.forEach(e=>{ e.style.fontSize = fs+"rem"; });
+  /* كل اسم في سطر واحد داخل مستطيله، وحجم الخط موحّد لكل الأسماء */
+  const shrinkLong = () => { let m = fs;
+    names.forEach(e=>{ let f=fs, g=0; while(e.scrollWidth > e.clientWidth + 1 && f > .5 && g++ < 60){ f -= .04; e.style.fontSize = f+"rem"; } m = Math.min(m, f); });
+    names.forEach(e=>{ e.style.fontSize = m+"rem"; }); };  /* حجم موحّد يناسب أطول اسم */
+  const over = () => document.documentElement.scrollHeight > window.innerHeight + 2 || [...document.querySelectorAll(".col")].some(c => c.scrollHeight > c.clientHeight + 1);
+  set(); shrinkLong();
+  let guard = 0;
+  while(over() && fs > .65 && guard++ < 80){ fs -= .05; set(); shrinkLong(); }
 }
 window.addEventListener("resize",draw);
 draw();

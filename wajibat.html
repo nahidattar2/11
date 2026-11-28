@@ -41,14 +41,15 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 16px 16px;min-height:
 .seg b{font-size:1.4em}
 .seg.sf{background:linear-gradient(135deg,#8f63d6,#5b2fb0);color:#fff;cursor:pointer}
 .seg.sf.on{box-shadow:inset 0 0 0 4px #fff}
-.seg.sp{background:linear-gradient(135deg,#f7c6e2,#e58fbf);color:#6b1f55}
+.seg.sp{background:linear-gradient(135deg,#fdeef7,#f8d6ea);color:#7a2f78}
 .seg.sn{background:#ece8f2;color:#7b7290}
 .pcap{text-align:center;color:var(--mut);font-weight:800;font-size:.9rem;margin:0 0 12px}
 .full{margin-top:auto;padding-top:8px;text-align:center;color:#1f8a4c;font-weight:800;font-size:.95rem}
 .back{position:fixed;bottom:10px;left:10px;font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--mut);text-decoration:none}
-.n{text-align:center;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center}
+.n{text-align:center;overflow:hidden;white-space:nowrap;display:flex;align-items:center;justify-content:center}
+.cnt{color:var(--mut);font-size:.8em}
 .col{overflow:hidden}
-@media(max-width:700px){.names{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.n{padding:6px 4px!important;border-radius:10px;white-space:normal!important;text-overflow:clip!important;line-height:1.25}header{padding:10px 10px 4px}main{padding:4px 8px 8px}.banner,.thanks{padding:10px}.back{display:none}}
+@media(max-width:700px){.names{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.n{padding:6px 4px!important;border-radius:10px}header{padding:10px 10px 4px}main{padding:4px 8px 8px}.banner,.thanks{padding:10px}.back{display:none}}
 </style>
 </head>
 <body>
@@ -130,13 +131,12 @@ function render(){
     const list = raw.filter(n=>fl.includes(n.trim())).concat(raw.filter(n=>!fl.includes(n.trim())));
     const all = list.length >= TOTAL[k];
     const notDone = Math.max(0, TOTAL[k] - list.length);
-    h += `<section class="col"><h2>${CLASS_NAME[k]}</h2>
+    h += `<section class="col"><h2>${CLASS_NAME[k]} <span class="cnt">(${toAr(TOTAL[k])})</span></h2>
       <div class="pbar" title="اضغطي على جزء الدرجة الكاملة لعرض أصحابها فقط">
         ${fl.length?`<div class="seg sf${onlyFull?" on":""}" id="segfull" style="flex:${fl.length}"><b>${toAr(fl.length)}</b>الدرجة الكاملة</div>`:""}
         ${list.length-fl.length?`<div class="seg sp" style="flex:${list.length-fl.length}"><b>${toAr(list.length-fl.length)}</b>حلّت الواجب</div>`:""}
         ${notDone?`<div class="seg sn" style="flex:${notDone}"><b>${toAr(notDone)}</b>لم تحلّ</div>`:""}
       </div>
-      <div class="pcap">حلّت الواجب ${toAr(list.length)} من ${toAr(TOTAL[k])}</div>
       <div class="names">`
        + (onlyFull ? list.filter(n=>fl.includes(n.trim())) : list).map(n=>`<span class="n${fl.includes(n.trim())?" gold":""}">${short(n)}</span>`).join("")
        + `</div>${all ? '<div class="full">🎉 الشعبة كلها أنجزت الواجب!</div>' : ''}</section>`;
@@ -145,17 +145,23 @@ function render(){
   main.innerHTML = h;
   const sf = document.getElementById("segfull");
   if(sf) sf.onclick = () => { onlyFull = !onlyFull; render(); };
-  fit(keys.length);
+  fit();
 }
 
 /* تصغير الخط تلقائيًا حتى تظهر كل الأسماء بلا تمرير */
-function fit(cols){
-  let fs = window.innerWidth<700 ? 1.6 : 3.0;
-  const set = () => document.querySelectorAll(".n").forEach(e=>e.style.setProperty("--fs", fs+"rem"));
-  set();
+function fit(){
+  const mob = window.innerWidth<700;
+  let fs = mob ? 1.7 : 3.0;
+  const names = [...document.querySelectorAll(".n")];
+  const set = () => names.forEach(e=>{ e.style.fontSize = fs+"rem"; });
+  /* كل اسم في سطر واحد داخل مستطيله، وحجم الخط موحّد لكل الأسماء */
+  const shrinkLong = () => { let m = fs;
+    names.forEach(e=>{ let f=fs, g=0; while(e.scrollWidth > e.clientWidth + 1 && f > .5 && g++ < 60){ f -= .04; e.style.fontSize = f+"rem"; } m = Math.min(m, f); });
+    names.forEach(e=>{ e.style.fontSize = m+"rem"; }); };  /* حجم موحّد يناسب أطول اسم */
+  const over = () => document.documentElement.scrollHeight > window.innerHeight + 2 || [...document.querySelectorAll(".col")].some(c => c.scrollHeight > c.clientHeight + 1);
+  set(); shrinkLong();
   let guard = 0;
-  const over = () => document.documentElement.scrollHeight > window.innerHeight + 2 || [...document.querySelectorAll(".col")].some(c => c.scrollHeight > c.clientHeight + 1) || [...document.querySelectorAll(".n")].some(e => e.scrollWidth > e.clientWidth + 1);
-  while(over() && fs > .65 && guard++ < 80){ fs -= .05; set(); }
+  while(over() && fs > .65 && guard++ < 80){ fs -= .05; set(); shrinkLong(); }
 }
 window.addEventListener("resize", ()=>{ if(week) render(); });
 
