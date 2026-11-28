@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مشروع الرياضيات · برمجة قانونَي الميل والمسافة</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800&display=swap">
+<style>
+:root{--bg:#f6f2fb;--card:#fff;--tx:#241b3a;--mut:#6b6185;--pri:#5b2fb0;--bd:#ddd3ee}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Geeza Pro","GeezaPro","Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;display:flex;flex-direction:column}
+header{padding:14px 18px 6px;text-align:center}
+h1{margin:0;color:var(--pri);font-size:clamp(1.4rem,3vw,2.1rem)}
+.bar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;padding:6px 14px 10px}
+.tg{display:flex;gap:6px;background:#fff;border:2px solid var(--pri);border-radius:999px;padding:3px}
+.tg button{font:inherit;font-weight:800;padding:7px 16px;border-radius:999px;border:0;background:transparent;color:var(--pri);cursor:pointer}
+.tg button.on{background:var(--pri);color:#fff}
+.cb{font:inherit;font-weight:800;padding:7px 16px;border-radius:999px;border:2px solid #c2549f;background:#fbeef7;color:#7a2f78;cursor:pointer}
+.cb.on{background:#c2549f;color:#fff}
+main{flex:1;display:flex;flex-direction:column;padding:4px 16px 16px;min-height:0}
+.banner{text-align:center;background:linear-gradient(135deg,#2e1a5e,#6a3fc4 60%,#c2549f);color:#fff;border-radius:20px;padding:14px 18px;box-shadow:0 6px 20px rgba(91,47,176,.25)}
+.banner .t{font-size:clamp(1.3rem,3vw,2.2rem);font-weight:800;line-height:1.5}
+.banner .h{margin-top:2px;font-size:clamp(.9rem,1.8vw,1.15rem);opacity:.92;font-weight:700}
+.col{flex:1;margin-top:12px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.col h2{margin:0 0 8px;text-align:center;color:var(--pri);font-size:clamp(1.1rem,2.2vw,1.5rem)}
+.pbar{flex-shrink:0;display:flex;width:min(100%,900px);margin:2px auto 4px;height:clamp(40px,6vh,56px);border-radius:999px;overflow:hidden;border:2px solid #d8c8f1;background:#f1eef6}
+.seg{min-width:max-content;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;font-weight:800;font-size:clamp(.9rem,1.8vw,1.15rem);white-space:nowrap}
+.seg b{font-size:1.3em}
+.seg.s1{background:linear-gradient(135deg,#8f63d6,#5b2fb0);color:#fff}
+.seg.s2{background:linear-gradient(135deg,#f7c6e2,#e58fbf);color:#6b1f55}
+.seg.s3{background:#ece8f2;color:#7b7290}
+.pcap{text-align:center;color:var(--mut);font-weight:800;font-size:.9rem;margin:0 0 12px}
+.names{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;justify-content:center}
+.n{border-radius:12px;padding:8px 16px;font-weight:800;font-size:var(--fs,1.05rem);white-space:nowrap}
+.n.ok{background:linear-gradient(135deg,#ead9ff,#cdb2f6);color:#3b1470;border:2px solid #8f63d6}
+.n.fix{background:linear-gradient(135deg,#fdeef7,#f8d6ea);color:#7a2f78;border:1.5px solid #e7a9cf}
+.n.no{background:#f4f2f8;color:#6b6185;border:1.5px dashed #c9c1d8}
+.empty{margin:auto;text-align:center;color:var(--mut);font-size:1.3rem;font-weight:800;padding:20px}
+.upd{text-align:center;color:var(--mut);font-size:.8rem;margin-top:6px}
+.back{position:fixed;bottom:10px;left:10px;font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--mut);text-decoration:none}
+</style>
+</head>
+<body>
+<header><h1>💻 مشروع الرياضيات · برمجة قانونَي الميل والمسافة بلغة بايثون</h1></header>
+<div class="bar"><div class="tg"><button id="vdone">المنجزات</button><button id="vnot">غير المنجزات</button></div><div id="cls" style="display:flex;gap:6px"></div></div>
+<main id="main"></main>
+<a class="back" href="links.html">↩ لوحة التقويم</a>
+<script>
+/* ===== بيانات المشروع — يحدّثها Claude بعد فحص مجلدات «مشاريعي» في Teams =====
+   الحالة لكل طالبة: ok = سلّمت والبرنامج صحيح، fix = سلّمت ويحتاج تصحيحًا، وأي طالبة غير مذكورة = لم تسلّم بعد */
+const UPDATED = "٢٨ نوفمبر ٢٠٢٦";
+const ROSTER = {"101": ["ألين وليد الحربي", "إيلان سعد السواط", "اسيل عبدالله القرشي", "تاله عتاب السيامي", "جانيت علي بن فردان", "جنى سعد زبرماوي", "جوري ابراهيم سعيد الغامدي", "رتيل مازن الاحمدي", "روين عبدالعزيز الحجاجي", "ريما عبدالله شريفي", "رينا يوسف بن سعيد الغامدي", "سمر مطلق المالكي", "سمية ابراهيم الشنقيطي", "غيداء سعيد الشريف", "فاطمه عبدالهادي القرني", "ليال يوسف لبان", "لين انس التويم", "لين مجدي العتيبي", "نوف سامي جهري", "وجن ساعد الجحدلي"], "102": ["ألين عبدالرحمن القارحي", "المى احمد الزهراني", "امل لافي العوني الظفيري", "ايمان شكري جي", "تالين بدر مداح", "تالين محمد نجار", "جنى عبدالستار جوهرجي", "دانة نايف الحربي", "ريما عبد العزيز الزهراني", "ريما عبدالعزيز الغامدي", "شادن يوسف البطحي", "شهد عايد السلمي", "صبا عبدالله حسن الزهراني", "لارين عبدالله يحي فلمبان", "ليان رضا كردي", "مريم حمزة الشامي", "ملاذ بادر الدعجاني", "ملاذ محمد القرني", "منار خالد نصيف"], "103": ["آية منصور مساوى", "اصايل تركي الثقفي", "انجي حسين سمكري", "تولين محمد بناء", "حلا رائد بن محمد خان", "حنين خالد زعل العتيبي", "ديالا ياسين الحربي", "ريتال سلطان البنيان", "عبير عثمان هشام العمري", "فاطمة سلطان حمدان الحازمي", "فرح فارس اسماعيل بدر", "لجين عيسى بن محمد نور ولى", "ليان عمار صميلي", "ليان يحييى الودعاني", "مريم عثمان هوساوي", "وتين عبدالوهاب الهاشمي", "ود مصطفى الفلاتي", "وفاء محمد الشهري"]};
+const STATUS = {"101":{},"102":{},"103":{}};
+const CLASS_NAME = {"101":"أولى ١","102":"أولى ٢","103":"أولى ٣"};
+const short = n => { const p = n.trim().split(/\s+/); return p.length>1 ? p[0]+" "+p[p.length-1] : p[0]; };
+const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
+const q = new URLSearchParams(location.search);
+let view = q.get("v")==="not" ? "not" : "done", cls = "101";
+function draw(){
+  document.getElementById("vdone").className = view==="done"?"on":"";
+  document.getElementById("vnot").className = view==="not"?"on":"";
+  document.getElementById("vdone").onclick=()=>{view="done";draw();};
+  document.getElementById("vnot").onclick=()=>{view="not";draw();};
+  const c=document.getElementById("cls"); c.innerHTML="";
+  ["101","102","103"].forEach(k=>{const b=document.createElement("button");b.className="cb"+(k===cls?" on":"");b.textContent=CLASS_NAME[k];b.onclick=()=>{cls=k;draw();};c.appendChild(b);});
+  const st=STATUS[cls]||{}, all=ROSTER[cls];
+  const ok=all.filter(n=>st[n]==="ok"), fix=all.filter(n=>st[n]==="fix"), no=all.filter(n=>!st[n]);
+  const msg = view==="done" ? "مبدعات البرمجة… شكرًا لإنجازكنّ المميّز 💜" : "ما زال أمامكنّ الوقت… ننتظر مشاريعكنّ المبدعة 🚀";
+  let h=`<div class="banner"><div class="t">${msg}</div><div class="h">برنامج بايثون يحسب ميل المستقيم والمسافة بين نقطتين · مجلد «مشاريعي» في Teams</div></div>`;
+  h+=`<section class="col"><h2>${CLASS_NAME[cls]}</h2><div class="pbar">`
+    +(ok.length?`<div class="seg s1" style="flex:${ok.length}"><b>${toAr(ok.length)}</b> أنجزت والبرنامج صحيح</div>`:"")
+    +(fix.length?`<div class="seg s2" style="flex:${fix.length}"><b>${toAr(fix.length)}</b> أنجزت ويحتاج تعديلًا</div>`:"")
+    +(no.length?`<div class="seg s3" style="flex:${no.length}"><b>${toAr(no.length)}</b> لم تُنجز بعد</div>`:"")
+    +`</div><div class="pcap">أنجزت المشروع ${toAr(ok.length+fix.length)} من ${toAr(all.length)}</div><div class="names">`;
+  const list = view==="done" ? ok.map(n=>[n,"ok"]).concat(fix.map(n=>[n,"fix"])) : no.map(n=>[n,"no"]);
+  h += list.length ? list.map(([n,c])=>`<span class="n ${c}">${short(n)}</span>`).join("") : `<div class="empty">${view==="done"?"لم تُسلَّم مشاريع بعد في هذه الشعبة":"🎉 كل طالبات الشعبة أنجزن المشروع!"}</div>`;
+  h += `</div></section><div class="upd">آخر تحديث: ${UPDATED}</div>`;
+  document.getElementById("main").innerHTML=h; fit();
+}
+function fit(){
+  let fs=3.0; const set=()=>document.querySelectorAll(".n").forEach(e=>e.style.setProperty("--fs",fs+"rem")); set();
+  const over=()=>document.documentElement.scrollHeight>window.innerHeight+2||[...document.querySelectorAll(".col")].some(c=>c.scrollHeight>c.clientHeight+1);
+  let g=0; while(over()&&fs>.6&&g++<50){fs-=.05;set();}
+}
+window.addEventListener("resize",draw);
+draw();
+</script>
+</body>
+</html>
