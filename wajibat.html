@@ -47,7 +47,7 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 16px 16px;min-height:
 .full{margin-top:auto;padding-top:8px;text-align:center;color:#1f8a4c;font-weight:800;font-size:.95rem}
 .back{position:fixed;bottom:10px;left:10px;font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--mut);text-decoration:none}
 .n{text-align:center;overflow:hidden;white-space:nowrap;display:flex;align-items:center;justify-content:center}
-.cnt{color:var(--mut);font-size:.8em}
+.cnt{color:var(--pri);font-size:1.3em}
 .col{overflow:hidden}
 @media(max-width:700px){.names{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.n{padding:6px 4px!important;border-radius:10px}header{padding:10px 10px 4px}main{padding:4px 8px 8px}.banner,.thanks{padding:10px}.back{display:none}}
 </style>
@@ -131,7 +131,7 @@ function render(){
     const list = raw.filter(n=>fl.includes(n.trim())).concat(raw.filter(n=>!fl.includes(n.trim())));
     const all = list.length >= TOTAL[k];
     const notDone = Math.max(0, TOTAL[k] - list.length);
-    h += `<section class="col"><h2>${CLASS_NAME[k]} <span class="cnt">(${toAr(TOTAL[k])} طالبة)</span></h2>
+    h += `<section class="col"><h2><span class="cnt">${toAr(TOTAL[k])} طالبة</span></h2>
       <div class="pbar" title="اضغطي على جزء الدرجة الكاملة لعرض أصحابها فقط">
         ${fl.length?`<div class="seg sf${onlyFull?" on":""}" id="segfull" style="flex:${fl.length}"><b>${toAr(fl.length)}</b>الدرجة الكاملة</div>`:""}
         ${list.length-fl.length?`<div class="seg sp" style="flex:${list.length-fl.length}"><b>${toAr(list.length-fl.length)}</b>حلّت الواجب</div>`:""}

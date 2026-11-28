@@ -39,7 +39,7 @@ main{flex:1;display:flex;flex-direction:column;padding:4px 16px 16px;min-height:
 .upd{text-align:center;color:var(--mut);font-size:.8rem;margin-top:6px}
 .back{position:fixed;bottom:10px;left:10px;font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--mut);text-decoration:none}
 .n{text-align:center;overflow:hidden;white-space:nowrap;display:flex;align-items:center;justify-content:center}
-.cnt{color:var(--mut);font-size:.8em}
+.cnt{color:var(--pri);font-size:1.3em}
 .col{overflow:hidden}
 @media(max-width:700px){.names{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.n{padding:6px 4px!important;border-radius:10px}header{padding:10px 10px 4px}main{padding:4px 8px 8px}.banner,.thanks{padding:10px}.back{display:none}}
 </style>
@@ -68,7 +68,7 @@ function draw(){
   const ok=all.filter(n=>st[n]==="ok"), fix=all.filter(n=>st[n]==="fix"), fo=all.filter(n=>st[n]==="folder"), no=all.filter(n=>!st[n]);
   const msg = "مبدعات البرمجة… شكرًا لإنجازكنّ المميّز 💜";
   let h=`<div class="banner"><div class="t">${msg}</div><div class="h">${STEP}</div></div>`;
-  h+=`<section class="col"><h2>${CLASS_NAME[cls]} <span class="cnt">(${toAr(all.length)} طالبة)</span></h2><div class="pbar">`
+  h+=`<section class="col"><h2><span class="cnt">${toAr(all.length)} طالبة</span></h2><div class="pbar">`
     +(ok.length?`<div class="seg s1" style="flex:${ok.length}"><b>${toAr(ok.length)}</b>البرنامج صحيح</div>`:"")
     +(fix.length?`<div class="seg s2" style="flex:${fix.length}"><b>${toAr(fix.length)}</b>يحتاج تعديلًا</div>`:"")
     +(fo.length?`<div class="seg s1" style="flex:${fo.length}"><b>${toAr(fo.length)}</b>أنشأت مجلدها</div>`:"")
