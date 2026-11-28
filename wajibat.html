@@ -36,17 +36,14 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 16px 16px;min-height:
 .n.gold{background:linear-gradient(135deg,#ead9ff,#cdb2f6);color:#3b1470;border:2px solid #8f63d6;box-shadow:0 2px 8px rgba(143,99,214,.35)}
 .legend{margin-top:6px;font-size:clamp(.85rem,1.6vw,1.05rem);font-weight:800}
 .legend span{display:inline-block;background:linear-gradient(135deg,#ead9ff,#cdb2f6);color:#3b1470;border-radius:10px;padding:2px 10px;margin:0 4px}
-.stats{display:flex;gap:16px;justify-content:center;align-items:stretch;margin:0 0 14px;flex-wrap:wrap}
-.pair{display:flex;gap:10px}
-.fullbtn{font:inherit;font-weight:800;font-size:clamp(1rem,2vw,1.3rem);padding:8px 22px;border-radius:16px;cursor:pointer;background:#fff;color:#3b1470;border:2.5px solid #8f63d6}
-.fullbtn b{display:inline-block;margin-right:6px;background:linear-gradient(135deg,#ead9ff,#cdb2f6);border-radius:10px;padding:0 10px}
-.fullbtn.on{background:linear-gradient(135deg,#8f63d6,#5b2fb0);color:#fff}
-.fullbtn.on b{background:#fff;color:#3b1470}
-.st{min-width:120px;text-align:center;border-radius:14px;padding:6px 14px;font-weight:800;font-size:clamp(.85rem,1.6vw,1.05rem)}
-.st b{display:block;font-size:clamp(1.4rem,3vw,2rem);line-height:1.2}
-.st.ok{background:#f3ecfd;color:#5b2fb0;border:2px solid #b89be8}
-.st.no{background:#fdf0f4;color:#b52a66;border:2px solid #eeb3cb}
-.st.gd{background:linear-gradient(135deg,#ead9ff,#cdb2f6);color:#3b1470;border:2px solid #8f63d6}
+.pbar{display:flex;width:min(100%,900px);margin:2px auto 4px;height:clamp(40px,6vh,56px);border-radius:999px;overflow:hidden;border:2px solid #d8c8f1;background:#f1eef6}
+.seg{min-width:max-content;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;font-weight:800;font-size:clamp(.9rem,1.8vw,1.15rem);white-space:nowrap}
+.seg b{font-size:1.3em}
+.seg.sf{background:linear-gradient(135deg,#8f63d6,#5b2fb0);color:#fff;cursor:pointer}
+.seg.sf.on{box-shadow:inset 0 0 0 4px #fff}
+.seg.sp{background:linear-gradient(135deg,#f7c6e2,#e58fbf);color:#6b1f55}
+.seg.sn{background:#ece8f2;color:#7b7290}
+.pcap{text-align:center;color:var(--mut);font-weight:800;font-size:.9rem;margin:0 0 12px}
 .full{margin-top:auto;padding-top:8px;text-align:center;color:#1f8a4c;font-weight:800;font-size:.95rem}
 .back{position:fixed;bottom:10px;left:10px;font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--mut);text-decoration:none}
 </style>
@@ -131,21 +128,26 @@ function render(){
     const all = list.length >= TOTAL[k];
     const notDone = Math.max(0, TOTAL[k] - list.length);
     h += `<section class="col"><h2>${CLASS_NAME[k]}</h2>
-      <div class="stats"><div class="pair"><div class="st ok"><b>${toAr(list.length)}</b>حلّت الواجب</div><div class="st no"><b>${toAr(notDone)}</b>لم تحلّ الواجب</div></div><button class="fullbtn${onlyFull?" on":""}" id="fullbtn">الدرجة الكاملة <b>${toAr(fl.length)}</b></button></div>
+      <div class="pbar" title="اضغطي على جزء الدرجة الكاملة لعرض أصحابها فقط">
+        ${fl.length?`<div class="seg sf${onlyFull?" on":""}" id="segfull" style="flex:${fl.length}"><b>${toAr(fl.length)}</b> الدرجة الكاملة</div>`:""}
+        ${list.length-fl.length?`<div class="seg sp" style="flex:${list.length-fl.length}"><b>${toAr(list.length-fl.length)}</b> حلّت الواجب</div>`:""}
+        ${notDone?`<div class="seg sn" style="flex:${notDone}"><b>${toAr(notDone)}</b> لم تحلّ</div>`:""}
+      </div>
+      <div class="pcap">حلّت الواجب ${toAr(list.length)} من ${toAr(TOTAL[k])}</div>
       <div class="names">`
        + (onlyFull ? list.filter(n=>fl.includes(n.trim())) : list).map(n=>`<span class="n${fl.includes(n.trim())?" gold":""}">${short(n)}</span>`).join("")
        + `</div>${all ? '<div class="full">🎉 الشعبة كلها أنجزت الواجب!</div>' : ''}</section>`;
   });
   h += `</div>`;
   main.innerHTML = h;
-  const fb = document.getElementById("fullbtn");
-  if(fb) fb.onclick = () => { onlyFull = !onlyFull; render(); };
+  const sf = document.getElementById("segfull");
+  if(sf) sf.onclick = () => { onlyFull = !onlyFull; render(); };
   fit(keys.length);
 }
 
 /* تصغير الخط تلقائيًا حتى تظهر كل الأسماء بلا تمرير */
 function fit(cols){
-  let fs = cols===1 ? 2.4 : 1.4;
+  let fs = cols===1 ? 3.0 : 1.8;
   const set = () => document.querySelectorAll(".n").forEach(e=>e.style.setProperty("--fs", fs+"rem"));
   set();
   let guard = 0;
