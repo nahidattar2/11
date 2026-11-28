@@ -30,15 +30,15 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 16px 16px;min-height:
 .col{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .col h2{margin:0 0 8px;text-align:center;color:var(--pri);font-size:clamp(1.1rem,2.2vw,1.5rem)}
 .col h2 small{display:block;color:var(--mut);font-size:.75em;font-weight:700}
-.names{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;justify-content:center}
+.names{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start}
 .n{background:linear-gradient(135deg,#fdeef7,#f8d6ea);color:#7a2f78;border:1.5px solid #e7a9cf;border-radius:12px;padding:6px 11px;font-weight:800;font-size:var(--fs,1.05rem);white-space:nowrap}
 .n{padding:8px 16px}
 .n.gold{background:linear-gradient(135deg,#ead9ff,#cdb2f6);color:#3b1470;border:2px solid #8f63d6;box-shadow:0 2px 8px rgba(143,99,214,.35)}
 .legend{margin-top:6px;font-size:clamp(.85rem,1.6vw,1.05rem);font-weight:800}
 .legend span{display:inline-block;background:linear-gradient(135deg,#ead9ff,#cdb2f6);color:#3b1470;border-radius:10px;padding:2px 10px;margin:0 4px}
-.pbar{flex-shrink:0;display:flex;width:min(100%,900px);margin:2px auto 4px;height:clamp(40px,6vh,56px);border-radius:999px;overflow:hidden;border:2px solid #d8c8f1;background:#f1eef6}
-.seg{min-width:max-content;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;font-weight:800;font-size:clamp(.9rem,1.8vw,1.15rem);white-space:nowrap}
-.seg b{font-size:1.3em}
+.pbar{flex-shrink:0;display:flex;width:100%;margin:4px auto 6px;min-height:52px;border-radius:16px;overflow:hidden;border:2px solid #d8c8f1;background:#f1eef6}
+.seg{min-width:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 6px;font-weight:800;font-size:clamp(.75rem,1.8vw,1.1rem);line-height:1.2;text-align:center}
+.seg b{font-size:1.4em}
 .seg.sf{background:linear-gradient(135deg,#8f63d6,#5b2fb0);color:#fff;cursor:pointer}
 .seg.sf.on{box-shadow:inset 0 0 0 4px #fff}
 .seg.sp{background:linear-gradient(135deg,#f7c6e2,#e58fbf);color:#6b1f55}
@@ -46,6 +46,9 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 16px 16px;min-height:
 .pcap{text-align:center;color:var(--mut);font-weight:800;font-size:.9rem;margin:0 0 12px}
 .full{margin-top:auto;padding-top:8px;text-align:center;color:#1f8a4c;font-weight:800;font-size:.95rem}
 .back{position:fixed;bottom:10px;left:10px;font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--mut);text-decoration:none}
+.n{text-align:center;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;justify-content:center}
+.col{overflow:hidden}
+@media(max-width:700px){.names{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.n{padding:6px 4px!important;border-radius:10px;white-space:normal!important;text-overflow:clip!important;line-height:1.25}header{padding:10px 10px 4px}main{padding:4px 8px 8px}.banner,.thanks{padding:10px}.back{display:none}}
 </style>
 </head>
 <body>
@@ -119,7 +122,7 @@ function render(){
   const d = DATA[week];
   const keys = [cls];
   const msg = THANKS[week % THANKS.length];
-  let h = `<div class="thanks"><div class="t">${msg}</div><div class="h">الأسبوع ${toAr(week)} · ${d.title}</div><div class="legend"><span>الدرجة الكاملة</span> <span style="background:linear-gradient(135deg,#fdeef7,#f8d6ea);color:#7a2f78">حلّت الواجب</span></div></div>`;
+  let h = `<div class="thanks"><div class="t">${msg}</div><div class="h">الأسبوع ${toAr(week)} · ${d.title}</div></div>`;
   h += `<div class="grid" style="grid-template-columns:repeat(${keys.length},1fr)">`;
   keys.forEach(k=>{
     const fl = (d.full||{})[k] || [];
@@ -129,9 +132,9 @@ function render(){
     const notDone = Math.max(0, TOTAL[k] - list.length);
     h += `<section class="col"><h2>${CLASS_NAME[k]}</h2>
       <div class="pbar" title="اضغطي على جزء الدرجة الكاملة لعرض أصحابها فقط">
-        ${fl.length?`<div class="seg sf${onlyFull?" on":""}" id="segfull" style="flex:${fl.length}"><b>${toAr(fl.length)}</b> الدرجة الكاملة</div>`:""}
-        ${list.length-fl.length?`<div class="seg sp" style="flex:${list.length-fl.length}"><b>${toAr(list.length-fl.length)}</b> حلّت الواجب</div>`:""}
-        ${notDone?`<div class="seg sn" style="flex:${notDone}"><b>${toAr(notDone)}</b> لم تحلّ</div>`:""}
+        ${fl.length?`<div class="seg sf${onlyFull?" on":""}" id="segfull" style="flex:${fl.length}"><b>${toAr(fl.length)}</b>الدرجة الكاملة</div>`:""}
+        ${list.length-fl.length?`<div class="seg sp" style="flex:${list.length-fl.length}"><b>${toAr(list.length-fl.length)}</b>حلّت الواجب</div>`:""}
+        ${notDone?`<div class="seg sn" style="flex:${notDone}"><b>${toAr(notDone)}</b>لم تحلّ</div>`:""}
       </div>
       <div class="pcap">حلّت الواجب ${toAr(list.length)} من ${toAr(TOTAL[k])}</div>
       <div class="names">`
@@ -147,12 +150,12 @@ function render(){
 
 /* تصغير الخط تلقائيًا حتى تظهر كل الأسماء بلا تمرير */
 function fit(cols){
-  let fs = cols===1 ? 3.0 : 1.8;
+  let fs = window.innerWidth<700 ? 1.6 : 3.0;
   const set = () => document.querySelectorAll(".n").forEach(e=>e.style.setProperty("--fs", fs+"rem"));
   set();
   let guard = 0;
-  const over = () => document.documentElement.scrollHeight > window.innerHeight + 2 || [...document.querySelectorAll(".col")].some(c => c.scrollHeight > c.clientHeight + 1);
-  while(over() && fs > .6 && guard++ < 40){ fs -= .05; set(); }
+  const over = () => document.documentElement.scrollHeight > window.innerHeight + 2 || [...document.querySelectorAll(".col")].some(c => c.scrollHeight > c.clientHeight + 1) || [...document.querySelectorAll(".n")].some(e => e.scrollWidth > e.clientWidth + 1);
+  while(over() && fs > .65 && guard++ < 80){ fs -= .05; set(); }
 }
 window.addEventListener("resize", ()=>{ if(week) render(); });
 
