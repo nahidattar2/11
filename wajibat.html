@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>منجزات الواجبات الأسبوعية</title>
+<title>مُنجزات واجبات منصة طويق الأسبوعية</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;700;800&display=swap">
 <style>
 :root{--bg:#f6f2fb;--card:#fff;--tx:#241b3a;--mut:#6b6185;--pri:#5b2fb0;--pri2:#efe8fb;--bd:#ddd3ee}
@@ -13,12 +13,12 @@ body{margin:0;background:var(--bg);color:var(--tx);font-family:"Geeza Pro","Geez
 header{padding:14px 18px 8px;text-align:center}
 h1{margin:0;color:var(--pri);font-size:clamp(1.4rem,3vw,2.1rem)}
 .sub{margin:4px 0 0;color:var(--mut);font-weight:700}
-.weeks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 14px}
-.wk{font:inherit;font-weight:800;min-width:46px;padding:8px 10px;border-radius:12px;border:2px solid var(--bd);background:#fff;color:var(--mut);cursor:pointer}
-.wk.has{border-color:var(--pri);color:var(--pri)}
-.wk.on{background:var(--pri);color:#fff;border-color:var(--pri)}
-.wk:disabled{opacity:.45;cursor:default}
-.cls{display:flex;gap:6px;justify-content:center;padding:2px 14px 8px;flex-wrap:wrap}
+.bar{display:flex;gap:12px;justify-content:center;align-items:center;flex-wrap:wrap;padding:4px 14px 10px}
+.wsel{display:flex;align-items:center;gap:6px;background:#fff;border:2px solid var(--pri);border-radius:999px;padding:3px}
+.wsel select{font:inherit;font-weight:800;font-size:1.05rem;color:var(--pri);background:transparent;border:0;padding:6px 8px;cursor:pointer;text-align:center}
+.nav{font:inherit;font-weight:800;font-size:1.3rem;line-height:1;width:34px;height:34px;border-radius:50%;border:0;background:var(--pri);color:#fff;cursor:pointer}
+.nav:disabled{opacity:.3;cursor:default}
+.cls{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
 .cb{font:inherit;font-weight:800;padding:7px 16px;border-radius:999px;border:2px solid #c2549f;background:#fbeef7;color:#7a2f78;cursor:pointer}
 .cb.on{background:#c2549f;color:#fff}
 main{flex:1;display:flex;flex-direction:column;padding:6px 16px 16px;min-height:0}
@@ -27,27 +27,25 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 16px 16px;min-height:
 .thanks .t{font-size:clamp(1.3rem,3.2vw,2.3rem);font-weight:800;line-height:1.5}
 .thanks .h{margin-top:4px;font-size:clamp(.9rem,1.8vw,1.15rem);opacity:.92;font-weight:700}
 .grid{flex:1;display:grid;gap:12px;margin-top:12px;min-height:0}
-.col{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;display:flex;flex-direction:column;min-height:0}
+.col{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
 .col h2{margin:0 0 8px;text-align:center;color:var(--pri);font-size:clamp(1.1rem,2.2vw,1.5rem)}
 .col h2 small{display:block;color:var(--mut);font-size:.75em;font-weight:700}
 .names{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;justify-content:center}
-.n{background:var(--pri2);color:#3b1f86;border:1.5px solid #cdbdf0;border-radius:12px;padding:6px 11px;font-weight:800;font-size:var(--fs,1.05rem);white-space:nowrap}
+.n{background:#fff;color:#3b1f86;border:1.5px solid #e3d8f5;border-radius:12px;padding:6px 11px;font-weight:800;font-size:var(--fs,1.05rem);white-space:nowrap}
 .n::before{content:"🌟 "}
-.n.gold{background:linear-gradient(135deg,#fff4c2,#ffd86b);color:#6b4a00;border:2px solid #e0a800;box-shadow:0 2px 8px rgba(224,168,0,.35)}
+.n.gold{background:linear-gradient(135deg,#ead9ff,#cdb2f6);color:#3b1470;border:2px solid #8f63d6;box-shadow:0 2px 8px rgba(143,99,214,.35)}
 .n.gold::before{content:"👑 "}
 .legend{margin-top:6px;font-size:clamp(.85rem,1.6vw,1.05rem);font-weight:800}
-.legend span{display:inline-block;background:linear-gradient(135deg,#fff4c2,#ffd86b);color:#6b4a00;border-radius:10px;padding:2px 10px;margin:0 4px}
+.legend span{display:inline-block;background:linear-gradient(135deg,#ead9ff,#cdb2f6);color:#3b1470;border-radius:10px;padding:2px 10px;margin:0 4px}
 .full{margin-top:auto;padding-top:8px;text-align:center;color:#1f8a4c;font-weight:800;font-size:.95rem}
 .back{position:fixed;bottom:10px;left:10px;font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--mut);text-decoration:none}
 </style>
 </head>
 <body>
 <header>
-  <h1>🏅 منجزات الواجبات الأسبوعية</h1>
-  <p class="sub">واجبات منصة طويق · رياضيات 1-1 · الفصل الدراسي الأول ١٤٤٨هـ</p>
+  <h1>🏅 مُنجزات واجبات منصة طويق الأسبوعية</h1>
 </header>
-<div class="weeks" id="weeks"></div>
-<div class="cls" id="cls"></div>
+<div class="bar"><div class="wsel"><button class="nav" id="prev" aria-label="الأسبوع السابق">›</button><select id="wsel" aria-label="رقم الأسبوع"></select><button class="nav" id="next" aria-label="الأسبوع التالي">‹</button></div><div class="cls" id="cls"></div></div>
 <main id="main"><div class="empty">اختاري رقم الأسبوع ⬆️</div></main>
 <a class="back" href="links.html">↩ لوحة التقويم</a>
 
@@ -88,16 +86,15 @@ const toAr = n => String(n).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);
 let week = null, cls = "all";
 
 function drawWeeks(){
-  const box = document.getElementById("weeks"); box.innerHTML = "";
-  for(let w=1; w<=18; w++){
-    const b = document.createElement("button");
-    b.className = "wk" + (DATA[w] ? " has" : "") + (w===week ? " on" : "");
-    b.textContent = toAr(w);
-    b.title = DATA[w] ? DATA[w].title : "لا يوجد واجب مسجّل لهذا الأسبوع";
-    b.disabled = !DATA[w];
-    b.onclick = () => { week = w; history.replaceState(null,"","#"+w); render(); };
-    box.appendChild(b);
-  }
+  const ws = Object.keys(DATA).map(Number).sort((x,y)=>x-y);
+  const sel = document.getElementById("wsel");
+  sel.innerHTML = ws.map(w=>`<option value="${w}"${w===week?" selected":""}>الأسبوع ${toAr(w)}</option>`).join("");
+  sel.onchange = () => { week = +sel.value; history.replaceState(null,"","#"+week); render(); };
+  const i = ws.indexOf(week);
+  const pv = document.getElementById("prev"), nx = document.getElementById("next");
+  pv.disabled = i<=0; nx.disabled = i>=ws.length-1;
+  pv.onclick = () => { if(i>0){ week = ws[i-1]; history.replaceState(null,"","#"+week); render(); } };
+  nx.onclick = () => { if(i<ws.length-1){ week = ws[i+1]; history.replaceState(null,"","#"+week); render(); } };
   const c = document.getElementById("cls"); c.innerHTML = "";
   [["all","كل الشعب"],["101","أولى ١"],["102","أولى ٢"],["103","أولى ٣"]].forEach(([k,l])=>{
     const b = document.createElement("button");
@@ -114,7 +111,7 @@ function render(){
   const d = DATA[week];
   const keys = cls==="all" ? ["101","102","103"] : [cls];
   const msg = THANKS[week % THANKS.length];
-  let h = `<div class="thanks"><div class="t">${msg}</div><div class="h">الأسبوع ${toAr(week)} · ${d.title}</div><div class="legend"><span>👑 إتقان كامل</span> <span style="background:#efe8fb;color:#3b1f86">🌟 أنجزت الواجب</span></div></div>`;
+  let h = `<div class="thanks"><div class="t">${msg}</div><div class="h">الأسبوع ${toAr(week)} · ${d.title}</div><div class="legend"><span>👑 إتقان كامل</span> <span style="background:#fff;color:#3b1f86">🌟 أنجزت الواجب</span></div></div>`;
   h += `<div class="grid" style="grid-template-columns:repeat(${keys.length},1fr)">`;
   keys.forEach(k=>{
     const list = d.classes[k] || [];
@@ -134,7 +131,8 @@ function fit(cols){
   const set = () => document.querySelectorAll(".n").forEach(e=>e.style.setProperty("--fs", fs+"rem"));
   set();
   let guard = 0;
-  while(document.documentElement.scrollHeight > window.innerHeight + 2 && fs > .6 && guard++ < 40){ fs -= .05; set(); }
+  const over = () => document.documentElement.scrollHeight > window.innerHeight + 2 || [...document.querySelectorAll(".col")].some(c => c.scrollHeight > c.clientHeight + 1);
+  while(over() && fs > .6 && guard++ < 40){ fs -= .05; set(); }
 }
 window.addEventListener("resize", ()=>{ if(week) render(); });
 
