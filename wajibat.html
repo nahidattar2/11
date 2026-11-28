@@ -33,6 +33,10 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 16px 16px;min-height:
 .names{display:flex;flex-wrap:wrap;gap:7px;align-content:flex-start;justify-content:center}
 .n{background:var(--pri2);color:#3b1f86;border:1.5px solid #cdbdf0;border-radius:12px;padding:6px 11px;font-weight:800;font-size:var(--fs,1.05rem);white-space:nowrap}
 .n::before{content:"🌟 "}
+.n.gold{background:linear-gradient(135deg,#fff4c2,#ffd86b);color:#6b4a00;border:2px solid #e0a800;box-shadow:0 2px 8px rgba(224,168,0,.35)}
+.n.gold::before{content:"👑 "}
+.legend{margin-top:6px;font-size:clamp(.85rem,1.6vw,1.05rem);font-weight:800}
+.legend span{display:inline-block;background:linear-gradient(135deg,#fff4c2,#ffd86b);color:#6b4a00;border-radius:10px;padding:2px 10px;margin:0 4px}
 .full{margin-top:auto;padding-top:8px;text-align:center;color:#1f8a4c;font-weight:800;font-size:.95rem}
 .back{position:fixed;bottom:10px;left:10px;font:inherit;font-weight:800;font-size:.85rem;padding:8px 12px;border-radius:10px;border:1px solid var(--bd);background:#fff;color:var(--mut);text-decoration:none}
 </style>
@@ -49,9 +53,10 @@ main{flex:1;display:flex;flex-direction:column;padding:6px 16px 16px;min-height:
 
 <script>
 /* ===== بيانات الواجبات — تُحدَّث كل أسبوع بعد التصحيح =====
-   لكل أسبوع: عنوان الواجب، وأسماء الطالبات اللاتي سلّمن الواجب في كل شعبة */
+   لكل أسبوع: عنوان الواجب، وأسماء من سلّمن (classes)، ومن حصلن على الدرجة الكاملة (full) فتظهر بطاقتهن ذهبية 👑 */
 const DATA = {
   9: {
+    full: {"101": ["ألين وليد الحربي", "تاله عتاب السيامي", "جانيت علي بن فردان", "جنى سعد زبرماوي", "سمية ابراهيم الشنقيطي", "غيداء سعيد الشريف", "فاطمه عبدالهادي القرني", "لين انس التويم", "لين مجدي العتيبي", "نوف سامي جهري", "وجن ساعد الجحدلي"], "102": ["ألين عبدالرحمن القارحي", "المى احمد الزهراني", "ايمان شكري جي", "تالين بدر مداح", "تالين محمد نجار", "جنى عبدالستار جوهرجي", "دانة نايف الحربي", "ريما عبدالعزيز الغامدي", "شادن يوسف البطحي", "شهد عايد السلمي", "صبا عبدالله حسن الزهراني", "لارين عبدالله يحي فلمبان", "ليان رضا كردي", "مريم حمزة الشامي", "ملاذ محمد القرني", "منار خالد نصيف"], "103": ["آية منصور مساوى", "اصايل تركي الثقفي", "انجي حسين سمكري", "تولين محمد بناء", "حلا رائد بن محمد خان", "حنين خالد زعل العتيبي", "ديالا ياسين الحربي", "ريتال سلطان البنيان", "فاطمة سلطان حمدان الحازمي", "فرح فارس اسماعيل بدر", "لجين عيسى بن محمد نور ولى", "ليان عمار صميلي", "ليان يحييى الودعاني", "وتين عبدالوهاب الهاشمي", "ود مصطفى الفلاتي", "وفاء محمد الشهري"]},
     title: "صيغ معادلة المستقيم · الأعمدة والمسافة",
     classes: {
       "101": ["ألين وليد الحربي","إيلان سعد السواط","اسيل عبدالله القرشي","تاله عتاب السيامي","جانيت علي بن فردان","جنى سعد زبرماوي","جوري ابراهيم سعيد الغامدي","رتيل مازن الاحمدي","روين عبدالعزيز الحجاجي","ريما عبدالله شريفي","رينا يوسف بن سعيد الغامدي","سمر مطلق المالكي","سمية ابراهيم الشنقيطي","غيداء سعيد الشريف","فاطمه عبدالهادي القرني","ليال يوسف لبان","لين انس التويم","لين مجدي العتيبي","نوف سامي جهري","وجن ساعد الجحدلي"],
@@ -60,6 +65,7 @@ const DATA = {
     }
   },
   11: {
+    full: {"101": ["ألين وليد الحربي", "إيلان سعد السواط", "اسيل عبدالله القرشي", "تاله عتاب السيامي", "جانيت علي بن فردان", "روين عبدالعزيز الحجاجي", "سمر مطلق المالكي", "غيداء سعيد الشريف", "فاطمه عبدالهادي القرني", "ليال يوسف لبان", "لين انس التويم", "لين مجدي العتيبي"], "102": ["ألين عبدالرحمن القارحي", "المى احمد الزهراني", "جنى عبدالستار جوهرجي", "دانة نايف الحربي", "ريما عبدالعزيز الغامدي", "شهد عايد السلمي", "صبا عبدالله حسن الزهراني", "لارين عبدالله يحي فلمبان"], "103": ["آية منصور مساوى", "اصايل تركي الثقفي", "انجي حسين سمكري", "حلا رائد بن محمد خان", "حنين خالد زعل العتيبي", "فاطمة سلطان حمدان الحازمي", "ليان عمار صميلي", "وفاء محمد الشهري"]},
     title: "تمارين الفصل الثالث: المثلثات المتطابقة",
     classes: {
       "101": ["ألين وليد الحربي","إيلان سعد السواط","اسيل عبدالله القرشي","تاله عتاب السيامي","جانيت علي بن فردان","جنى سعد زبرماوي","جوري ابراهيم سعيد الغامدي","رتيل مازن الاحمدي","روين عبدالعزيز الحجاجي","ريما عبدالله شريفي","سمر مطلق المالكي","سمية ابراهيم الشنقيطي","غيداء سعيد الشريف","فاطمه عبدالهادي القرني","ليال يوسف لبان","لين انس التويم","لين مجدي العتيبي","نوف سامي جهري","وجن ساعد الجحدلي"],
@@ -108,13 +114,13 @@ function render(){
   const d = DATA[week];
   const keys = cls==="all" ? ["101","102","103"] : [cls];
   const msg = THANKS[week % THANKS.length];
-  let h = `<div class="thanks"><div class="t">${msg}</div><div class="h">الأسبوع ${toAr(week)} · ${d.title}</div></div>`;
+  let h = `<div class="thanks"><div class="t">${msg}</div><div class="h">الأسبوع ${toAr(week)} · ${d.title}</div><div class="legend"><span>👑 إتقان كامل</span> <span style="background:#efe8fb;color:#3b1f86">🌟 أنجزت الواجب</span></div></div>`;
   h += `<div class="grid" style="grid-template-columns:repeat(${keys.length},1fr)">`;
   keys.forEach(k=>{
     const list = d.classes[k] || [];
     const all = list.length >= TOTAL[k];
     h += `<section class="col"><h2>${CLASS_NAME[k]}<small>${toAr(list.length)} منجزة</small></h2><div class="names">`
-       + list.map(n=>`<span class="n">${n}</span>`).join("")
+       + list.map(n=>`<span class="n${((d.full||{})[k]||[]).includes(n.trim())?" gold":""}">${n}</span>`).join("")
        + `</div>${all ? '<div class="full">🎉 الشعبة كلها أنجزت الواجب!</div>' : ''}</section>`;
   });
   h += `</div>`;
