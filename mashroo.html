@@ -71,7 +71,7 @@ function draw(){
   let h=`<div class="banner"><div class="t">${msg}</div><div class="h">${STEP}</div></div>`;
   h+=`<section class="col"><h2><span class="cnt">${toAr(all.length)} طالبة</span></h2><div class="pbar">`
     +(ok.length?`<div class="seg s1" style="flex:${ok.length}"><b>${toAr(ok.length)}</b>برمجة صحيحة</div>`:"")
-    +(fix.length?`<div class="seg s2" style="flex:${fix.length}"><b>${toAr(fix.length)}</b>برمجت</div>`:"")
+    +(fix.length?`<div class="seg s2" style="flex:${fix.length}"><b>${toAr(fix.length)}</b>يحتاج تعديل</div>`:"")
     +((no.length+fo.length)?`<div class="seg s3" style="flex:${no.length+fo.length}"><b>${toAr(no.length+fo.length)}</b>لم تبرمج</div>`:"")
     +`</div><div class="names">`;
   const list = ok.map(n=>[n,"ok"]).concat(fix.map(n=>[n,"fix"]),fo.map(n=>[n,"fo"]));
