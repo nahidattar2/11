@@ -80,7 +80,9 @@ async function go(){
     $("nm").textContent=meta.name; $("cl").textContent="فصل "+meta.cls;
     $("open").href=url; $("dl").href=url; $("dl").download=meta.name+" - تقرير اختبار التوازي والتعامد.pdf";
     $("login").style.display="none"; $("done").style.display="block";
-    if(window.innerWidth>800){$("frame").src=url;$("viewer").style.display="block";}
+    const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+    if(IOS){$("open").removeAttribute("target");$("open").onclick=e=>{e.preventDefault();location.href=url;};}
+    else{$("open").setAttribute("target","_blank");$("open").onclick=null;if(window.innerWidth>800){$("frame").src=url;$("viewer").style.display="block";}}
   }catch(e){ show(e==="nf"?"لا يوجد تقرير لهذا الرقم. تأكدي من رقم الهوية، أو راجعي المعلمة.":"تعذّر فتح التقرير، حاولي مرة أخرى.","err"); }
   $("go").disabled=false;
 }
