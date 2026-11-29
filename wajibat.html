@@ -162,6 +162,9 @@ function fit(){
   set(); shrinkLong();
   let guard = 0;
   while(over() && fs > .65 && guard++ < 80){ fs -= .05; set(); shrinkLong(); }
+  /* تصغير الأسماء درجتين عن أكبر حجم مناسب */
+  const cur = names.length ? parseFloat(names[0].style.fontSize) : 0;
+  if(cur) names.forEach(e=>{ e.style.fontSize = (cur*0.82)+"rem"; });
 }
 window.addEventListener("resize", ()=>{ if(week) render(); });
 
