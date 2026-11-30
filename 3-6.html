@@ -257,6 +257,8 @@ function tick(){
  left--;
 }
 function marks(){return Q0.map(function(_,oi){for(var k=0;k<Q.length;k++)if(Q[k].oi===oi)return ans[k]===Q[k].a?1:0;return 0})}
+var UNI="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec";
+function pingIn(){try{fetch(UNI,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:"دخول الاختبارات",row:{"الاختبار":QUIZ,"اسم الطالبة":$("nm").value.trim(),"الفصل":$("cl").value}})})}catch(e){}}
 function send(sc){
  var el=$("snt");
  if(!/^https:/.test(API)){el.textContent="";return}
@@ -309,7 +311,7 @@ $("go").onclick=function(){
   if(dup){exitFs();$("msg").textContent="سبق أن أدّيتِ هذا الاختبار، ولا يُسمح بإعادته.";return}
   t0=Date.now();mk();build();exits=0;why="";
   ans=Q.map(function(){return null});cur=0;left=T;done=false;
-  save("run");
+  save("run");pingIn();
   show("s1");render();tick();iv=setInterval(tick,1000);
  });
 };

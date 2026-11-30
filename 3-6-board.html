@@ -87,6 +87,17 @@ li:nth-child(3) .rk{background:#b9733f;color:#fff}
 .wxb{margin:4px auto 0;background:#fbe7e4;color:#c0392b;border-radius:10px;padding:1px 8px;font-weight:800;font-size:.85rem;width:max-content}
 .note{text-align:center;color:var(--mut);font-size:.85rem;margin:-6px 0 10px}
 #qmf svg{max-width:380px!important}
+.pres{margin:14px 0}.pres h2 small{font-size:14px;color:var(--mut);font-weight:700;margin-inline-start:8px}
+.pcols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pcols.one{grid-template-columns:1fr}
+.pcol h3{margin:0 0 6px;font-size:16px;color:var(--pri)}.pcol h3 small{color:var(--mut);font-weight:700}
+.plist{display:flex;flex-wrap:wrap;gap:6px}.pcols.one .plist{display:grid;grid-template-columns:repeat(3,1fr)}
+.pn{display:flex;align-items:center;gap:6px;background:#fdecea;color:#9b2a22;border:1px solid #f3c4bf;border-radius:20px;padding:3px 10px;font-weight:700;font-size:14px}
+.pn i{width:11px;height:11px;border-radius:50%;flex:none;background:#d0453a;box-shadow:0 0 0 3px rgba(208,69,58,.15)}
+.pn.in i{background:#1a9e5a;box-shadow:0 0 0 3px rgba(26,158,90,.2);animation:pl 1.6s infinite}.pn.in{background:#fff;color:var(--tx);border-color:#9fd9b8}.pn.dn i{background:#1a9e5a}.pn.dn{background:#e3f5ea;color:#137a45;border-color:#9fd9b8}
+.pn.dn::after{content:"✓";color:#137a45;font-weight:900}
+@keyframes pl{50%{box-shadow:0 0 0 6px rgba(26,158,90,.05)}}
+.plg{font-size:13px;color:var(--mut);margin-top:8px}.plg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:middle}
+@media(max-width:800px){.pcols{grid-template-columns:1fr}.pcols.one .plist{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -110,6 +121,8 @@ li:nth-child(3) .rk{background:#b9733f;color:#fff}
   <div class="st"><b id="fl">0</b><span>درجة كاملة 🌟</span></div>
   <div class="st"><b id="pc">–</b><span>نسبة الإتقان</span></div>
 </div>
+<div class="card pres"><h2>👀 حضور الاختبار الآن <small id="prs"></small></h2><div id="pr" class="pcols"></div>
+<div class="plg"><i style="background:#d0453a"></i>لم تدخل <i style="background:#1a9e5a"></i>داخل الاختبار الآن <i style="background:#1a9e5a"></i>✓ سلّمت</div></div>
 <div class="grid">
   <div class="card"><h2>درجات الطالبات</h2><div class="chw"><div class="ch" id="ch"></div></div><p class="empty" id="em">بانتظار أول تسليم…</p></div>
   <div class="card"><h2>نسبة الإجابات الصحيحة لكل سؤال</h2><div id="qs"></div></div>
@@ -262,6 +275,42 @@ $("qm").onclick=function(e){if(e.target===this)this.classList.remove("on")};
 document.addEventListener("keydown",function(e){if(e.key==="Escape")$("qm").classList.remove("on")});
 $("qs").onclick=function(e){var b=e.target.closest(".sv");if(b)qmOpen(+b.getAttribute("data-q"))};
 render();load();setInterval(load,EVERY);
+</script>
+<script>
+(function(){
+var OFF={"1": ["أسيل عبدالله القرشي", "ألين وليد الحربي", "تالة عتاب السيامي", "جانيت علي فردان", "جنى سعد زبرماوي", "جوري إبراهيم الغامدي", "رتيل مازن الأحمدي", "روين عبدالعزيز الحجاجي", "ريما عبدالله شريفي", "رينا يوسف الغامدي", "سمر مطلق المالكي", "سمية إبراهيم الشنقيطي", "غيداء سعيد الشريف", "فاطمة عبدالهادي القرني", "ليال يوسف لبان", "لين أنس التويم", "لين مجدي العتيبي", "نوف سامي جهري", "وجن ساعد الجحدلي", "إيلان سعد الصواط"], "2": ["ألمى أحمد الزهراني", "أمل لافي الظفيري", "إيمان شكري سين جي", "تالين بدر مداح", "تالين محمد نجار", "جنى عبدالستار جوهرجي", "دانة نايف الحربي", "ريما عبدالعزيز الزهراني", "شادن يوسف البطحي", "شهد عايد السلمي", "صبا عبدالله الزهراني", "لارين عبدالله فلمبان", "ليان رضا كردي", "مريم حمزة الشامي", "ملاذ بادر الدعجاني", "منار خالد نصيف", "ملاذ محمد القرني", "ألين عبدالرحمن القارحي", "ريما عبدالعزيز الغامدي"], "3": ["آية منصور مساوى", "أصايل تركي الثقفي", "أنجي حسين سمكري", "تولين محمد بناء", "حلا رائد خان", "حنين خالد العتيبي", "ديالا ياسين الحربي", "ريتال سلطان البنيان", "فاطمة سلطان الحازمي", "لجين عيسى نور ولي", "ليان عمار صميلي", "ليان يحيى الودعاني", "مريم عثمان هوساوي", "وتين عبدالوهاب الهاشمي الأمير", "ود مصطفى الفلاتي", "وفاء محمد الشهري", "عبير عثمان العمري", "فرح فارس بدر"]};
+var SHW={"وتين عبدالوهاب الهاشمي الأمير":"وتين عبدالوهاب الهاشمي"};
+var UNI="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="دخول الاختبارات";
+var nK=function(s){return String(s||"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[ًٌٍَُِّْـ]/g,"").replace(/\s+/g," ").trim().toLowerCase()};
+function ed(x,y){if(Math.abs(x.length-y.length)>1)return 9;var d=[];for(var j=0;j<=y.length;j++)d[j]=j;for(var i=1;i<=x.length;i++){var p=d[0];d[0]=i;for(var j=1;j<=y.length;j++){var t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(x[i-1]===y[j-1]?0:1));p=t}}return d[y.length]}
+function tw(x,y){return x===y||(x.length>=4&&y.length>=4&&ed(x.replace(/^ال/,""),y.replace(/^ال/,""))<=1)}
+function findOff(nm,c){var a=nK(nm).split(" ");if(a.length<2)return null;var L=OFF[c]||[];
+ for(var q=0;q<L.length;q++)if(nK(L[q])===a.join(" "))return L[q];
+ for(var q=0;q<L.length;q++){var b=nK(L[q]).split(" ");if(!tw(a[0],b[0]))continue;var j=1,ok=true;for(var i=1;i<a.length;i++){while(j<b.length&&!tw(a[i],b[j]))j++;if(j>=b.length){ok=false;break}j++}if(ok)return L[q]}return null}
+function digits(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})}
+function esc2(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+var PR=[];
+function today(){var d=new Date();d.setHours(0,0,0,0);return d.getTime()}
+function draw(){
+ var t0=today(),inS={},dnS={};
+ PR.forEach(function(r){if(r["الاختبار"]!==QUIZ)return;if(new Date(r["الوقت"]).getTime()<t0)return;var c=String(r["الفصل"]);var o=findOff(r["اسم الطالبة"],c);if(o)inS[c+"|"+o]=1});
+ (window.rows||[]).forEach(function(r){if(+r.t<t0)return;var c=String(r.cls);var o=findOff(r.name,c);if(o)dnS[c+"|"+o]=1});
+ var cs=window.fC?[window.fC]:["1","2","3"],h="",TI=0,TD=0,TT=0;
+ cs.forEach(function(c){var L=OFF[c]||[],ni=0,nd=0,items="";
+  L.forEach(function(n){var k=c+"|"+n,st=dnS[k]?"dn":(inS[k]?"in":"");if(st)ni++;if(st=="dn")nd++;
+   items+='<span class="pn '+st+'"><i></i>'+esc2(SHW[n]||n)+'</span>'});
+  TI+=ni;TD+=nd;TT+=L.length;
+  h+='<div class="pcol"><h3>أولى '+digits(c)+' <small>· دخلت '+digits(ni)+' من '+digits(L.length)+'</small></h3><div class="plist">'+items+'</div></div>'});
+ var box=document.getElementById("pr");box.className="pcols"+(cs.length==1?" one":"");box.innerHTML=h;
+ document.getElementById("prs").textContent="دخلت "+digits(TI)+" من "+digits(TT)+" · سلّمت "+digits(TD);
+}
+function pull(){var cb="pcb"+Date.now(),sc=document.createElement("script");
+ window[cb]=function(d){delete window[cb];sc.remove();PR=(d&&d.rows)||[];draw()};
+ sc.onerror=function(){delete window[cb];sc.remove();draw()};
+ sc.src=UNI+"?tab="+encodeURIComponent(TAB)+"&callback="+cb+"&_="+Date.now();document.body.appendChild(sc)}
+document.getElementById("fc").addEventListener("click",function(){setTimeout(draw,0)});
+draw();pull();setInterval(pull,5000);setInterval(draw,2500);
+})();
 </script>
 </body>
 </html>
