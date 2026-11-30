@@ -88,7 +88,7 @@ async function refreshPlans(){if(!ME||!PL.length)return;
   try{const d=await jsonp(PLANS_API+"?tab="+encodeURIComponent("كل النتائج")+"&ss="+PLANS_SS);const me=nrm(ME),done={};
     (d.rows||[]).forEach(r=>{if(nrm(r["اسم الطالبة"])!==me||nrm(r["فصل الكتاب"])!==nrm(BOOK))return;
       const m=String(r["المهارة"]).match(/م\s*(\d+)/);if(!m)return;const res=String(r["النتيجة"]);
-      const ok=(res.includes("أتقن")||res.includes("صحيح"))&&!res.includes("لم")&&!res.includes("خاطئ");
+      const ok=(res.includes("أتقن")||res.includes("صحيح")||/نف+ّ?ذ/.test(res))&&!res.includes("لم")&&!res.includes("خاطئ");
       const t=/إثرا|اثرا/.test(String(r["الخطة"]))?"e":"r";if(ok)done[t+m[1]]=1;});
     drawPlans(done);}catch(e){}}
 addEventListener("pageshow",refreshPlans);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshPlans()});
