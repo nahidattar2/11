@@ -330,6 +330,7 @@ $("go").onclick=function(){
  if(st.ord&&st.opt){ORD=st.ord;OPT=st.opt}else mk();build();
  ans=st.a||Q.map(function(){return null});
  if(st.st=="done"){finish(st.auto,true);return}
+ try{if(!sessionStorage.getItem("pinged36")){sessionStorage.setItem("pinged36","1");pingIn()}}catch(e){pingIn()}
  left=T-Math.floor((Date.now()-t0)/1000);
  if(left<=0){left=0;finish(true);return}
  show("s1");render();tick();iv=setInterval(tick,1000);
