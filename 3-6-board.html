@@ -88,16 +88,16 @@ li:nth-child(3) .rk{background:#b9733f;color:#fff}
 .note{text-align:center;color:var(--mut);font-size:.85rem;margin:-6px 0 10px}
 #qmf svg{max-width:380px!important}
 .pres{margin:14px 0}.pres h2 small{font-size:14px;color:var(--mut);font-weight:700;margin-inline-start:8px}
-.pcols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.pcols.one{grid-template-columns:1fr}
+.pcols{display:grid;grid-template-columns:1fr;gap:14px}
 .pcol h3{margin:0 0 6px;font-size:16px;color:var(--pri)}.pcol h3 small{color:var(--mut);font-weight:700}
-.plist{display:flex;flex-wrap:wrap;gap:6px}.pcols.one .plist{display:grid;grid-template-columns:repeat(3,1fr)}
+.plist{display:grid;gap:6px}
 .pn{display:flex;align-items:center;gap:6px;background:#fdecea;color:#9b2a22;border:1px solid #f3c4bf;border-radius:20px;padding:3px 10px;font-weight:700;font-size:14px}
 .pn i{width:11px;height:11px;border-radius:50%;flex:none;background:#d0453a;box-shadow:0 0 0 3px rgba(208,69,58,.15)}
 .pn.in i{background:#1a9e5a;box-shadow:0 0 0 3px rgba(26,158,90,.2);animation:pl 1.6s infinite}.pn.in{background:#fff;color:var(--tx);border-color:#9fd9b8}.pn.dn i{background:#1a9e5a}.pn.dn{background:#e3f5ea;color:#137a45;border-color:#9fd9b8}
 .pn.dn::after{content:"✓";color:#137a45;font-weight:900}
 @keyframes pl{50%{box-shadow:0 0 0 6px rgba(26,158,90,.05)}}
 .plg{font-size:13px;color:var(--mut);margin-top:8px}.plg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 10px;vertical-align:middle}
-@media(max-width:800px){.pcols{grid-template-columns:1fr}.pcols.one .plist{grid-template-columns:1fr 1fr}}
+@media(max-width:800px){.plist{grid-template-columns:1fr 1fr!important}}
 </style>
 </head>
 <body>
@@ -298,10 +298,10 @@ function draw(){
  var cs=window.fC?[window.fC]:["1","2","3"],h="",TI=0,TD=0,TT=0;
  cs.forEach(function(c){var L=OFF[c]||[],ni=0,nd=0,items="";
   L.forEach(function(n){var k=c+"|"+n,st=dnS[k]?"dn":(inS[k]?"in":"");if(st)ni++;if(st=="dn")nd++;
-   items+='<span class="pn '+st+'"><i></i>'+esc2(SHW[n]||n)+'</span>'});
+   var w=(SHW[n]||n).split(' '),lw=w[w.length-1];if(lw.length<=2&&w.length>2)lw=w[w.length-2]+' '+lw;items+='<span class="pn '+st+'" title="'+esc2(n)+'"><i></i>'+esc2(w.length>1?w[0]+' '+lw:n)+'</span>'});
   TI+=ni;TD+=nd;TT+=L.length;
-  h+='<div class="pcol"><h3>أولى '+digits(c)+' <small>· دخلت '+digits(ni)+' من '+digits(L.length)+'</small></h3><div class="plist">'+items+'</div></div>'});
- var box=document.getElementById("pr");box.className="pcols"+(cs.length==1?" one":"");box.innerHTML=h;
+  h+='<div class="pcol"><h3>أولى '+digits(c)+' <small>· دخلت '+digits(ni)+' من '+digits(L.length)+'</small></h3><div class="plist" style="grid-template-columns:repeat('+Math.ceil(L.length/4)+',1fr)">'+items+'</div></div>'});
+ var box=document.getElementById("pr");box.className="pcols";box.innerHTML=h;
  document.getElementById("prs").textContent="دخلت "+digits(TI)+" من "+digits(TT)+" · سلّمت "+digits(TD);
 }
 function pull(){var cb="pcb"+Date.now(),sc=document.createElement("script");
