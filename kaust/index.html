@@ -3,7 +3,7 @@
 <meta property="og:title" content="رحلة الموهوبات إلى مسابقة كاوست للرياضيات">
 <meta property="og:description" content="اختبارات تدريبية متدرجة وملخصات وقوانين — إعداد: ناهد علي عطار">
 <meta property="og:image" content="https://nahidattar2.github.io/11/kaust/og.jpg"><meta property="og:type" content="website">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 <style>
 .hero{text-align:center;padding:44px 22px 34px;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;inset:auto -20% -60% -20%;height:70%;background:radial-gradient(closest-side,rgba(212,175,106,.18),transparent);pointer-events:none}
@@ -13,7 +13,7 @@
 .cd{display:flex;gap:10px;justify-content:center;margin:24px 0 6px;flex-wrap:wrap}
 .cd div{min-width:84px;border:1px solid var(--line);border-radius:18px;padding:10px 8px;background:rgba(0,0,0,.18)}
 .cd b{display:block;font-size:30px;color:var(--gold2);line-height:1.2}.cd .big{min-width:170px;padding:14px 26px}.cd .big b{font-size:64px}.cds{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}.cdb{border:1px solid var(--line);border-radius:22px;padding:14px 10px 12px;background:rgba(0,0,0,.14)}.cdb .cd{margin:12px 0 6px}@media(max-width:640px){.cds{grid-template-columns:1fr}}.cdt{margin-top:0;font-size:20px;font-weight:900;color:#fff}
-.dq{margin:18px 0;border:1px solid rgba(255,211,122,.45)}.dq h2{font-size:20px;margin-bottom:6px}.dq .qt{font-size:18px;font-weight:700;margin:8px 0}.dq .ops{display:flex;gap:8px;flex-wrap:wrap}.dq .op{border:1px solid var(--line);border-radius:30px;padding:6px 16px;background:rgba(255,255,255,.04);color:inherit;font-family:inherit;font-size:16px;cursor:pointer}.dq .op.right{background:rgba(60,207,145,.2);border-color:var(--ok)}.dq .op.wrong{background:rgba(255,122,122,.15);border-color:var(--bad)}.dq .sol{margin-top:10px;color:var(--gold2)}.cd span{font-size:12.5px;color:var(--mut)}
+.dq{margin:18px 0;border:1px solid rgba(255,211,122,.45)}.dq h2{font-size:20px;margin-bottom:6px}.dq .qt{font-size:18px;font-weight:700;margin:8px 0}.dq .ops{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}.dq .op{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:84px;border:1px solid var(--line);border-radius:16px;padding:10px 8px;background:rgba(255,255,255,.04);color:inherit;font-family:inherit;font-size:16px;cursor:pointer}.dq .op.right{background:rgba(60,207,145,.2);border-color:var(--ok)}.dq .op.wrong{background:rgba(255,122,122,.15);border-color:var(--bad)}.dq .sol{margin-top:10px;color:var(--gold2)}.cd span{font-size:12.5px;color:var(--mut)}
 .cdl{color:var(--mut);font-size:13.5px}
 .alert{display:flex;gap:12px;align-items:center;border:1px solid rgba(255,211,122,.5);background:rgba(255,211,122,.08);border-radius:18px;padding:12px 16px;margin:18px 0;font-weight:700;color:#ffe2a6}
 .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}
@@ -65,7 +65,7 @@
 </div>
 <div id="ftr"></div>
 </div>
-<script src="data.js"></script><script src="daily.js"></script>
+<script src="data.js?v=4"></script><script src="daily.js?v=4"></script>
 <script>
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
 function cdx(id,iso){var t=new Date(iso)-Date.now(),d=Math.max(0,Math.ceil(t/864e5)),h=Math.max(0,Math.floor(t/36e5)),m=Math.max(0,Math.floor(t/6e4)%60),el=document.getElementById(id);
@@ -84,7 +84,7 @@ document.getElementById("path").innerHTML=h;
  var nm="",prev=null;try{nm=localStorage.getItem("ka-name")||"";prev=JSON.parse(localStorage.getItem("ka-dq-"+k)||"null")}catch(e){}
  el.innerHTML='<h2 class="gold">✦ سؤال اليوم <span class="chip d'+q.d+'">'+DN[q.d]+'</span> <small style="color:var(--mut);font-size:13px">'+q.tg+' · أسرع إجابة صحيحة تتصدّر لوحة المتابعة</small></h2><div class="qt">'+q.q+'</div>'+
  (nm?'':'<input id="dqn" placeholder="اكتبي اسمكِ الثلاثي أولًا" style="width:100%;max-width:360px;margin:4px 0 10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:#132a4d;color:var(--tx);font-family:inherit;font-size:15px">')+
- '<div class="ops">'+q.o.map(function(o,i){return '<button class="op" data-i="'+i+'"><b dir="ltr">('+L[i]+')</b> '+o+'</button>'}).join('')+'</div><div class="sol" id="dqs"></div><a class="back" href="board.html#dq" style="display:inline-block;margin-top:10px">📊 من أجابت اليوم؟</a>';
+ '<div class="ops">'+q.o.map(function(o,i){return '<button class="op" data-i="'+i+'"><b dir="ltr" style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold2);font-family:Georgia,serif">'+L[i]+'</b><span>'+o+'</span></button>'}).join('')+'</div><div class="sol" id="dqs"></div><a class="back" href="board.html#dq" style="display:inline-block;margin-top:10px">📊 من أجابت اليوم؟</a>';
  function reveal(i){el.dataset.done=1;el.querySelectorAll(".op").forEach(function(x){if(+x.dataset.i===q.a)x.classList.add("right");if(+x.dataset.i===i&&i!==q.a)x.classList.add("wrong")});document.getElementById("dqs").innerHTML=(i===q.a?'✔ أحسنتِ! ':'✘ الإجابة ('+L[q.a]+'). ')+q.s}
  if(prev)reveal(prev.i);
  el.querySelectorAll(".op").forEach(function(b){b.onclick=function(){if(el.dataset.done)return;var who=nm||((document.getElementById("dqn")||{}).value||"").replace(/\s+/g," ").trim();
@@ -93,4 +93,4 @@ document.getElementById("path").innerHTML=h;
   var i=+b.dataset.i;reveal(i);
   try{fetch("https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:"سؤال اليوم كاوست",row:{"التاريخ":k,"الطالبة":who,"الإجابة":L[i],"النتيجة":i===q.a?"صحيحة":"خاطئة"}})})}catch(e){}}})})();
 var p=Math.round(100*got/tot);document.getElementById("pg").style.width=p+"%";document.getElementById("pgt").textContent="مستواكِ في مسار التدريب: "+ar(p)+"٪ (مجموع أفضل نتائجكِ "+ar(got)+" من "+ar(tot)+")";
-</script><script src="shell.js"></script></body></html>
+</script><script src="shell.js?v=4"></script></body></html>

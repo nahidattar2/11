@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة متابعة مستوى المتسابقات — تدريب مسابقة كاوست</title><link rel="stylesheet" href="style.css">
+<title>لوحة متابعة مستوى المتسابقات — تدريب مسابقة كاوست</title><link rel="stylesheet" href="style.css?v=4">
 <style>
 .head{text-align:center;padding:30px 20px}.head h1{font-size:32px}.head p{color:var(--mut);margin:6px 0 0}
 .kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
@@ -42,7 +42,7 @@ tr.me td{background:rgba(212,175,106,.14)}tr.hide{display:none}
 <p class="note">النقاط = مجموع أفضل درجات الطالبة في كل الاختبارات. نجمة الأسبوع: أعلى نقاط في اختبارات هذا الأسبوع (من الأحد). الوسام حسب الدقة في الاختبارات التي حلّتها الطالبة: 💎 ٩٠٪ فأكثر · 🥇 ٧٥٪ · 🥈 ٥٠٪ · 🥉 أقل من ٥٠٪. والتقدم في المسار = مجموع أفضل الدرجات من مجموع درجات كل الاختبارات.</p>
 <div id="ftr"></div>
 </div>
-<script src="data.js"></script><script src="roster.js"></script>
+<script src="data.js?v=4"></script><script src="roster.js"></script>
 <script>
 var API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="متابعة تدريب كاوست";
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
@@ -92,4 +92,4 @@ function drawDQ(rows){var k=today(),seen={},L=[];rows.forEach(function(r){var dt
 function loadDQ(){var cb="kd"+Date.now(),sc=document.createElement("script");window[cb]=function(d){delete window[cb];sc.remove();drawDQ((d&&d.rows)||[])};sc.onerror=function(){sc.remove()};
  sc.src=API+"?tab="+encodeURIComponent("سؤال اليوم كاوست")+"&callback="+cb+"&_="+Date.now();document.body.appendChild(sc)}
 load();loadDQ();setInterval(function(){load();loadDQ()},60000);
-</script><script src="shell.js"></script></body></html>
+</script><script src="shell.js?v=4"></script></body></html>

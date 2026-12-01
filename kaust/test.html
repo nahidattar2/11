@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>تدريب مسابقة كاوست للرياضيات</title><link rel="stylesheet" href="style.css">
+<title>تدريب مسابقة كاوست للرياضيات</title><link rel="stylesheet" href="style.css?v=4">
 <style>
 .intro{text-align:center;padding:40px 24px}
 .intro .ic{font-size:44px;width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(212,175,106,.08);color:var(--gold2)}
@@ -12,8 +12,8 @@
 .qn{color:var(--gold2);font-weight:800}.tm{color:var(--mut);font-size:13.5px}
 .qt{font-size:19px;font-weight:700;margin:6px 0 14px}
 .tg{color:var(--mut);font-size:12.5px}
-.ops{display:grid;gap:10px;margin:14px 0}
-.op{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);cursor:pointer;font-size:17px;font-family:inherit;color:inherit;text-align:right;transition:.15s}
+.ops{display:grid;gap:10px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.op{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center!important;gap:8px;padding:12px 10px;min-height:96px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);cursor:pointer;font-size:17px;font-family:inherit;color:inherit;text-align:right;transition:.15s}
 .op:hover{border-color:var(--gold);background:rgba(212,175,106,.07)}
 .op .L{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:1px solid var(--line);color:var(--gold2);direction:ltr;font-family:Georgia,serif}
 .op.sel{border-color:var(--gold);background:rgba(212,175,106,.13)}
@@ -36,7 +36,7 @@
 <div id="app" class="card"></div>
 <div id="ftr"></div>
 </div>
-<script src="data.js"></script><script src="roster.js"></script>
+<script src="data.js?v=4"></script><script src="roster.js"></script>
 <script>
 var id=+(new URLSearchParams(location.search).get("t")||1),T=TESTS.filter(function(t){return t.id===id})[0]||TESTS[0],N=T.q.length,LT=["A","B","C","D","E"],
 DN={1:"سهل",2:"متوسط",3:"صعب"},DI={1:"🟢",2:"🟡",3:"🔴"},app=document.getElementById("app"),cur=0,ans=[],seen=[],t0=0,tick=null;
@@ -84,4 +84,4 @@ function finish(){clearInterval(tick);var s=0,by={1:[0,0],2:[0,0],3:[0,0]};T.q.f
  '<div class="act" style="justify-content:center"><button class="btn" onclick="start()">↻ أعيدي التدريب</button><a class="btn ghost" href="board.html">📊 لوحة المتابعة</a><a class="btn ghost" href="index.html">🏠 الرئيسية</a></div>'+
  '<div class="rv"><h3 style="color:var(--gold2);margin:18px 0 6px">مراجعة الحلول</h3>'+T.q.map(function(q,i){var ok=ans[i]===q.a;return '<details><summary>'+(ok?'✅':'❌')+' السؤال '+ar(i+1)+' · '+q.tg+'</summary><div class="qt" style="font-size:16px">'+q.q+'</div>'+(q.f||'')+'<div class="box sol"><b>الإجابة ('+LT[q.a]+'): </b>'+q.o[q.a]+'<br>'+q.s+'</div></details>'}).join('')+'</div></div>'}
 intro();
-</script><script src="shell.js"></script></body></html>
+</script><script src="shell.js?v=4"></script></body></html>
