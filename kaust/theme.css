@@ -1,0 +1,40 @@
+/* ب: عاجي وكحلي — خلفية فاتحة راقية مثل موقع أكاديمية كاوست */
+:root{--tx:#0b2a4f;--mut:#5c6b82;--gold2:#a77b2c;--line:rgba(167,123,44,.35);--card:#fff}
+body{background:linear-gradient(180deg,#f6f1e6,#efe7d6)!important;color:#0b2a4f!important}
+body:before{opacity:.25;background-image:radial-gradient(circle at 1px 1px,#d8c9a6 1px,transparent 0)!important}
+.mast{margin:-26px calc(50% - 50vw) 26px!important;padding:0 calc(50vw - 50%)!important}
+.card,.st,.tl div,.lib a,.cdb,.kp div{background:#fff!important;border:1px solid #e6d9bd!important;box-shadow:0 14px 34px rgba(11,42,79,.10)!important;color:#0b2a4f}
+.hero{background:linear-gradient(160deg,#0b2a4f,#123d6e)!important;color:#fff;border:0!important}
+.hero p,.hero .cdl{color:#cfd9ea!important}.hero .cdt{color:#fff!important}.hero .eyebrow{color:#f3dca4;border-color:rgba(243,220,164,.4)}
+.hero .cdb{background:rgba(255,255,255,.06)!important;border-color:rgba(243,220,164,.35)!important;box-shadow:none!important}
+.cd div{background:#081d3a!important;border-color:rgba(243,220,164,.45)!important}
+.gold{background:linear-gradient(90deg,#b8893a,#8a6420)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.hero .gold{background:linear-gradient(90deg,#f7e7bd,#d4af6a 45%,#f3dca4)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.alert{background:#fff4dc!important;color:#8a5a10!important;border-color:#f0c977!important}
+.dq .op,.op{color:#0b2a4f!important;background:#fbf8f1!important}
+.st .n{color:#0b2a4f}.btn.ghost{color:#0b2a4f!important}.hero .btn.ghost{color:#f3dca4!important}
+.m{color:#0b2a4f}.hero .m{color:#fff}
+.hero .cd b{color:#f3dca4!important}.hero .cd span{color:#cfd9ea!important}.dq input{background:#f6f1e6!important;color:#0b2a4f!important}
+/* مكونات بقية الصفحات */
+.mast{margin-top:-26px!important}
+.foot{color:#5c6b82}.sig div{background:#fff;border-color:#e6d9bd!important}.sig b{color:#8a6420}
+.back{color:#8a6420;border-color:#e6d9bd;background:#fff}.mast .back{color:#f3dca4;background:transparent;border-color:rgba(243,220,164,.4)}.mback{background:#0b2a4f!important;padding-bottom:10px!important}
+.chip.d1{color:#13804f;background:#e7f7ef}.chip.d2{color:#9a6a00;background:#fff4d6}.chip.d3{color:#b42e2e;background:#fde9e9}
+.op{border-color:#e6d9bd!important}.op:hover{background:#fff6e2!important}.op .L,.dq .op b{color:#8a6420!important;border-color:#e6d9bd!important}
+.op.sel{background:#fff1d0!important;border-color:#c9a24a!important}
+.op.right{background:#e3f6ec!important;border-color:#2fb37a!important}.op.wrong{background:#fde9e9!important;border-color:#e06a6a!important}
+.box.hint{background:#fff7e6;color:#8a5a10;border-color:#f0c977}.box.sol{background:#f7f9fc;border-color:#dfe6f0;color:#0b2a4f}.box.sol b{color:#8a6420}
+.stages i{background:#e9e1cf}.qn{color:#8a6420}.qt{color:#0b2a4f}.intro .ic{background:#fff6e2;color:#8a6420;border-color:#e6d9bd}
+.ring>div{background:#fff!important}.ring b{color:#8a6420}.lv div{background:#fff;border-color:#e6d9bd}.rv details{border-color:#eee}
+input,select{background:#fbf8f1!important;color:#0b2a4f!important;border-color:#e6d9bd!important}
+.law{background:#fbf8f1!important;border-color:#eadfc6!important;color:#0b2a4f}.law b{color:#8a6420}.law .ex{color:#5c6b82;border-color:#e6d9bd}
+.unit h2 i,.st .n{color:#0b2a4f}.toc a{background:#fff;color:#8a6420}
+.wk ul,.roles ul{color:#2a3b55!important}.wk .d{background:linear-gradient(160deg,#f7ecd2,#fbf6ea)!important}.wk .d b{color:#8a6420}.wk.ex .d{background:#fde9e9!important}
+.goals div,.day div,.meta div,.roles div{background:#fff!important;border-color:#e6d9bd!important;color:#0b2a4f}.day b,.meta b,.roles b{color:#8a6420}
+table{background:#fff!important}th{background:#0b2a4f!important;color:#f3dca4!important}td{border-color:#f0e9da!important;color:#0b2a4f}.sc small,.none{color:#8a96a8}
+.pb{background:#efe7d6}.rk{background:#f2ecdf}tr.me td{background:#fff3d6!important}
+.pod>div,.aw div,.dql div{background:#fff!important;border-color:#e6d9bd!important}.pod .p1{background:linear-gradient(170deg,#fff1cf,#fff)!important}.pod small,.aw b{color:#8a6420}
+.dql .ok{background:#e9f8f0!important;border-color:#9fdcbf!important}.dql i{background:#f2ecdf}
+.prog{background:#e9e1cf}.st .sc b{color:#8a6420}.st.lock .n{background:#eee;color:#999}
+.tl b,.lib b{color:#8a6420}.kp b{color:#8a6420}
+.fig{color:#0b2a4f!important}
