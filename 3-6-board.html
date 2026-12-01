@@ -123,7 +123,7 @@ li:nth-child(3) .rk{background:#b9733f;color:#fff}
   <div class="st"><b id="pc">–</b><span>نسبة الإتقان</span></div>
 </div>
 <div class="card pres"><h2>👀 حضور الاختبار الآن <small id="prs"></small></h2><div id="pr" class="pcols"></div>
-<div class="plg"><i style="background:#d0453a"></i>لم تدخل <i style="background:#1a9e5a"></i>داخل الاختبار الآن <i style="background:#1a9e5a"></i>✓ سلّمت</div></div>
+<div class="plg"><i style="background:#d0453a"></i>تظهر هنا أسماء الطالبات اللاتي لم يدخلن الاختبار فقط، ويختفي الاسم بمجرد دخول الطالبة</div></div>
 <div class="grid">
   <div class="card"><h2>درجات الطالبات</h2><div class="chw"><div class="ch" id="ch"></div></div><p class="empty" id="em">بانتظار أول تسليم…</p></div>
   <div class="card"><h2>نسبة الإجابات الصحيحة لكل سؤال</h2><div id="qs"></div></div>
@@ -300,9 +300,9 @@ function draw(){
  var cs=window.fC?[window.fC]:["1","2","3"],h="",TI=0,TD=0,TT=0;
  cs.forEach(function(c){var L=OFF[c]||[],ni=0,nd=0,items="";
   L.forEach(function(n){var k=c+"|"+n,st=dnS[k]?"dn":(inS[k]?"in":"");if(st)ni++;if(st=="dn")nd++;
-   var w=(SHW[n]||n).split(' '),lw=w[w.length-1];if(lw.length<=2&&w.length>2)lw=w[w.length-2]+' '+lw;items+='<span class="pn '+st+'" title="'+esc2(n)+'"><i></i>'+esc2(w.length>1?w[0]+' '+lw:n)+'</span>'});
+   if(st)return;var w=(SHW[n]||n).split(' '),lw=w[w.length-1];if(lw.length<=2&&w.length>2)lw=w[w.length-2]+' '+lw;items+='<span class="pn '+st+'" title="'+esc2(n)+'"><i></i>'+esc2(w.length>1?w[0]+' '+lw:n)+'</span>'});
   TI+=ni;TD+=nd;TT+=L.length;
-  h+='<div class="pcol"><h3>أولى '+digits(c)+' <small>· دخلت '+digits(ni)+' من '+digits(L.length)+'</small></h3><div class="plist" style="grid-template-columns:repeat('+Math.ceil(L.length/4)+',1fr)">'+items+'</div></div>'});
+  h+='<div class="pcol"><h3>أولى '+digits(c)+' <small>· دخلت '+digits(ni)+' من '+digits(L.length)+' · لم تدخل '+digits(L.length-ni)+'</small></h3>'+(items?'<div class="plist" style="grid-template-columns:repeat(5,1fr)">'+items+'</div>':'<div style="color:#1a9e5a;font-weight:700;padding:4px 2px">✅ دخلت جميع طالبات الفصل</div>')+'</div>'});
  var un=Object.keys(UN);if(un.length)h+='<div class="pcol"><h3>⚠️ أسماء لم تُطابق القائمة <small>· تحقّقي من كتابتها</small></h3><div class="plist" style="grid-template-columns:repeat(5,1fr)">'+un.map(function(n){return '<span class="pn un"><i></i>'+esc2(n)+'</span>'}).join('')+'</div></div>';
  var box=document.getElementById("pr");box.className="pcols";box.innerHTML=h;
  document.getElementById("prs").textContent="دخلت "+digits(TI)+" من "+digits(TT)+" · سلّمت "+digits(TD);
