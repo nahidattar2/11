@@ -71,7 +71,8 @@ function show(){var q=T.q[cur],st="";
  document.getElementById("hn").onclick=function(){document.getElementById("hb").innerHTML='<div class="box hint">💡 '+q.h+'</div>';this.disabled=true};
  document.getElementById("ck").onclick=function(){
   if(ans[cur]==null){ans[cur]=sel;var ok=sel===q.a;app.querySelectorAll(".op").forEach(function(x){var i=+x.dataset.i;if(i===q.a)x.classList.add("right");else if(i===sel)x.classList.add("wrong")});
-   document.getElementById("sb").innerHTML='<div class="box sol"><b>'+(ok?'✔ أحسنتِ! ':'✘ الإجابة الصحيحة ('+LT[q.a]+'). ')+'</b>'+q.s+'</div>';
+   document.getElementById("sb").innerHTML='<div class="box sol" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+(ok?'✔ أحسنتِ! إجابتكِ صحيحة':'✘ الإجابة الصحيحة ('+LT[q.a]+')')+'</b><button class="btn ghost" id="sw" style="padding:7px 18px;font-size:14px">📝 طريقة الحل</button></div><div class="box sol" id="swb" style="display:none">📝 '+q.s+'</div>';
+   document.getElementById("sw").onclick=function(){var x=document.getElementById("swb"),o=x.style.display==="none";x.style.display=o?"block":"none";this.textContent=o?"إخفاء طريقة الحل":"📝 طريقة الحل"};
    this.textContent=cur<N-1?"السؤال التالي ←":"النتيجة ✦";var st=app.querySelectorAll(".stages i")[cur];st.classList.add(ok?"ok":"no")}
   else{cur++;cur<N?show():finish()}}}
 function finish(){clearInterval(tick);var s=0,by={1:[0,0],2:[0,0],3:[0,0]};T.q.forEach(function(q,i){by[q.d][1]++;if(ans[i]===q.a){s++;by[q.d][0]++}});
