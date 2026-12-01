@@ -12,7 +12,8 @@
 .hero p{color:var(--mut);max-width:620px;margin:12px auto 0}
 .cd{display:flex;gap:10px;justify-content:center;margin:24px 0 6px;flex-wrap:wrap}
 .cd div{min-width:84px;border:1px solid var(--line);border-radius:18px;padding:10px 8px;background:rgba(0,0,0,.18)}
-.cd b{display:block;font-size:30px;color:var(--gold2);line-height:1.2}.cd span{font-size:12.5px;color:var(--mut)}
+.cd b{display:block;font-size:30px;color:var(--gold2);line-height:1.2}.cd .big{min-width:170px;padding:14px 26px}.cd .big b{font-size:64px}.cdt{margin-top:22px;font-size:20px;font-weight:900;color:#fff}
+.dq{margin:18px 0;border:1px solid rgba(255,211,122,.45)}.dq h2{font-size:20px;margin-bottom:6px}.dq .qt{font-size:18px;font-weight:700;margin:8px 0}.dq .ops{display:flex;gap:8px;flex-wrap:wrap}.dq .op{border:1px solid var(--line);border-radius:30px;padding:6px 16px;background:rgba(255,255,255,.04);color:inherit;font-family:inherit;font-size:16px;cursor:pointer}.dq .op.right{background:rgba(60,207,145,.2);border-color:var(--ok)}.dq .op.wrong{background:rgba(255,122,122,.15);border-color:var(--bad)}.dq .sol{margin-top:10px;color:var(--gold2)}.cd span{font-size:12.5px;color:var(--mut)}
 .cdl{color:var(--mut);font-size:13.5px}
 .alert{display:flex;gap:12px;align-items:center;border:1px solid rgba(255,211,122,.5);background:rgba(255,211,122,.08);border-radius:18px;padding:12px 16px;margin:18px 0;font-weight:700;color:#ffe2a6}
 .tl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 30px}
@@ -39,11 +40,12 @@
 <section class="card hero">
  <span class="eyebrow">✦ برنامج إعداد المتسابقات ✦</span>
  <h1 class="gold">رحلة الموهوبات إلى<br>مسابقة كاوست للرياضيات</h1>
- <p>تدريب متدرج من السهل إلى الصعب: ملخصات وقوانين، واختبارات إلكترونية بنمط المسابقة، وحلول فورية تُريكِ تحسّن مستواكِ خطوة بخطوة.</p>
- <div class="cd" id="cd"></div><div class="cdl">على الاختبار الحضوري للمرحلة الأولى · السبت ٢٣ يناير ٢٠٢٧</div>
+ <p>تدريب متدرج من السهل إلى الصعب: ملخصات وقوانين، واختبارات إلكترونية بنمط المسابقة،<br>وحلول فورية تُريكِ تحسّن مستواكِ خطوة بخطوة.</p>
+ <div class="cdt">⏳ باقي على الاختبار</div><div class="cd" id="cd"></div><div class="cdl">الاختبار الحضوري للمرحلة الأولى · السبت ٢٣ يناير ٢٠٢٧</div>
  <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="board.html">📊 لوحة متابعة المستوى</a><a class="btn ghost" href="test.html?t=1">ابدئي الاختبار ١ ✦</a></div>
 </section>
 
+<section class="card dq" id="dq" style="display:none"></section>
 <div class="alert">⏳ آخر موعد للتسجيل في المسابقة: ١٢ ديسمبر ٢٠٢٦ — تأكدي من اكتمال تسجيلك.</div>
 
 <div class="tl">
@@ -63,16 +65,22 @@
 </div>
 <div id="ftr"></div>
 </div>
-<script src="data.js"></script>
+<script src="data.js"></script><script src="daily.js"></script>
 <script>
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
-(function cd(){var t=new Date("2027-01-23T08:00:00+03:00")-Date.now(),d=Math.max(0,Math.floor(t/864e5)),h=Math.max(0,Math.floor(t/36e5)%24),m=Math.max(0,Math.floor(t/6e4)%60);
- document.getElementById("cd").innerHTML='<div><b>'+ar(d)+'</b><span>يوم</span></div><div><b>'+ar(h)+'</b><span>ساعة</span></div><div><b>'+ar(m)+'</b><span>دقيقة</span></div>';setTimeout(cd,30000)})();
+(function cd(){var t=new Date("2027-01-23T08:00:00+03:00")-Date.now(),d=Math.max(0,Math.ceil(t/864e5)),h=Math.max(0,Math.floor(t/36e5)),m=Math.max(0,Math.floor(t/6e4)%60),el=document.getElementById("cd");
+ if(t<=0)el.innerHTML='<div class="big"><b>🏁</b><span>بالتوفيق يا بطلات!</span></div>';
+ else if(t<=864e5)el.innerHTML='<div class="big"><b>'+ar(h)+'</b><span>ساعة</span></div><div><b>'+ar(m)+'</b><span>دقيقة</span></div>';
+ else if(t<=2*864e5)el.innerHTML='<div class="big"><b>'+ar(d)+'</b><span>'+(d==2?'يومان':'يوم')+'</span></div><div><b>'+ar(h)+'</b><span>ساعة</span></div>';
+ else el.innerHTML='<div class="big"><b>'+ar(d)+'</b><span>يومًا</span></div>';setTimeout(cd,30000)})();
 var WK=["الأسبوع ١","الأسبوع ٢","الأسبوع ٣","الأسبوع ٤","الأسبوع ٥"],h="",tot=0,got=0;
 TESTS.forEach(function(t,i){var b=null;try{b=JSON.parse(localStorage.getItem("ka-best-"+t.id)||"null")}catch(e){}tot+=t.q.length;if(b)got+=b.s;
  h+='<a class="st" href="test.html?t='+t.id+'"><div class="n">'+t.ic+'</div><div><small>'+WK[i]+'</small><h3>'+t.title+'</h3><small>'+t.sub+' · '+ar(t.q.length)+' أسئلة</small><div class="lvl"><span class="chip d1">🟢 سهل</span><span class="chip d2">🟡 متوسط</span><span class="chip d3">🔴 صعب</span></div></div>'+
  '<div class="sc">'+(b?'أفضل نتيجة<b>'+ar(b.s)+' / '+ar(t.q.length)+'</b>':'لم تبدئي بعد<b>—</b>')+'</div></a>'});
 ["اختبار محاكٍ (١) بزمن المسابقة","اختبار محاكٍ (٢) بزمن المسابقة"].forEach(function(n,i){h+='<div class="st lock"><div class="n">🔒</div><div><small>الأسبوع '+ar(6+i)+'</small><h3>'+n+'</h3><small>يُفتح لاحقًا حسب الخطة</small></div><div class="sc">قريبًا<b>—</b></div></div>'});
 document.getElementById("path").innerHTML=h;
+(function(){var n=new Date(),k=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2),q=DAILY[k];if(!q)return;var L="ABCDE",DN={1:"🟢 سهل",2:"🟡 متوسط",3:"🔴 صعب"},el=document.getElementById("dq");el.style.display="";
+ el.innerHTML='<h2 class="gold">✦ سؤال اليوم <span class="chip d'+q.d+'">'+DN[q.d]+'</span> <small style="color:var(--mut);font-size:13px">'+q.tg+'</small></h2><div class="qt">'+q.q+'</div><div class="ops">'+q.o.map(function(o,i){return '<button class="op" data-i="'+i+'"><b dir="ltr">('+L[i]+')</b> '+o+'</button>'}).join('')+'</div><div class="sol" id="dqs"></div>';
+ el.querySelectorAll(".op").forEach(function(b){b.onclick=function(){if(el.dataset.done)return;el.dataset.done=1;var i=+b.dataset.i;el.querySelectorAll(".op").forEach(function(x){if(+x.dataset.i===q.a)x.classList.add("right")});if(i!==q.a)b.classList.add("wrong");document.getElementById("dqs").innerHTML=(i===q.a?'✔ أحسنتِ! ':'✘ الإجابة ('+L[q.a]+'). ')+q.s}})})();
 var p=Math.round(100*got/tot);document.getElementById("pg").style.width=p+"%";document.getElementById("pgt").textContent="مستواكِ في مسار التدريب: "+ar(p)+"٪ (مجموع أفضل نتائجكِ "+ar(got)+" من "+ar(tot)+")";
 </script><script src="shell.js"></script></body></html>

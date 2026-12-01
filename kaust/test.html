@@ -81,7 +81,7 @@ function finish(){clearInterval(tick);var s=0,by={1:[0,0],2:[0,0],3:[0,0]};T.q.f
  try{var h=JSON.parse(localStorage.getItem("ka-hist-"+T.id)||"[]");h.push(s);localStorage.setItem("ka-hist-"+T.id,JSON.stringify(h.slice(-10)))}catch(e){}
  app.innerHTML='<div class="res"><h2 class="gold">'+T.title+'</h2><div class="ring" style="background:conic-gradient(var(--gold) '+pct+'%,rgba(255,255,255,.08) 0)"><div style="width:140px;height:140px;border-radius:50%;background:#0c2142;display:grid;place-items:center"><div><b>'+ar(s)+'/'+ar(N)+'</b><small>⏱ '+dt+'</small></div></div></div>'+
  '<div class="msg">'+msg+'</div><div class="lv">'+[1,2,3].map(function(d){return '<div>'+chip(d)+'<b>'+ar(by[d][0])+' / '+ar(by[d][1])+'</b></div>'}).join('')+'</div>'+
- '<div class="act" style="justify-content:center"><button class="btn" onclick="start()">↻ أعيدي التدريب</button><a class="btn ghost" href="board.html">📊 لوحة المتابعة</a><a class="btn ghost" href="index.html">رحلة التدريب</a></div>'+
+ '<div class="act" style="justify-content:center"><button class="btn" onclick="start()">↻ أعيدي التدريب</button><a class="btn ghost" href="board.html">📊 لوحة المتابعة</a><a class="btn ghost" href="index.html">🏠 الرئيسية</a></div>'+
  '<div class="rv"><h3 style="color:var(--gold2);margin:18px 0 6px">مراجعة الحلول</h3>'+T.q.map(function(q,i){var ok=ans[i]===q.a;return '<details><summary>'+(ok?'✅':'❌')+' السؤال '+ar(i+1)+' · '+q.tg+'</summary><div class="qt" style="font-size:16px">'+q.q+'</div>'+(q.f||'')+'<div class="box sol"><b>الإجابة ('+LT[q.a]+'): </b>'+q.o[q.a]+'<br>'+q.s+'</div></details>'}).join('')+'</div></div>'}
 intro();
 </script><script src="shell.js"></script></body></html>
