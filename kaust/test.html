@@ -32,7 +32,7 @@
 .msg{font-size:17px;font-weight:800;margin:6px 0}
 .rv{text-align:right;margin-top:18px}
 @media(max-width:640px){.ops{grid-template-columns:repeat(5,1fr)!important;gap:6px}.op{min-height:0!important;padding:8px 3px!important;gap:5px!important;font-size:14px!important}.op .L{width:28px!important;height:28px!important;font-size:14px}}.rv details{border-top:1px solid rgba(255,255,255,.08);padding:10px 2px}.rv summary{cursor:pointer;font-weight:700}
-.steps{margin:6px 0 0;padding-inline-start:26px;line-height:2;direction:ltr;text-align:left}.steps li{margin:2px 0}</style><link rel="stylesheet" href="theme.css?v=3"></head><body><div class="wrap">
+.steps{display:flex;flex-wrap:wrap;gap:2px 16px;margin:4px 0 0;padding:0;list-style:none;direction:ltr;justify-content:flex-start;counter-reset:st;line-height:1.7}.steps li{counter-increment:st;white-space:nowrap}.steps li:before{content:counter(st)") ";color:#a77b2c;font-size:.8em;font-weight:700}</style><link rel="stylesheet" href="theme.css?v=3"></head><body><div class="wrap">
 <div id="hdr"></div>
 <div id="app" class="card"></div>
 <div id="ftr"></div>
@@ -74,7 +74,7 @@ function show(){var q=T.q[cur],st="";
  var sel=null;
  app.querySelectorAll(".op").forEach(function(b){b.onclick=function(){if(ans[cur]!=null)return;app.querySelectorAll(".op").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");sel=+b.dataset.i;document.getElementById("ck").disabled=false}});
  document.getElementById("hn").onclick=function(){document.getElementById("hb").innerHTML='<div class="box hint">💡 '+q.h+'</div>';this.disabled=true};
- if(q.x)document.getElementById("xn").onclick=function(){var x=document.getElementById("xb"),o=!x.innerHTML;x.innerHTML=o?'<div class="box sol"><b>📘 سؤال مشابه: </b>'+q.x.q+'<div style="margin-top:6px"><b>الحل: </b>'+q.x.s+'</div></div>':'';this.textContent=o?'إخفاء السؤال المشابه':'📘 حل سؤال مشابه'};
+ if(q.x)document.getElementById("xn").onclick=function(){var x=document.getElementById("xb"),o=!x.innerHTML;x.innerHTML=o?'<div class="box sol" style="padding:8px 14px;font-size:15px"><b>📘 سؤال مشابه: </b>'+q.x.q+'<div style="margin-top:4px;display:flex;gap:8px;align-items:baseline;flex-wrap:wrap"><b>الحل:</b><span style="flex:1;min-width:60%">'+q.x.s+'</span></div></div>':'';this.textContent=o?'إخفاء السؤال المشابه':'📘 حل سؤال مشابه'};
  document.getElementById("ck").onclick=function(){
   if(ans[cur]==null){ans[cur]=sel;var ok=sel===q.a;app.querySelectorAll(".op").forEach(function(x){var i=+x.dataset.i;if(i===q.a)x.classList.add("right");else if(i===sel)x.classList.add("wrong")});
    document.getElementById("sb").innerHTML='<div class="box sol" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+(ok?'✔ أحسنتِ! إجابتكِ صحيحة':'✘ الإجابة الصحيحة ('+LT[q.a]+')')+'</b><button class="btn ghost" id="sw" style="padding:7px 18px;font-size:14px">📝 طريقة الحل</button></div><div class="box sol" id="swb" style="display:none">📝 '+q.s+'</div>';
