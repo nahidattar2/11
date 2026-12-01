@@ -30,9 +30,28 @@ tr.me td{background:rgba(212,175,106,.14)}tr.hide{display:none}
 .aw div{border:1px dashed var(--line);border-radius:18px;padding:12px;text-align:center}.aw i{font-style:normal;font-size:26px;display:block}.aw small{color:var(--mut);display:block}.aw b{color:var(--gold2)}
 @media(max-width:640px){.aw{grid-template-columns:1fr}}
 @media(max-width:640px){.kp{grid-template-columns:1fr 1fr}}
+
+.me{padding:16px 18px;margin-bottom:12px}.me h2{font-size:19px;margin:0 0 10px}
+.mg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mg div{background:#fbf8f1;border:1px solid #eadfc6;border-radius:14px;padding:8px;text-align:center}.mg b{display:block;font-size:22px;color:#8a6420;line-height:1.3}.mg small{color:#5c6b82;font-size:12px}
+.msg{margin:10px 0 0;font-weight:700;color:#0b2a4f;font-size:14.5px}
+.race{padding:14px 16px}.rh{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;margin-bottom:8px;flex-wrap:wrap}.rh h2{font-size:19px;margin:0}
+.rr{display:grid;grid-template-columns:28px minmax(90px,1.1fr) 2fr 52px 34px;align-items:center;gap:8px;padding:5px 6px;border-radius:12px;font-size:14px}
+.rr:nth-child(odd){background:#fbf8f1}.rr.mine{background:#fff1cf!important;outline:1.5px solid #d4af6a}
+.rr .rk2{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12.5px;background:#f2ecdf;color:#0b2a4f}
+.rr:nth-child(1) .rk2{background:linear-gradient(135deg,#f7e7bd,#c9a24a)}.rr:nth-child(2) .rk2{background:#d9dee8}.rr:nth-child(3) .rk2{background:#e7b98d}
+.rr .nm2{font-weight:800;color:#0b2a4f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr .bar2{height:12px;border-radius:9px;background:#efe7d6;overflow:hidden}.rr .bar2 i{display:block;height:100%;background:linear-gradient(90deg,#b8893a,#f3dca4);border-radius:9px}
+.rr .n2{font-weight:800;color:#8a6420;text-align:center}.rr .g2{text-align:center;font-size:17px}
+.leg{display:flex;gap:12px;flex-wrap:wrap;color:#5c6b82;font-size:12px;margin:8px 0 0}
+.mutp{color:#5c6b82;margin:6px 0}
+details.more{margin-top:12px;padding:12px 16px}details.more summary{cursor:pointer;font-weight:800;color:#8a6420}details.more[open] summary{margin-bottom:12px}
+@media(max-width:640px){.mg{grid-template-columns:repeat(4,1fr);gap:5px}.mg b{font-size:18px}.mg small{font-size:10.5px}.rr{grid-template-columns:24px minmax(70px,1fr) 1.3fr 40px 26px;gap:5px;font-size:13px;padding:4px}.rr .rk2{width:22px;height:22px;font-size:11px}}
 </style><link rel="stylesheet" href="theme.css?v=3"></head><body><div class="wrap">
 <div id="hdr"></div>
-<section class="card head"><h1 class="gold">📊 لوحة متابعة مستوى المتسابقات</h1><p>أفضل نتيجة لكل طالبة في كل اختبار، ومقدار تحسّنها منذ أول محاولة.</p></section>
+<section class="card me" id="me"></section>
+<section class="card race"><div class="rh"><h2 class="gold">🏁 سباق هذا الأسبوع</h2><span class="live" id="wk"></span></div><div id="race"><p class="mutp">جارٍ التحميل…</p></div>
+<p class="leg"><span>📝 أسئلة الأسبوع</span><span>🎯 الهدف: اختبار الأسبوع + أسئلة اليوم</span><span>✅ أكملت الهدف · 🟡 جزئيًا · ⚪ لم تبدأ</span></p></section>
+<details class="card more"><summary>📋 التفاصيل الكاملة: منصة التتويج، الجوائز، سؤال اليوم، ونتائج كل الاختبارات</summary>
 <div class="kp"><div><b id="k1">—</b><small>متسابقة بدأت التدريب</small></div><div><b id="k2">—</b><small>محاولة اختبار</small></div><div><b id="k3">—</b><small>متوسط الدقة</small></div><div><b id="k4">—</b><small>الأكثر تحسّنًا</small></div></div>
 <section class="card" id="dq" style="margin:0 0 16px;display:none"></section>
 <div class="pod" id="pod"></div>
@@ -40,9 +59,10 @@ tr.me td{background:rgba(212,175,106,.14)}tr.hide{display:none}
 <div class="bar"><input id="q" placeholder="🔍 ابحثي عن اسمكِ…"><span class="live"><i></i>تتحدث تلقائيًا كل دقيقة</span></div>
 <div class="tw"><table><thead id="th"></thead><tbody id="tb"><tr><td colspan="12" style="padding:30px;color:var(--mut)">جارٍ تحميل النتائج…</td></tr></tbody></table></div>
 <p class="note">النقاط = مجموع أفضل درجات الطالبة في كل الاختبارات. نجمة الأسبوع: أعلى نقاط في اختبارات هذا الأسبوع (من الأحد). الوسام حسب الدقة في الاختبارات التي حلّتها الطالبة: 💎 ٩٠٪ فأكثر · 🥇 ٧٥٪ · 🥈 ٥٠٪ · 🥉 أقل من ٥٠٪. والتقدم في المسار = مجموع أفضل الدرجات من مجموع درجات كل الاختبارات.</p>
+</details>
 <div id="ftr"></div>
 </div>
-<script src="data.js?v=10"></script><script src="roster.js"></script>
+<script src="data.js?v=10"></script><script src="daily.js?v=8"></script><script src="roster.js"></script>
 <script>
 var API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="متابعة تدريب كاوست";
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
@@ -92,5 +112,29 @@ function drawDQ(rows){var k=today(),seen={},L=[];rows.forEach(function(r){var dt
  el.innerHTML='<h2 class="gold">✦ إجابات سؤال اليوم <small style="color:var(--mut);font-size:13px">· الصحيحة أولًا بترتيب الأسبق، ثم الخاطئة · '+ar(c)+' صحيحة من '+ar(L.length)+'</small></h2>'+(L.length?'<div class="dql">'+L.map(function(x,i){return '<div class="'+(x.ok?'ok':'no')+'"><i>'+(x.ok?ar(i+1):'✘')+'</i><span><b>'+esc(x.n)+'</b><small>'+(x.ok?'✔ صحيحة':'إجابة خاطئة')+' · '+hm(x.iso)+'</small></span></div>'}).join('')+'</div>':'<p style="color:var(--mut);margin:0">لم تُجب أي طالبة بعد — كوني الأولى من <a href="index.html" style="color:var(--gold2)">الصفحة الرئيسية</a> ✦</p>')}
 function loadDQ(){var cb="kd"+Date.now(),sc=document.createElement("script");window[cb]=function(d){delete window[cb];sc.remove();drawDQ((d&&d.rows)||[])};sc.onerror=function(){sc.remove()};
  sc.src=API+"?tab="+encodeURIComponent("سؤال اليوم كاوست")+"&callback="+cb+"&_="+Date.now();document.body.appendChild(sc)}
-load();loadDQ();setInterval(function(){load();loadDQ()},60000);
+
+/* ===== سباق الأسبوع (للطالبات) ===== */
+var RT=null,RD=null;
+var PLAN=[["2026-11-29",1],["2026-12-08",2],["2026-12-15",3],["2026-12-22",4],["2026-12-29",0],["2027-01-05",5],["2027-01-12",6],["2027-01-19",-1]];
+function weekTest(){var n=Date.now(),t=-1;PLAN.forEach(function(p){if(n>=new Date(p[0]+"T00:00:00+03:00").getTime())t=p[1]});return t}
+function dkey(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function drawRace(){if(!RT||!RD)return;var w0=wkStart(),now=new Date(),wt=weekTest(),T=TESTS.filter(function(t){return t.id===wt})[0];
+ var dq=0;for(var d=new Date(w0);d<=now;d.setDate(d.getDate()+1)){if(window.DAILY&&DAILY[dkey(d)])dq++}
+ var S={};(window.ROSTER||[]).forEach(function(n){S[key(n)]={n:two(n),q:0,ok:0,wt:false,dq:0}});
+ function st(n){var k=key(n);return S[k]||(S[k]={n:two(n),q:0,ok:0,wt:false,dq:0})}
+ RT.forEach(function(r){if(new Date(r["الوقت"]).getTime()<w0||!key(r["الطالبة"]))return;var x=st(r["الطالبة"]);x.q+=+r["من"]||0;x.ok+=+r["الدرجة"]||0;if(+r["رقم الاختبار"]===wt)x.wt=true});
+ var seen={};RD.forEach(function(r){if(new Date(r["الوقت"]).getTime()<w0||!key(r["الطالبة"]))return;var k=key(r["الطالبة"])+"|"+dkey(new Date(r["الوقت"]));if(seen[k])return;seen[k]=1;var x=st(r["الطالبة"]);x.q+=1;x.dq+=1;if(r["النتيجة"]==="صحيحة")x.ok+=1});
+ var L=Object.keys(S).map(function(k){var x=S[k],need=(T?1:0)+dq,got=(T&&x.wt?1:0)+Math.min(x.dq,dq);x.g=need?got/need:0;x.k=k;return x}).filter(function(x){return x.q>0||(window.ROSTER||[]).length});
+ L.sort(function(a,b){return b.ok-a.ok||b.q-a.q||b.g-a.g});
+ var mx=Math.max.apply(null,L.map(function(x){return x.q}).concat([1])),me=key(localStorage.getItem("ka-name")||"");
+ document.getElementById("wk").textContent=(T?"اختبار الأسبوع: "+T.title.replace(/ — .*/,"")+" · ":"")+"أسئلة اليوم حتى الآن: "+ar(dq);
+ document.getElementById("race").innerHTML=L.length?L.map(function(x,i){var g=x.g>=1?"✅":x.g>0?"🟡":"⚪";return '<div class="rr'+(x.k===me?' mine':'')+'"><span class="rk2">'+ar(i+1)+'</span><span class="nm2">'+esc(x.n)+'</span><span class="bar2"><i style="width:'+Math.round(100*x.q/mx)+'%"></i></span><span class="n2" title="صحيحة / محلولة">'+ar(x.ok)+'/'+ar(x.q)+'</span><span class="g2">'+g+'</span></div>'}).join(''):'<p class="mutp">لم تبدأ أي طالبة هذا الأسبوع بعد — كوني الأولى ✦</p>';
+ var m=L.filter(function(x){return x.k===me})[0],el=document.getElementById("me");
+ if(!me){el.innerHTML='<h2 class="gold">👋 أهلًا بكِ</h2><p class="mutp">ابدئي <a href="test.html?t='+(wt<0?1:wt)+'" style="color:#8a6420;font-weight:800">اختبار الأسبوع</a> أو أجيبي عن سؤال اليوم لتظهر هنا مقارنتكِ بصديقاتكِ.</p>';return}
+ var rk=m?L.indexOf(m)+1:0,avg=L.length?Math.round(L.reduce(function(a,x){return a+x.q},0)/L.length):0,mq=m?m.q:0,gp=m?Math.round(100*m.g):0;
+ var msg=!m||!m.q?"لم تحلّي شيئًا هذا الأسبوع بعد — ابدئي الآن وستتقدمين في السباق 💪":rk===1?"👑 أنتِ في الصدارة هذا الأسبوع! حافظي عليها":mq>=avg?"🚀 أنتِ فوق متوسط صديقاتكِ ("+ar(avg)+" سؤالًا) — واصلي!":"✨ متوسط صديقاتكِ "+ar(avg)+" سؤالًا — ينقصكِ "+ar(avg-mq)+" لتلحقي بهن";
+ if(m&&gp<100)msg+=(T&&!m.wt?" · لم تحلّي اختبار الأسبوع بعد":"")+(m.dq<dq?" · بقي "+ar(dq-m.dq)+" من أسئلة اليوم":"");
+ el.innerHTML='<h2 class="gold">👋 أهلًا '+esc(two(localStorage.getItem("ka-name")).split(" ")[0])+' — أسبوعكِ</h2><div class="mg"><div><b>'+ar(mq)+'</b><small>سؤالًا حللتِها</small></div><div><b>'+ar(m?m.ok:0)+'</b><small>إجابة صحيحة</small></div><div><b>'+(rk?ar(rk)+"/"+ar(L.length):"—")+'</b><small>ترتيبكِ</small></div><div><b>'+ar(gp)+'٪</b><small>من هدف الأسبوع</small></div></div><p class="msg">'+msg+'</p>'}
+function loadRace(){["متابعة تدريب كاوست","سؤال اليوم كاوست"].forEach(function(tab,i){var cb="kr"+i+Date.now(),sc=document.createElement("script");window[cb]=function(d){delete window[cb];sc.remove();if(i)RD=(d&&d.rows)||[];else RT=(d&&d.rows)||[];drawRace()};sc.onerror=function(){sc.remove();if(i)RD=[];else RT=[];drawRace()};sc.src=API+"?tab="+encodeURIComponent(tab)+"&callback="+cb+"&_="+Date.now();document.body.appendChild(sc)})}
+load();loadDQ();loadRace();setInterval(function(){load();loadDQ();loadRace()},60000);
 </script><script src="shell.js?v=4"></script></body></html>
