@@ -37,7 +37,7 @@
 <div id="app" class="card"></div>
 <div id="ftr"></div>
 </div>
-<script src="data.js?v=10"></script><script src="roster.js"></script>
+<script src="data.js?v=11"></script><script src="roster.js"></script>
 <script>
 var id=+(new URLSearchParams(location.search).get("t")||1),T=TESTS.filter(function(t){return t.id===id})[0]||TESTS[0],N=T.q.length,LT=["A","B","C","D","E"],
 DN={1:"سهل",2:"متوسط",3:"صعب"},DI={1:"🟢",2:"🟡",3:"🔴"},app=document.getElementById("app"),cur=0,ans=[],seen=[],t0=0,tick=null;

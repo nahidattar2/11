@@ -62,7 +62,7 @@ details.more{margin-top:12px;padding:12px 16px}details.more summary{cursor:point
 </details>
 <div id="ftr"></div>
 </div>
-<script src="data.js?v=10"></script><script src="daily.js?v=8"></script><script src="roster.js"></script>
+<script src="data.js?v=11"></script><script src="daily.js?v=9"></script><script src="roster.js"></script>
 <script>
 var API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="متابعة تدريب كاوست";
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
@@ -115,7 +115,7 @@ function loadDQ(){var cb="kd"+Date.now(),sc=document.createElement("script");win
 
 /* ===== سباق الأسبوع (للطالبات) ===== */
 var RT=null,RD=null;
-var PLAN=[["2026-11-29",1],["2026-12-08",2],["2026-12-15",3],["2026-12-22",4],["2026-12-29",0],["2027-01-05",5],["2027-01-12",6],["2027-01-19",-1]];
+var PLAN=[["2026-11-29",1],["2026-12-13",2],["2026-12-20",3],["2026-12-27",4],["2027-01-03",0],["2027-01-10",5],["2027-01-17",6],["2027-01-23",-1]];
 function weekTest(){var n=Date.now(),t=-1;PLAN.forEach(function(p){if(n>=new Date(p[0]+"T00:00:00+03:00").getTime())t=p[1]});return t}
 function dkey(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
 function drawRace(){if(!RT||!RD)return;var w0=wkStart(),now=new Date(),wt=weekTest(),T=TESTS.filter(function(t){return t.id===wt})[0];
