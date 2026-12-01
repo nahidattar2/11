@@ -32,9 +32,9 @@
 .msg{font-size:17px;font-weight:800;margin:6px 0}
 .rv{text-align:right;margin-top:18px}.rv details{border-top:1px solid rgba(255,255,255,.08);padding:10px 2px}.rv summary{cursor:pointer;font-weight:700}
 </style></head><body><div class="wrap">
-<div class="top"><div class="brand"><div class="seal">∑</div><div><b>تدريب الموهوبات لمسابقة كاوست للرياضيات</b><small>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة</small></div></div><a class="back" href="index.html">← رحلة التدريب</a></div>
+<div id="hdr"></div>
 <div id="app" class="card"></div>
-<div class="foot">إعداد المعلمة: <b>ناهد علي عطار</b> · تدريب ذاتي لا تُرسل نتائجه</div>
+<div id="ftr"></div>
 </div>
 <script src="data.js"></script>
 <script>
@@ -72,4 +72,4 @@ function finish(){clearInterval(tick);var s=0,by={1:[0,0],2:[0,0],3:[0,0]};T.q.f
  '<div class="act" style="justify-content:center"><button class="btn" onclick="start()">↻ أعيدي التدريب</button><a class="btn ghost" href="index.html">رحلة التدريب</a></div>'+
  '<div class="rv"><h3 style="color:var(--gold2);margin:18px 0 6px">مراجعة الحلول</h3>'+T.q.map(function(q,i){var ok=ans[i]===q.a;return '<details><summary>'+(ok?'✅':'❌')+' السؤال '+ar(i+1)+' · '+q.tg+'</summary><div class="qt" style="font-size:16px">'+q.q+'</div>'+(q.f||'')+'<div class="box sol"><b>الإجابة ('+LT[q.a]+'): </b>'+q.o[q.a]+'<br>'+q.s+'</div></details>'}).join('')+'</div></div>'}
 intro();
-</script></body></html>
+</script><script src="shell.js"></script></body></html>

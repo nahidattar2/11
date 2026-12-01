@@ -34,7 +34,7 @@
 .lib a:hover{border-color:var(--gold)}.lib b{font-size:18px;color:var(--gold2);display:block}.lib small{color:var(--mut)}
 @media(max-width:640px){.tl,.lib{grid-template-columns:1fr}.st{grid-template-columns:56px 1fr}.st .sc{grid-column:1/-1;text-align:right}.st .n{width:52px;height:52px}}
 </style></head><body><div class="wrap">
-<div class="top"><div class="brand"><div class="seal">∑</div><div><b>مدرسة الموهوبات التقنية الثانوية</b><small>مكة المكرمة · قسم الرياضيات</small></div></div></div>
+<div id="hdr"></div>
 
 <section class="card hero">
  <span class="eyebrow">✦ برنامج إعداد المتسابقات ✦</span>
@@ -60,7 +60,7 @@
  <a href="mulakhas.html"><b>📘 ملخصات المحتوى والقوانين</b><small>الجبر · نظرية الأعداد · الهندسة · العدّ والاحتمالات · استراتيجيات الاختيار من متعدد</small></a>
  <a href="khotta.html"><b>📅 خطة التدريب الأسبوعية</b><small>من اليوم حتى يوم الاختبار، ثم الإعداد للمرحلة النهائية</small></a>
 </div>
-<div class="foot">إعداد المعلمة: <b>ناهد علي عطار</b> · مدرسة الموهوبات التقنية الثانوية بمكة المكرمة<br>صفحة تدريبية مدرسية، وليست صادرة عن جامعة الملك عبدالله للعلوم والتقنية.</div>
+<div id="ftr"></div>
 </div>
 <script src="data.js"></script>
 <script>
@@ -74,4 +74,4 @@ TESTS.forEach(function(t,i){var b=null;try{b=JSON.parse(localStorage.getItem("ka
 ["اختبار محاكٍ (١) بزمن المسابقة","اختبار محاكٍ (٢) بزمن المسابقة"].forEach(function(n,i){h+='<div class="st lock"><div class="n">🔒</div><div><small>الأسبوع '+ar(6+i)+'</small><h3>'+n+'</h3><small>يُفتح لاحقًا حسب الخطة</small></div><div class="sc">قريبًا<b>—</b></div></div>'});
 document.getElementById("path").innerHTML=h;
 var p=Math.round(100*got/tot);document.getElementById("pg").style.width=p+"%";document.getElementById("pgt").textContent="مستواكِ في مسار التدريب: "+ar(p)+"٪ (مجموع أفضل نتائجكِ "+ar(got)+" من "+ar(tot)+")";
-</script></body></html>
+</script><script src="shell.js"></script></body></html>
