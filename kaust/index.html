@@ -46,10 +46,10 @@
 </section>
 
 <section class="card dq" id="dq" style="display:none"></section>
-<div class="alert">⏳ آخر موعد للتسجيل في المسابقة: ١٢ ديسمبر ٢٠٢٦ — تأكدي من اكتمال تسجيلك.</div>
+<div class="alert reg">⏳ آخر موعد للتسجيل في المسابقة: ١٢ ديسمبر ٢٠٢٦ — تأكدي من اكتمال تسجيلك.</div>
 
 <div class="tl">
- <div><small>المرحلة الأولى</small><b>التسجيل</b>٦ أكتوبر – ١٢ ديسمبر ٢٠٢٦</div>
+ <div class="reg"><small>المرحلة الأولى</small><b>التسجيل</b>٦ أكتوبر – ١٢ ديسمبر ٢٠٢٦</div>
  <div><small>جولة التصفيات المبدئية</small><b>اختبار حضوري</b>٢٣ يناير ٢٠٢٧</div>
  <div><small>المرحلة الثانية · للمتأهلات</small><b>التصفيات النهائية في كاوست</b>٢ – ٤ أبريل ٢٠٢٧</div>
 </div>
@@ -65,7 +65,7 @@
 </div>
 <div id="ftr"></div>
 </div>
-<script src="data.js?v=5"></script><script src="daily.js?v=4"></script>
+<script src="data.js?v=5"></script><script src="daily.js?v=5"></script>
 <script>
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
 function cdx(id,iso){var t=new Date(iso)-Date.now(),d=Math.max(0,Math.ceil(t/864e5)),h=Math.max(0,Math.floor(t/36e5)),m=Math.max(0,Math.floor(t/6e4)%60),el=document.getElementById(id);
@@ -84,7 +84,8 @@ document.getElementById("path").innerHTML=h;
  var nm="",prev=null;try{nm=localStorage.getItem("ka-name")||"";prev=JSON.parse(localStorage.getItem("ka-dq-"+k)||"null")}catch(e){}
  el.innerHTML='<h2 class="gold">✦ سؤال اليوم <span class="chip d'+q.d+'">'+DN[q.d]+'</span> <small style="color:var(--mut);font-size:13px">'+q.tg+' · أسرع إجابة صحيحة تتصدّر لوحة المتابعة</small></h2><div class="qt">'+q.q+'</div>'+
  (nm?'':'<input id="dqn" placeholder="اكتبي اسمكِ الثنائي باللغة العربية" style="width:100%;max-width:360px;margin:4px 0 10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:#132a4d;color:var(--tx);font-family:inherit;font-size:15px">')+
- '<div class="ops">'+q.o.map(function(o,i){return '<button class="op" data-i="'+i+'"><b dir="ltr" style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold2);font-family:Georgia,serif">'+L[i]+'</b><span>'+o+'</span></button>'}).join('')+'</div><div class="sol" id="dqs"></div><a class="back" href="board.html#dq" style="display:inline-block;margin-top:10px">📊 من أجابت اليوم؟</a>';
+ '<div style="margin:0 0 10px"><button class="back" id="dqh" style="cursor:pointer;font-family:inherit">💡 تلميح</button><div id="dqhb" style="display:none;margin-top:8px;padding:10px 14px;border-radius:14px;background:#fff7e6;color:#8a5a10;border:1px dashed #f0c977">💡 '+(q.h||'')+'</div></div><div class="ops">'+q.o.map(function(o,i){return '<button class="op" data-i="'+i+'"><b dir="ltr" style="width:32px;height:32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);color:var(--gold2);font-family:Georgia,serif">'+L[i]+'</b><span>'+o+'</span></button>'}).join('')+'</div><div class="sol" id="dqs"></div><a class="back" href="board.html#dq" style="display:inline-block;margin-top:10px">📊 من أجابت اليوم؟</a>';
+ document.getElementById("dqh").onclick=function(){document.getElementById("dqhb").style.display="block";this.disabled=true;this.style.opacity=".5"};
  function reveal(i){el.dataset.done=1;el.querySelectorAll(".op").forEach(function(x){if(+x.dataset.i===q.a)x.classList.add("right");if(+x.dataset.i===i&&i!==q.a)x.classList.add("wrong")});document.getElementById("dqs").innerHTML='<b>'+(i===q.a?'✔ أحسنتِ! إجابتكِ صحيحة':'✘ الإجابة الصحيحة ('+L[q.a]+')')+'</b> <button class="back" id="dsw" style="margin-inline-start:8px;cursor:pointer;font-family:inherit">📝 طريقة الحل</button><div id="dswb" style="display:none;margin-top:8px">📝 '+q.s+'</div>';
   document.getElementById("dsw").onclick=function(){var x=document.getElementById("dswb"),o=x.style.display==="none";x.style.display=o?"block":"none";this.textContent=o?"إخفاء طريقة الحل":"📝 طريقة الحل"}}
  if(prev)reveal(prev.i);
@@ -94,4 +95,4 @@ document.getElementById("path").innerHTML=h;
   var i=+b.dataset.i;reveal(i);
   try{fetch("https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:"سؤال اليوم كاوست",row:{"التاريخ":k,"الطالبة":who,"الإجابة":L[i],"النتيجة":i===q.a?"صحيحة":"خاطئة"}})})}catch(e){}}})})();
 var p=Math.round(100*got/tot);document.getElementById("pg").style.width=p+"%";document.getElementById("pgt").textContent="مستواكِ في مسار التدريب: "+ar(p)+"٪ (مجموع أفضل نتائجكِ "+ar(got)+" من "+ar(tot)+")";
-</script><script src="shell.js?v=4"></script></body></html>
+</script><script src="shell.js?v=4"></script><script>if(Date.now()>=new Date("2026-12-13T00:00:00+03:00").getTime()){document.querySelectorAll(".reg").forEach(function(e){e.remove()});var tl=document.querySelector(".tl");if(tl)tl.style.gridTemplateColumns="1fr 1fr"}</script></body></html>
