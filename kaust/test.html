@@ -31,12 +31,12 @@
 .lv div{border:1px solid var(--line);border-radius:16px;padding:10px}.lv b{font-size:22px;display:block}
 .msg{font-size:17px;font-weight:800;margin:6px 0}
 .rv{text-align:right;margin-top:18px}.rv details{border-top:1px solid rgba(255,255,255,.08);padding:10px 2px}.rv summary{cursor:pointer;font-weight:700}
-</style><link rel="stylesheet" href="theme.css?v=2"></head><body><div class="wrap">
+</style><link rel="stylesheet" href="theme.css?v=3"></head><body><div class="wrap">
 <div id="hdr"></div>
 <div id="app" class="card"></div>
 <div id="ftr"></div>
 </div>
-<script src="data.js?v=4"></script><script src="roster.js"></script>
+<script src="data.js?v=5"></script><script src="roster.js"></script>
 <script>
 var id=+(new URLSearchParams(location.search).get("t")||1),T=TESTS.filter(function(t){return t.id===id})[0]||TESTS[0],N=T.q.length,LT=["A","B","C","D","E"],
 DN={1:"سهل",2:"متوسط",3:"صعب"},DI={1:"🟢",2:"🟡",3:"🔴"},app=document.getElementById("app"),cur=0,ans=[],seen=[],t0=0,tick=null;
@@ -50,13 +50,13 @@ function intro(){var b=best();
  (b?'<p style="color:var(--gold2)">🏅 أفضل نتيجة سابقة لكِ: '+ar(b.s)+' من '+ar(N)+'</p>':'')+nameBox()+'<button class="btn" onclick="go()">ابدئي التدريب ✦</button></div>'}
 function nameBox(){var n="";try{n=localStorage.getItem("ka-name")||""}catch(e){}
  var opts=(window.ROSTER||[]).map(function(x){return '<option'+(x===n?' selected':'')+'>'+x+'</option>'}).join('');
- return '<div style="max-width:360px;margin:0 auto 18px;text-align:right"><label style="color:var(--gold2);font-weight:700;font-size:14px">اسمكِ (لتظهر نتيجتكِ في لوحة المتابعة)</label>'+
- (opts?'<select id="nm" style="'+FS+'"><option value="">— اختاري اسمكِ —</option>'+opts+'<option value="__o">اسمي غير موجود</option></select><input id="nm2" placeholder="اكتبي اسمكِ الثلاثي" style="'+FS+';display:none">':'<input id="nm" value="'+n.replace(/"/g,"")+'" placeholder="اكتبي اسمكِ الثلاثي" style="'+FS+'">')+'<div id="nmE" style="color:var(--bad);font-size:13px"></div></div>'}
+ return '<div style="max-width:360px;margin:0 auto 18px;text-align:right"><label style="color:var(--gold2);font-weight:700;font-size:14px">اسمكِ الثنائي باللغة العربية (لتظهر نتيجتكِ في لوحة المتابعة)</label>'+
+ (opts?'<select id="nm" style="'+FS+'"><option value="">— اختاري اسمكِ —</option>'+opts+'<option value="__o">اسمي غير موجود</option></select><input id="nm2" placeholder="اكتبي اسمكِ الثنائي باللغة العربية" style="'+FS+';display:none">':'<input id="nm" value="'+n.replace(/"/g,"")+'" placeholder="اكتبي اسمكِ الثنائي باللغة العربية" style="'+FS+'">')+'<div id="nmE" style="color:var(--bad);font-size:13px"></div></div>'}
 var FS="width:100%;margin-top:6px;padding:11px 14px;border-radius:14px;border:1px solid var(--line);background:#132a4d;color:var(--tx);font-family:inherit;font-size:16px";
 document.addEventListener("change",function(e){if(e.target.id==="nm"&&e.target.tagName==="SELECT"){document.getElementById("nm2").style.display=e.target.value==="__o"?"block":"none"}});
 var ME="";
 function go(){var el=document.getElementById("nm"),v=el.value==="__o"?document.getElementById("nm2").value:el.value;v=(v||"").replace(/\s+/g," ").trim();
- if(v.split(" ").length<2){document.getElementById("nmE").textContent="اكتبي اسمكِ الثنائي أو الثلاثي على الأقل.";return}
+ if(v.split(" ").length<2||!/^[\u0600-\u06FF\s]+$/.test(v)){document.getElementById("nmE").textContent="اكتبي اسمكِ الثنائي باللغة العربية (الاسم واسم العائلة).";return}
  ME=v;try{localStorage.setItem("ka-name",v)}catch(e){}start()}
 var SAVE="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="متابعة تدريب كاوست";
 function save(s,by,secs){if(!ME)return;try{fetch(SAVE,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:TAB,row:{"الطالبة":ME,"رقم الاختبار":T.id,"الاختبار":T.title,"الدرجة":s,"من":N,"سهل":by[1][0]+"/"+by[1][1],"متوسط":by[2][0]+"/"+by[2][1],"صعب":by[3][0]+"/"+by[3][1],"المدة بالثواني":secs}})})}catch(e){}}

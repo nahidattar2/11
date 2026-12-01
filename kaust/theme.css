@@ -39,7 +39,7 @@ table{background:#fff!important}th{background:#0b2a4f!important;color:#f3dca4!im
 .tl b,.lib b{color:#8a6420}.kp b{color:#8a6420}
 .fig{color:#0b2a4f!important}
 /* خلفية كحلية داكنة + بطاقات عاجية وبيضاء */
-body{background-attachment:fixed!important;background:radial-gradient(1000px 500px at 50% -5%,rgba(212,175,106,.14),transparent 60%),linear-gradient(180deg,#0b1e42 0%,#14336b 45%,#2a5594 100%)!important;color:#0b2a4f!important}
+body{background-attachment:fixed!important;background:radial-gradient(1000px 500px at 50% -5%,rgba(212,175,106,.14),transparent 60%),linear-gradient(180deg,#081633 0%,#0d2450 55%,#16376f 82%,#2a5594 100%)!important;color:#0b2a4f!important}
 body:before{background-image:radial-gradient(circle at 1px 1px,#ffffff 1px,transparent 0)!important;opacity:.05!important}
 .mast{background:#0a1b3c!important;border-bottom:1px solid rgba(212,175,106,.25)!important}.mback{background:#0a1b3c!important}
 .card:not(.hero),.st,.tl div,.lib a,.kp div,.sig div,.goals div,.day div,.meta div,.roles div,.pod>div,.aw div,.wk{background:#fbf8f1!important;border-color:rgba(212,175,106,.45)!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
