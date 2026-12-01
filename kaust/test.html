@@ -37,7 +37,7 @@
 <div id="app" class="card"></div>
 <div id="ftr"></div>
 </div>
-<script src="data.js?v=6"></script><script src="roster.js"></script>
+<script src="data.js?v=7"></script><script src="roster.js"></script>
 <script>
 var id=+(new URLSearchParams(location.search).get("t")||1),T=TESTS.filter(function(t){return t.id===id})[0]||TESTS[0],N=T.q.length,LT=["A","B","C","D","E"],
 DN={1:"سهل",2:"متوسط",3:"صعب"},DI={1:"🟢",2:"🟡",3:"🔴"},app=document.getElementById("app"),cur=0,ans=[],seen=[],t0=0,tick=null;
@@ -70,10 +70,11 @@ function show(){var q=T.q[cur],st="";
  for(var i=0;i<N;i++)st+='<i class="s'+T.q[i].d+(i==cur?' cur':'')+(ans[i]==null?'':(ans[i]===T.q[i].a?' ok':' no'))+'"></i>';
  app.innerHTML='<div class="stages">'+st+'</div><div class="qh"><span class="qn">السؤال '+ar(cur+1)+' من '+ar(N)+'</span>'+chip(q.d)+'<span class="tg">'+q.tg+'</span><span class="tm" id="tm">⏱ '+clock()+'</span></div>'+
  '<div class="qt">'+q.q+'</div>'+(q.f||'')+'<div class="ops">'+q.o.map(function(o,i){return '<button class="op" data-i="'+i+'"><span class="L">'+LT[i]+'</span><span>'+o+'</span></button>'}).join('')+'</div>'+
- '<div id="hb"></div><div id="sb"></div><div class="act"><button class="btn ghost" id="hn">💡 تلميح</button><button class="btn" id="ck" disabled>تحقّقي</button></div>';
+ '<div id="hb"></div><div id="xb"></div><div id="sb"></div><div class="act"><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn ghost" id="hn">💡 تلميح</button>'+(q.x?'<button class="btn ghost" id="xn">📘 حل سؤال مشابه</button>':'')+'</span><button class="btn" id="ck" disabled>تحقّقي</button></div>';
  var sel=null;
  app.querySelectorAll(".op").forEach(function(b){b.onclick=function(){if(ans[cur]!=null)return;app.querySelectorAll(".op").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");sel=+b.dataset.i;document.getElementById("ck").disabled=false}});
  document.getElementById("hn").onclick=function(){document.getElementById("hb").innerHTML='<div class="box hint">💡 '+q.h+'</div>';this.disabled=true};
+ if(q.x)document.getElementById("xn").onclick=function(){var x=document.getElementById("xb"),o=!x.innerHTML;x.innerHTML=o?'<div class="box sol"><b>📘 سؤال مشابه: </b>'+q.x.q+'<div style="margin-top:6px"><b>الحل: </b>'+q.x.s+'</div></div>':'';this.textContent=o?'إخفاء السؤال المشابه':'📘 حل سؤال مشابه'};
  document.getElementById("ck").onclick=function(){
   if(ans[cur]==null){ans[cur]=sel;var ok=sel===q.a;app.querySelectorAll(".op").forEach(function(x){var i=+x.dataset.i;if(i===q.a)x.classList.add("right");else if(i===sel)x.classList.add("wrong")});
    document.getElementById("sb").innerHTML='<div class="box sol" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>'+(ok?'✔ أحسنتِ! إجابتكِ صحيحة':'✘ الإجابة الصحيحة ('+LT[q.a]+')')+'</b><button class="btn ghost" id="sw" style="padding:7px 18px;font-size:14px">📝 طريقة الحل</button></div><div class="box sol" id="swb" style="display:none">📝 '+q.s+'</div>';
