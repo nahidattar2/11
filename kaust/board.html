@@ -46,21 +46,22 @@ tr.me td{background:rgba(212,175,106,.14)}tr.hide{display:none}
 <script>
 var API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="متابعة تدريب كاوست";
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
-function key(n){return String(n||"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/\s+/g," ").trim()}
+function two(n){var w=String(n||"").replace(/\s+/g," ").trim().split(" ");return w.length>1?w[0]+" "+w[w.length-1]:w[0]}
+function key(n){return two(n).replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 var TOT=0;TESTS.forEach(function(t){TOT+=t.q.length});
 document.getElementById("th").innerHTML='<tr><th>#</th><th style="text-align:right">الطالبة</th>'+TESTS.map(function(t){return '<th>'+t.ic+'<small>'+t.title.replace(/^.*— /,"")+'</small></th>'}).join('')+'<th>التقدم في المسار</th><th>التحسّن</th><th>الوسام</th></tr>';
 function draw(rows){
  var S={},att=0;
- (window.ROSTER||[]).forEach(function(n){S[key(n)]={n:n,t:{}}});
- rows.forEach(function(r){var k=key(r["الطالبة"]);if(!k)return;att++;var st=S[k]||(S[k]={n:String(r["الطالبة"]).trim(),t:{}}),id=+r["رقم الاختبار"],sc=+r["الدرجة"],x=st.t[id]||(st.t[id]={b:-1,f:sc,c:0,n:+r["من"]});x.c++;if(sc>x.b)x.b=sc});
+ (window.ROSTER||[]).forEach(function(n){S[key(n)]={n:two(n),t:{}}});
+ rows.forEach(function(r){var k=key(r["الطالبة"]);if(!k)return;att++;var st=S[k]||(S[k]={n:two(r["الطالبة"]),t:{}}),id=+r["رقم الاختبار"],sc=+r["الدرجة"],x=st.t[id]||(st.t[id]={b:-1,f:sc,c:0,n:+r["من"]});x.c++;if(sc>x.b)x.b=sc});
  var L=Object.keys(S).map(function(k){var s=S[k],sum=0,tot=0,up=0;Object.keys(s.t).forEach(function(i){var x=s.t[i];sum+=x.b;tot+=x.n;up+=x.b-x.f});s.sum=sum;s.tot=tot;s.up=up;s.acc=tot?Math.round(100*sum/tot):-1;s.prog=Math.round(100*sum/TOT);return s});
  L.sort(function(a,b){return b.sum-a.sum||b.acc-a.acc||a.n.localeCompare(b.n,"ar")});
  var me=key(localStorage.getItem("ka-name")||""),started=L.filter(function(s){return s.tot}),accs=started.map(function(s){return s.acc});
  document.getElementById("k1").textContent=ar(started.length)+((window.ROSTER||[]).length?" / "+ar(L.length):"");
  document.getElementById("k2").textContent=ar(att);
  document.getElementById("k3").textContent=accs.length?ar(Math.round(accs.reduce(function(a,b){return a+b},0)/accs.length))+"٪":"—";
- var best=started.slice().sort(function(a,b){return b.up-a.up})[0];document.getElementById("k4").textContent=best&&best.up>0?best.n.split(" ")[0]+" +"+ar(best.up):"—";
+ var best=started.slice().sort(function(a,b){return b.up-a.up})[0];document.getElementById("k4").textContent=best&&best.up>0?best.n+" +"+ar(best.up):"—";
  document.getElementById("tb").innerHTML=L.length?L.map(function(s,i){
   var md=s.acc<0?'<span class="none">لم تبدأ</span>':s.acc>=90?'💎 ماسي':s.acc>=75?'🥇 ذهبي':s.acc>=50?'🥈 فضي':'🥉 برونزي';
   return '<tr data-k="'+esc(key(s.n))+'"'+(key(s.n)===me?' class="me"':'')+'><td><span class="rk">'+ar(i+1)+'</span></td><td class="nm">'+esc(s.n)+'</td>'+
@@ -71,8 +72,8 @@ function wkStart(){var d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-d.
 function comp(L,rows){var top=L.filter(function(s){return s.tot}).slice(0,3),cr=['🥇','🥈','🥉'];
  document.getElementById('pod').innerHTML=top.length?top.map(function(s,i){return '<div class="p'+(i+1)+'"><div class="cr">'+(i?cr[i]:'👑')+'</div><b>'+esc(s.n)+'</b><small>'+ar(s.sum)+' نقطة</small></div>'}).join(''):'';
  var w0=wkStart(),W={},F=null,A={};rows.forEach(function(r){var k=key(r['الطالبة']);if(!k)return;A[k]=(A[k]||0)+1;var t=new Date(r['الوقت']).getTime();
-  if(t>=w0){var x=W[k]||(W[k]={n:String(r['الطالبة']).trim(),pts:0,t:{}});var id=+r['رقم الاختبار'],sc=+r['الدرجة'];if(!(id in x.t)||sc>x.t[id])x.t[id]=sc}
-  var sec=+r['المدة بالثواني'];if(+r['الدرجة']===+r['من']&&sec>0&&(!F||sec<F.s))F={n:String(r['الطالبة']).trim(),s:sec,t:r['الاختبار']}});
+  if(t>=w0){var x=W[k]||(W[k]={n:two(r['الطالبة']),pts:0,t:{}});var id=+r['رقم الاختبار'],sc=+r['الدرجة'];if(!(id in x.t)||sc>x.t[id])x.t[id]=sc}
+  var sec=+r['المدة بالثواني'];if(+r['الدرجة']===+r['من']&&sec>0&&(!F||sec<F.s))F={n:two(r['الطالبة']),s:sec,t:r['الاختبار']}});
  var ws=Object.keys(W).map(function(k){var x=W[k],p=0;for(var i in x.t)p+=x.t[i];x.p=p;return x}).sort(function(a,b){return b.p-a.p})[0];
  var ak=Object.keys(A).sort(function(a,b){return A[b]-A[a]})[0],an=ak?(L.filter(function(s){return key(s.n)===ak})[0]||{}).n:'';
  function mmss(s){return ar(Math.floor(s/60))+':'+ar(('0'+s%60).slice(-2))}
@@ -85,7 +86,7 @@ function load(){var cb="kb"+Date.now(),sc=document.createElement("script");windo
  sc.src=API+"?tab="+encodeURIComponent(TAB)+"&callback="+cb+"&_="+Date.now();document.body.appendChild(sc)}
 function today(){var n=new Date();return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}
 function hm(iso){var d=new Date(iso);return ar(("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2))}
-function drawDQ(rows){var k=today(),seen={},L=[];rows.forEach(function(r){var dt=new Date(r["الوقت"]),dk=dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)+"-"+("0"+dt.getDate()).slice(-2);if(dk!==k)return;var nk=key(r["الطالبة"]);if(!nk||seen[nk])return;seen[nk]=1;L.push({n:String(r["الطالبة"]).trim(),ok:r["النتيجة"]==="صحيحة",t:new Date(r["الوقت"]).getTime(),iso:r["الوقت"]})});
+function drawDQ(rows){var k=today(),seen={},L=[];rows.forEach(function(r){var dt=new Date(r["الوقت"]),dk=dt.getFullYear()+"-"+("0"+(dt.getMonth()+1)).slice(-2)+"-"+("0"+dt.getDate()).slice(-2);if(dk!==k)return;var nk=key(r["الطالبة"]);if(!nk||seen[nk])return;seen[nk]=1;L.push({n:two(r["الطالبة"]),ok:r["النتيجة"]==="صحيحة",t:new Date(r["الوقت"]).getTime(),iso:r["الوقت"]})});
  L.sort(function(a,b){return (b.ok-a.ok)||(a.t-b.t)});var el=document.getElementById("dq");el.style.display="";
  var c=L.filter(function(x){return x.ok}).length;
  el.innerHTML='<h2 class="gold">✦ إجابات سؤال اليوم <small style="color:var(--mut);font-size:13px">· الصحيحة أولًا بترتيب الأسبق، ثم الخاطئة · '+ar(c)+' صحيحة من '+ar(L.length)+'</small></h2>'+(L.length?'<div class="dql">'+L.map(function(x,i){return '<div class="'+(x.ok?'ok':'no')+'"><i>'+(x.ok?ar(i+1):'✘')+'</i><span><b>'+esc(x.n)+'</b><small>'+(x.ok?'✔ صحيحة':'إجابة خاطئة')+' · '+hm(x.iso)+'</small></span></div>'}).join('')+'</div>':'<p style="color:var(--mut);margin:0">لم تُجب أي طالبة بعد — كوني الأولى من <a href="index.html" style="color:var(--gold2)">الصفحة الرئيسية</a> ✦</p>')}
