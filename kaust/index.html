@@ -81,7 +81,16 @@ TESTS.forEach(function(t,i){var b=null;try{b=JSON.parse(localStorage.getItem("ka
 ["اختبار محاكٍ (١) بزمن المسابقة","اختبار محاكٍ (٢) بزمن المسابقة"].forEach(function(n,i){h+='<div class="st lock"><div class="n">🔒</div><div><small>الأسبوع '+ar(6+i)+'</small><h3>'+n+'</h3><small>يُفتح لاحقًا حسب الخطة</small></div><div class="sc">قريبًا<b>—</b></div></div>'});
 document.getElementById("path").innerHTML=h;
 (function(){var n=new Date(),k=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2),q=DAILY[k];if(!q)return;var L="ABCDE",DN={1:"🟢 سهل",2:"🟡 متوسط",3:"🔴 صعب"},el=document.getElementById("dq");el.style.display="";
- el.innerHTML='<h2 class="gold">✦ سؤال اليوم <span class="chip d'+q.d+'">'+DN[q.d]+'</span> <small style="color:var(--mut);font-size:13px">'+q.tg+'</small></h2><div class="qt">'+q.q+'</div><div class="ops">'+q.o.map(function(o,i){return '<button class="op" data-i="'+i+'"><b dir="ltr">('+L[i]+')</b> '+o+'</button>'}).join('')+'</div><div class="sol" id="dqs"></div>';
- el.querySelectorAll(".op").forEach(function(b){b.onclick=function(){if(el.dataset.done)return;el.dataset.done=1;var i=+b.dataset.i;el.querySelectorAll(".op").forEach(function(x){if(+x.dataset.i===q.a)x.classList.add("right")});if(i!==q.a)b.classList.add("wrong");document.getElementById("dqs").innerHTML=(i===q.a?'✔ أحسنتِ! ':'✘ الإجابة ('+L[q.a]+'). ')+q.s}})})();
+ var nm="",prev=null;try{nm=localStorage.getItem("ka-name")||"";prev=JSON.parse(localStorage.getItem("ka-dq-"+k)||"null")}catch(e){}
+ el.innerHTML='<h2 class="gold">✦ سؤال اليوم <span class="chip d'+q.d+'">'+DN[q.d]+'</span> <small style="color:var(--mut);font-size:13px">'+q.tg+' · أسرع إجابة صحيحة تتصدّر لوحة المتابعة</small></h2><div class="qt">'+q.q+'</div>'+
+ (nm?'':'<input id="dqn" placeholder="اكتبي اسمكِ الثلاثي أولًا" style="width:100%;max-width:360px;margin:4px 0 10px;padding:10px 14px;border-radius:14px;border:1px solid var(--line);background:#132a4d;color:var(--tx);font-family:inherit;font-size:15px">')+
+ '<div class="ops">'+q.o.map(function(o,i){return '<button class="op" data-i="'+i+'"><b dir="ltr">('+L[i]+')</b> '+o+'</button>'}).join('')+'</div><div class="sol" id="dqs"></div><a class="back" href="board.html#dq" style="display:inline-block;margin-top:10px">📊 من أجابت اليوم؟</a>';
+ function reveal(i){el.dataset.done=1;el.querySelectorAll(".op").forEach(function(x){if(+x.dataset.i===q.a)x.classList.add("right");if(+x.dataset.i===i&&i!==q.a)x.classList.add("wrong")});document.getElementById("dqs").innerHTML=(i===q.a?'✔ أحسنتِ! ':'✘ الإجابة ('+L[q.a]+'). ')+q.s}
+ if(prev)reveal(prev.i);
+ el.querySelectorAll(".op").forEach(function(b){b.onclick=function(){if(el.dataset.done)return;var who=nm||((document.getElementById("dqn")||{}).value||"").replace(/\s+/g," ").trim();
+  if(who.split(" ").length<2){document.getElementById("dqs").innerHTML='<span style="color:var(--bad)">اكتبي اسمكِ الثنائي أو الثلاثي أولًا.</span>';return}
+  try{localStorage.setItem("ka-name",who);localStorage.setItem("ka-dq-"+k,JSON.stringify({i:+b.dataset.i}))}catch(e){}
+  var i=+b.dataset.i;reveal(i);
+  try{fetch("https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:"سؤال اليوم كاوست",row:{"التاريخ":k,"الطالبة":who,"الإجابة":L[i],"النتيجة":i===q.a?"صحيحة":"خاطئة"}})})}catch(e){}}})})();
 var p=Math.round(100*got/tot);document.getElementById("pg").style.width=p+"%";document.getElementById("pgt").textContent="مستواكِ في مسار التدريب: "+ar(p)+"٪ (مجموع أفضل نتائجكِ "+ar(got)+" من "+ar(tot)+")";
 </script><script src="shell.js"></script></body></html>
