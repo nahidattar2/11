@@ -35,13 +35,13 @@
 .lib a:hover{border-color:var(--gold)}.lib b{font-size:18px;color:var(--gold2);display:block}.lib small{color:var(--mut)}
 .sec .back{white-space:nowrap;text-align:center}
 @media(max-width:640px){.dq .ops{grid-template-columns:repeat(5,1fr)!important;gap:6px}.dq .op{min-height:0!important;padding:8px 2px!important;gap:4px!important;font-size:15px!important}.dq .op b{width:26px!important;height:26px!important;font-size:13px}.sec{flex-direction:column;align-items:stretch}.sec>span{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}.sec .back{padding:9px 10px;font-size:14px}.tl{grid-template-columns:1fr}.lib{grid-template-columns:1fr 1fr;gap:8px}.lib a{padding:12px 10px;border-radius:16px;text-align:center}.lib b{font-size:14.5px}.lib small{display:none}.st{grid-template-columns:44px 1fr auto;gap:10px;padding:12px 12px;border-radius:18px}.st .n{width:44px;height:44px;font-size:20px;border-radius:13px}.st h3{font-size:15.5px}.st small{font-size:12px;line-height:1.5}.st .lvl{display:none}.st .sc{min-width:0;font-size:11px}.st .sc b{font-size:15px}.path{gap:10px}}
-</style><link rel="stylesheet" href="theme.css?v=3"></head><body><div class="wrap">
+.steps{margin:6px 0 0;padding-inline-start:22px;line-height:2}.steps li{margin:2px 0}</style><link rel="stylesheet" href="theme.css?v=3"></head><body><div class="wrap">
 <div id="hdr"></div>
 
 <section class="card hero">
  <span class="eyebrow">✦ برنامج إعداد المتسابقات ✦</span>
  <h1 class="gold">رحلة الموهوبات إلى<br>مسابقة كاوست للرياضيات</h1>
- <p><span class="dsk">تدريب متدرج من السهل إلى الصعب: ملخصات وقوانين، واختبارات إلكترونية بنمط المسابقة،<br>وحلول فورية تُريكِ تحسّن مستواكِ خطوة بخطوة.</span><span class="mob">اختبارات متدرجة بنمط المسابقة، وحلول فورية تُريكِ تقدّمكِ خطوة بخطوة.</span></p>
+ <p><span class="dsk">تدريب متدرج من السهل إلى الصعب: ملخصات وقوانين، واختبارات إلكترونية بنمط المسابقة،<br>وحلول فورية تُريكِ تحسّن مستواكِ خطوة بخطوة.</span><span class="mob">اختبارات محاكية وحلول فورية ترفع مستواكِ خطوة بخطوة.</span></p>
  <div class="cds"><div class="cdb"><div class="cdt">⏳ باقي على اختبار المرحلة الأولى</div><div class="cd" id="cd1"></div><div class="cdl">التصفيات المبدئية · السبت ٢٣ يناير ٢٠٢٧</div></div><div class="cdb"><div class="cdt">🏆 باقي على اختبار المرحلة الثانية</div><div class="cd" id="cd2"></div><div class="cdl">التصفيات النهائية في كاوست · ٢ – ٤ أبريل ٢٠٢٧</div></div></div>
  <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="board.html">📊 لوحة متابعة المستوى</a><a class="btn ghost" href="test.html?t=1">ابدئي الاختبار ١ ✦</a></div>
 </section>
@@ -66,7 +66,7 @@
 </div>
 <div id="ftr"></div>
 </div>
-<script src="data.js?v=7"></script><script src="daily.js?v=6"></script>
+<script src="data.js?v=8"></script><script src="daily.js?v=7"></script>
 <script>
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
 function cdx(id,iso){var t=new Date(iso)-Date.now(),d=Math.max(0,Math.ceil(t/864e5)),h=Math.max(0,Math.floor(t/36e5)),m=Math.max(0,Math.floor(t/6e4)%60),el=document.getElementById(id);

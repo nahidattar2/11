@@ -32,12 +32,12 @@
 .msg{font-size:17px;font-weight:800;margin:6px 0}
 .rv{text-align:right;margin-top:18px}
 @media(max-width:640px){.ops{grid-template-columns:repeat(5,1fr)!important;gap:6px}.op{min-height:0!important;padding:8px 3px!important;gap:5px!important;font-size:14px!important}.op .L{width:28px!important;height:28px!important;font-size:14px}}.rv details{border-top:1px solid rgba(255,255,255,.08);padding:10px 2px}.rv summary{cursor:pointer;font-weight:700}
-</style><link rel="stylesheet" href="theme.css?v=3"></head><body><div class="wrap">
+.steps{margin:6px 0 0;padding-inline-start:22px;line-height:2}.steps li{margin:2px 0}</style><link rel="stylesheet" href="theme.css?v=3"></head><body><div class="wrap">
 <div id="hdr"></div>
 <div id="app" class="card"></div>
 <div id="ftr"></div>
 </div>
-<script src="data.js?v=7"></script><script src="roster.js"></script>
+<script src="data.js?v=8"></script><script src="roster.js"></script>
 <script>
 var id=+(new URLSearchParams(location.search).get("t")||1),T=TESTS.filter(function(t){return t.id===id})[0]||TESTS[0],N=T.q.length,LT=["A","B","C","D","E"],
 DN={1:"سهل",2:"متوسط",3:"صعب"},DI={1:"🟢",2:"🟡",3:"🔴"},app=document.getElementById("app"),cur=0,ans=[],seen=[],t0=0,tick=null;
