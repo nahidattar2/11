@@ -144,6 +144,9 @@ var SV='style="width:100%;max-width:360px;display:block;margin:0 auto 12px;direc
 function tk(x1,y1,x2,y2,n){var mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,l=Math.sqrt(dx*dx+dy*dy),ux=dx/l,uy=dy/l,px=-uy*7,py=ux*7,s='';for(var i=0;i<n;i++){var o=(i-(n-1)/2)*6;s+='<line x1="'+(mx+ux*o-px)+'" y1="'+(my+uy*o-py)+'" x2="'+(mx+ux*o+px)+'" y2="'+(my+uy*o+py)+'" stroke="var(--bad)" stroke-width="2"/>'}return s}
 function AX(ox,oy,x1,x2,y1,y2){return '<g stroke="var(--mut)" stroke-width="1.6"><line x1="'+x1+'" y1="'+oy+'" x2="'+x2+'" y2="'+oy+'"/><line x1="'+ox+'" y1="'+y2+'" x2="'+ox+'" y2="'+y1+'"/></g><polygon points="'+x2+','+oy+' '+(x2-9)+','+(oy-5)+' '+(x2-9)+','+(oy+5)+'" fill="var(--mut)"/><polygon points="'+ox+','+y1+' '+(ox-5)+','+(y1+9)+' '+(ox+5)+','+(y1+9)+'" fill="var(--mut)"/><g fill="var(--mut)" font-size="13" font-style="normal"><text x="'+(x2-4)+'" y="'+(oy-9)+'">x</text><text x="'+(ox+8)+'" y="'+(y1+10)+'">y</text></g>'}
 function TX(x,y,s,anc){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(anc||"middle")+'" font-weight="700" fill="var(--tx)">'+s+'</text>'}
+var F1='<svg viewBox="0 0 360 190" '+SV+'><polygon points="110,160 110,40 290,160" fill="var(--pri2)" stroke="var(--pri)" stroke-width="2.5"/>'+
+ '<polyline points="110,146 124,146 124,160" fill="none" stroke="var(--bad)" stroke-width="2"/>'+
+ TX(96,40,'A')+TX(98,178,'B')+TX(302,178,'C')+'<text x="92" y="106" text-anchor="end" font-weight="700" fill="var(--bad)">c</text><text x="200" y="182" text-anchor="middle" font-weight="700" fill="var(--bad)">d</text></svg>';
 var F2='<svg viewBox="-18 0 378 200" '+SV+'>'+AX(50,165,20,345,12,190)+'<polygon points="50,165 180,45 310,165" fill="var(--pri2)" stroke="var(--pri)" stroke-width="2.5"/>'+tk(50,165,180,45,1)+tk(180,45,310,165,1)+
  TX(44,186,'D(0, 0)','end')+TX(310,185,'F(2a, 0)')+TX(180,34,'E(?, ?)')+'</svg>';
 var F3='<svg viewBox="0 0 360 200" '+SV+'>'+AX(80,165,30,345,12,190)+'<polygon points="80,165 80,40 205,165" fill="var(--pri2)" stroke="var(--pri)" stroke-width="2.5"/>'+
@@ -155,7 +158,7 @@ var F4='<svg viewBox="0 0 360 200" '+SV+'>'+AX(180,160,20,345,12,190)+'<polygon 
 var F5='<svg viewBox="-18 0 378 200" '+SV+'>'+AX(50,165,20,345,10,190)+'<polygon points="50,165 155,25 260,165" fill="var(--pri2)" stroke="var(--pri)" stroke-width="2.5"/>'+tk(50,165,155,25,1)+tk(155,25,260,165,1)+
  TX(44,186,'J(0, 0)','end')+TX(260,185,'K(?, ?)')+TX(172,28,'L(3, 4)','start')+'</svg>';
 var Q=[
-{t:"m",tg:"تحديد موقع المثلث",fx:1,q:'أيّ مما يأتي أنسب موقع في المستوى الإحداثي للمثلث القائم '+L('△ABC')+' الذي زاويته القائمة '+L('∠B')+'، وطول '+L(OV('AB'))+' يساوي '+L('c')+' وحدة، وطول '+L(OV('BC'))+' يساوي '+L('d')+' وحدة؟',
+{t:"m",tg:"تحديد موقع المثلث",fx:1,f:F1,q:'أيّ مما يأتي أنسب موقع في المستوى الإحداثي للمثلث القائم '+L('△ABC')+' الذي زاويته القائمة '+L('∠B')+'، وطول '+L(OV('AB'))+' يساوي '+L('c')+' وحدة، وطول '+L(OV('BC'))+' يساوي '+L('d')+' وحدة؟',
  o:[L('B(0, 0) , A(0, c) , C(d, 0)'),L('A(0, 0) , B(0, c) , C(d, 0)'),L('B(0, 0) , A(c, 0) , C(d, 0)'),L('B(c, d) , A(0, 0) , C(d, 0)')],a:0,
  h:'اجعلي رأس الزاوية القائمة على نقطة الأصل، وضلعيها على المحورين.',
  e:'الزاوية القائمة '+L('∠B')+' على الأصل ⇐ '+L('B(0, 0)')+'. '+L('AB = c')+' على محور y ⇐ '+L('A(0, c)')+'، و '+L('BC = d')+' على محور x ⇐ '+L('C(d, 0)')+'. (في الخيار الثاني القائمة عند A، وفي الثالث الرؤوس على مستقيم واحد.)',
