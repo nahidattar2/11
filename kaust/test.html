@@ -37,16 +37,17 @@
 <div id="app" class="card"></div>
 <div id="ftr"></div>
 </div>
-<script src="data.js?v=5"></script><script src="roster.js"></script>
+<script src="data.js?v=6"></script><script src="roster.js"></script>
 <script>
 var id=+(new URLSearchParams(location.search).get("t")||1),T=TESTS.filter(function(t){return t.id===id})[0]||TESTS[0],N=T.q.length,LT=["A","B","C","D","E"],
 DN={1:"سهل",2:"متوسط",3:"صعب"},DI={1:"🟢",2:"🟡",3:"🔴"},app=document.getElementById("app"),cur=0,ans=[],seen=[],t0=0,tick=null;
 function chip(d){return '<span class="chip d'+d+'">'+DI[d]+' '+DN[d]+'</span>'}
 function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
-function clock(){var s=Math.floor((Date.now()-t0)/1000);return ar(Math.floor(s/60))+":"+ar(("0"+s%60).slice(-2))}
+function clock(){var s=Math.floor((Date.now()-t0)/1000);if(T.time){s=Math.max(0,T.time*60-s);if(s===0&&!window._fin){window._fin=1;setTimeout(function(){alertEnd()},10)}}return ar(Math.floor(s/60))+":"+ar(("0"+s%60).slice(-2))}
+function alertEnd(){for(var i=0;i<N;i++)if(ans[i]==null)ans[i]=-1;finish()}
 function best(){try{return JSON.parse(localStorage.getItem("ka-best-"+T.id)||"null")}catch(e){return null}}
 function intro(){var b=best();
- app.innerHTML='<div class="intro"><div class="ic">'+T.ic+'</div><h1 class="gold">'+T.title+'</h1><p>'+T.sub+' · '+ar(N)+' أسئلة اختيار من متعدد · وقت مفتوح</p>'+
+ app.innerHTML='<div class="intro"><div class="ic">'+T.ic+'</div><h1 class="gold">'+T.title+'</h1><p>'+T.sub+' · '+ar(N)+(N>10?' سؤالًا':' أسئلة')+' اختيار من متعدد · '+(T.time?'⏳ الزمن '+ar(T.time)+' دقيقة، ويُسلَّم تلقائيًا عند انتهائه':'وقت مفتوح')+'</p>'+
  '<div class="legend">'+chip(1)+chip(2)+chip(3)+'</div><p style="margin:0 0 20px">تبدأ الأسئلة من السهل ثم المتوسط ثم الصعب. لكل سؤال تلميح، وبعد إجابتك يظهر الحل مباشرة.</p>'+
  (b?'<p style="color:var(--gold2)">🏅 أفضل نتيجة سابقة لكِ: '+ar(b.s)+' من '+ar(N)+'</p>':'')+nameBox()+'<button class="btn" onclick="go()">ابدئي التدريب ✦</button></div>'}
 function nameBox(){var n="";try{n=localStorage.getItem("ka-name")||""}catch(e){}
@@ -61,7 +62,7 @@ function go(){var el=document.getElementById("nm"),v=el.value==="__o"?document.g
  ME=v;try{localStorage.setItem("ka-name",v)}catch(e){}start()}
 var SAVE="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="متابعة تدريب كاوست";
 function save(s,by,secs){if(!ME)return;try{fetch(SAVE,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:TAB,row:{"الطالبة":ME,"رقم الاختبار":T.id,"الاختبار":T.title,"الدرجة":s,"من":N,"سهل":by[1][0]+"/"+by[1][1],"متوسط":by[2][0]+"/"+by[2][1],"صعب":by[3][0]+"/"+by[3][1],"المدة بالثواني":secs}})})}catch(e){}}
-function start(){cur=0;ans=[];seen=[];t0=Date.now();clearInterval(tick);tick=setInterval(function(){var e=document.getElementById("tm");if(e)e.textContent="⏱ "+clock()},1000);show()}
+function start(){window._fin=0;cur=0;ans=[];seen=[];t0=Date.now();clearInterval(tick);tick=setInterval(function(){var e=document.getElementById("tm");if(e)e.textContent="⏱ "+clock()},1000);show()}
 function show(){var q=T.q[cur],st="";
  for(var i=0;i<N;i++)st+='<i class="s'+T.q[i].d+(i==cur?' cur':'')+(ans[i]==null?'':(ans[i]===T.q[i].a?' ok':' no'))+'"></i>';
  app.innerHTML='<div class="stages">'+st+'</div><div class="qh"><span class="qn">السؤال '+ar(cur+1)+' من '+ar(N)+'</span>'+chip(q.d)+'<span class="tg">'+q.tg+'</span><span class="tm" id="tm">⏱ '+clock()+'</span></div>'+
