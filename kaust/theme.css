@@ -38,3 +38,17 @@ table{background:#fff!important}th{background:#0b2a4f!important;color:#f3dca4!im
 .prog{background:#e9e1cf}.st .sc b{color:#8a6420}.st.lock .n{background:#eee;color:#999}
 .tl b,.lib b{color:#8a6420}.kp b{color:#8a6420}
 .fig{color:#0b2a4f!important}
+/* خلفية كحلية داكنة + بطاقات عاجية وبيضاء */
+body{background-attachment:fixed!important;background:radial-gradient(1000px 500px at 50% -5%,rgba(212,175,106,.14),transparent 60%),linear-gradient(180deg,#0b1e42 0%,#14336b 45%,#2a5594 100%)!important;color:#0b2a4f!important}
+body:before{background-image:radial-gradient(circle at 1px 1px,#ffffff 1px,transparent 0)!important;opacity:.05!important}
+.mast{background:#0a1b3c!important;border-bottom:1px solid rgba(212,175,106,.25)!important}.mback{background:#0a1b3c!important}
+.card:not(.hero),.st,.tl div,.lib a,.kp div,.sig div,.goals div,.day div,.meta div,.roles div,.pod>div,.aw div,.wk{background:#fbf8f1!important;border-color:rgba(212,175,106,.45)!important;box-shadow:0 18px 40px rgba(0,0,0,.45)!important}
+.card:not(.hero){background:#fff!important}
+.hero{background:linear-gradient(160deg,#0d2c56,#123d6e)!important;border:1px solid rgba(212,175,106,.55)!important;box-shadow:0 0 0 1px rgba(212,175,106,.15),0 24px 60px rgba(0,0,0,.55)!important}
+/* النصوص خارج البطاقات على الخلفية الداكنة */
+.sec h2.gold,h2.s.gold{background:linear-gradient(90deg,#f7e7bd,#d4af6a 45%,#f3dca4)!important;-webkit-background-clip:text!important;background-clip:text!important}
+.sec p,#pgt,.note,.foot,.foot p{color:#aab8cf!important}
+.sec .back,.top .back{background:transparent!important;color:#f3dca4!important;border-color:rgba(243,220,164,.4)!important}
+.prog{background:rgba(255,255,255,.1)!important}
+.alert{background:#fff4dc!important}
+.bar .live{color:#aab8cf!important}
