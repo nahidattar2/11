@@ -23,7 +23,7 @@ h1,h2,h3{margin:0;line-height:1.35}
 .btn:hover{transform:translateY(-2px)}
 .btn.ghost{background:transparent;color:var(--gold2);border:1px solid var(--line);box-shadow:none}
 .btn[disabled]{opacity:.45;cursor:not-allowed;transform:none}
-.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;margin:0 .32em;font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
 .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
 .fr>span:first-child{border-bottom:1.6px solid currentColor;padding:0 4px}
 .fr>span:last-child{padding:0 4px}
