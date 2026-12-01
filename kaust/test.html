@@ -51,7 +51,9 @@ function intro(){var b=best();
  '<div class="legend">'+chip(1)+chip(2)+chip(3)+'</div><p style="margin:0 0 20px">تبدأ الأسئلة من السهل ثم المتوسط ثم الصعب. لكل سؤال تلميح بالقانون، وبعد إجابتكِ يظهر زر «طريقة الحل».</p>'+
  (b?'<p style="color:var(--gold2)">🏅 أفضل نتيجة سابقة لكِ: '+ar(b.s)+' من '+ar(N)+'</p>':'')+nameBox()+(T.time?'<div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" onclick="TIMED=1;go()">⏳ ابدئي بوقت ('+ar(T.time)+' دقيقة)</button><button class="btn ghost" onclick="TIMED=0;go()">ابدئي بدون وقت ✦</button></div>':'<button class="btn" onclick="go()">ابدئي التدريب ✦</button>')+'</div>'}
 var TIMED=0;
+function okName(v){return v&&v.split(" ").length>=3&&/^[\u0600-\u06FF\s]+$/.test(v)}
 function nameBox(){var n="";try{n=localStorage.getItem("ka-name")||""}catch(e){}
+ if(okName(n))return '<input type="hidden" id="nm" value="'+n.replace(/"/g,"")+'"><p style="margin:0 0 16px;color:var(--gold2);font-weight:700">✔ باسمكِ: '+n+' <a href="#" onclick="try{localStorage.removeItem(\'ka-name\')}catch(e){};intro();return false" style="font-size:13px;color:var(--mut);margin-inline-start:8px;text-decoration:underline">تغيير الاسم</a></p>';
  var opts=(window.ROSTER||[]).map(function(x){return '<option'+(x===n?' selected':'')+'>'+x+'</option>'}).join('');
  return '<div style="max-width:360px;margin:0 auto 18px;text-align:right"><label style="color:var(--gold2);font-weight:700;font-size:14px">اسمكِ الثلاثي باللغة العربية (لتظهر نتيجتكِ في لوحة المتابعة)</label>'+
  (opts?'<select id="nm" style="'+FS+'"><option value="">— اختاري اسمكِ —</option>'+opts+'<option value="__o">اسمي غير موجود</option></select><input id="nm2" placeholder="اكتبي اسمكِ الثلاثي باللغة العربية" style="'+FS+';display:none">':'<input id="nm" value="'+n.replace(/"/g,"")+'" placeholder="اكتبي اسمكِ الثلاثي باللغة العربية" style="'+FS+'">')+'<div id="nmE" style="color:var(--bad);font-size:13px"></div></div>'}
