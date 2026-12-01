@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخصات المحتوى والقوانين — تدريب مسابقة كاوست</title><link rel="stylesheet" href="style.css">
+<style>
+.head{text-align:center;padding:34px 20px}.head h1{font-size:34px}.head p{color:var(--mut);margin:8px 0 0}
+.toc{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:16px 0 0}
+.toc a{border:1px solid var(--line);border-radius:30px;padding:4px 14px;font-size:13.5px;color:var(--gold2)}
+.unit{margin-top:22px}.unit h2{font-size:24px;display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.unit h2 i{font-style:normal;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:var(--ink);background:linear-gradient(135deg,#f3dca4,#c9a24a);font-size:22px}
+.unit>p{color:var(--mut);margin:0 0 14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.law{border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:12px 14px;background:rgba(255,255,255,.03)}
+.law b{color:var(--gold2);display:block;margin-bottom:4px}
+.law .ex{display:block;color:var(--mut);font-size:13px;margin-top:6px;border-top:1px dashed rgba(255,255,255,.12);padding-top:6px}
+.law.wide{grid-column:1/-1}
+table.dice{border-collapse:collapse;margin:6px auto;direction:ltr}table.dice td{border:1px solid var(--line);padding:3px 9px;text-align:center}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+@media print{.law{border-color:#ddd;background:#fff}.law b{color:#8a6420}.law .ex{color:#555}.unit{break-before:auto}}
+</style></head><body><div class="wrap">
+<div class="top noprint"><div class="brand"><div class="seal">∑</div><div><b>تدريب الموهوبات لمسابقة كاوست للرياضيات</b><small>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة</small></div></div><a class="back" href="index.html">← رحلة التدريب</a></div>
+<section class="card head"><h1 class="gold">ملخصات المحتوى والقوانين</h1><p>كل ما تحتاجينه من قوانين وأفكار لحل أسئلة المرحلة الأولى، مع مثال من النماذج لكل فكرة.</p>
+<div class="toc noprint"><a href="#u1">∑ الجبر</a><a href="#u2"># نظرية الأعداد</a><a href="#u3">△ الهندسة</a><a href="#u4">⚄ العدّ والاحتمالات</a><a href="#u5">✦ استراتيجيات</a><a href="#" onclick="print();return false">🖨️ حفظ PDF</a></div></section>
+
+<section class="card unit" id="u1"><h2><i>∑</i><span class="gold">الجبر والأسس والدوال</span></h2><p>أكثر الأفكار تكرارًا: قوانين الأسس، والمتطابقات، والتعويض الذكي.</p><div class="grid">
+<div class="law"><b>قوانين الأسس</b><span class="m">aᵐ·aⁿ = aᵐ⁺ⁿ , (aᵐ)ⁿ = aᵐⁿ , a⁰ = 1</span><br><span class="m">a⁻ⁿ = 1/aⁿ , (a/b)⁻ⁿ = (b/a)ⁿ</span><span class="ex">مثال: <span class="m">(−0.5)⁻² = 4</span> و <span class="m">(2/3)⁻² = 9/4</span></span></div>
+<div class="law"><b>المتطابقات الأساسية</b><span class="m">(a ± b)² = a² ± 2ab + b²</span><br><span class="m">a² − b² = (a − b)(a + b)</span><br><span class="m">a³ ± b³ = (a ± b)(a² ∓ ab + b²)</span><span class="ex">النموذج الرسمي: <span class="m">x³ + 1 = (x + 1)(x² − x + 1)</span></span></div>
+<div class="law"><b>المجموع والضرب</b><span class="m">a² + b² = (a + b)² − 2ab</span><br><span class="m">x² + 1/x² = (x + 1/x)² − 2</span><span class="ex">إذا <span class="m">x + 1/x = 5</span> ⇐ <span class="m">x² + 1/x² = 23</span></span></div>
+<div class="law"><b>علاقات الجذور (فييتا)</b>للمعادلة <span class="m">ax² + bx + c = 0</span>:<br><span class="m">r + s = −b/a , rs = c/a</span><span class="ex"><span class="m">r² + s² = (r + s)² − 2rs</span></span></div>
+<div class="law"><b>المجاميع المهمة</b><span class="m">1 + 2 + … + n = n(n + 1)/2</span><br>المتداخل: <span class="m">1/(k(k + 1)) = 1/k − 1/(k + 1)</span><span class="ex">النموذج الرسمي: آخر ظهور للعدد <span class="m">n</span> في <span class="m">1,2,2,3,3,3,…</span> هو الترتيب <span class="m">n(n+1)/2</span></span></div>
+<div class="law"><b>الدوال والتركيب</b><span class="m">(f∘g)(x) = f(g(x))</span> — ابدئي من الداخل.<br>عوّضي العدد مباشرة قبل التبسيط.<span class="ex">النموذج: <span class="m">H(3) = F(4) + G(2) = 24</span></span></div>
+</div></section>
+
+<section class="card unit" id="u2"><h2><i>#</i><span class="gold">نظرية الأعداد</span></h2><p>القسمة والبواقي والأعداد الأولية — مفتاحها التحليل إلى عوامل أولية.</p><div class="grid">
+<div class="law"><b>قواعد قابلية القسمة</b>٣ و٩: مجموع الخانات. ٤: آخر خانتين. ٨: آخر ثلاث. ١١: الفرق بين مجموع الخانات الفردية والزوجية.</div>
+<div class="law"><b>عدد القواسم</b>إذا <span class="m">n = pᵃ·qᵇ·rᶜ</span> فعدد قواسمه <span class="m">(a+1)(b+1)(c+1)</span><span class="ex"><span class="m">360 = 2³·3²·5</span> ⇐ <span class="m">24</span> قاسمًا</span></div>
+<div class="law"><b>ق.م.أ و م.م.أ</b><span class="m">gcd(a,b) · lcm(a,b) = a · b</span><br>القيم الممكنة لـ <span class="m">ax + by</span> مضاعفات <span class="m">gcd(a,b)</span><span class="ex">النموذج: الحافلات <span class="m">27</span> و <span class="m">36</span> ⇐ المقاعد مضاعفات <span class="m">9</span></span></div>
+<div class="law"><b>دورات الآحاد والبواقي</b>آحاد القوى تتكرر كل ٤ (أو أقل). ابحثي عن قوة باقيها <span class="m">1</span>.<span class="ex"><span class="m">2³ ≡ 1 (mod 7)</span> ⇐ <span class="m">2¹⁰⁰ ≡ 2</span></span></div>
+<div class="law"><b>الأعداد الأولية</b>كل أولي أكبر من ٣ على الصورة <span class="m">6k ± 1</span>، ومربعه باقيه <span class="m">1</span> عند القسمة على ٣.<span class="ex">لذلك <span class="m">p² + 2</span> أولي فقط عندما <span class="m">p = 3</span></span></div>
+<div class="law"><b>أصفار المضروب</b>عدد الأصفار في نهاية <span class="m">n!</span> = <span class="m">⌊n/5⌋ + ⌊n/25⌋ + …</span><span class="ex"><span class="m">100!</span> ⇐ <span class="m">24</span> صفرًا</span></div>
+<div class="law wide"><b>اختبار الشروط المتعددة</b>عند وجود عدة شروط (مربع كامل، أولي، يقبل القسمة…) ابدئي بأقوى شرط وجرّبي قائمة قصيرة من الحالات.<span class="ex">النموذج: <span class="m">n + 1 = 196</span> ⇐ <span class="m">n = 195</span> تحقق كل الشروط</span></div>
+</div></section>
+
+<section class="card unit" id="u3"><h2><i>△</i><span class="gold">الهندسة</span></h2><p>الزوايا والمثلثات والمساحات والأحجام، والمستوى الإحداثي.</p><div class="grid">
+<div class="law"><b>قاعدة الخط المتعرّج بين متوازيين</b>مجموع الزوايا المتجهة يمينًا = مجموع المتجهة يسارًا.<span class="ex">النموذج: <span class="m">x + 70 = 35 + 100</span> ⇐ <span class="m">x = 65</span></span></div>
+<div class="law"><b>متباينة المثلث</b>كل ضلع أصغر من مجموع الآخرين ⇐ أطول ضلع أقل من نصف المحيط.<span class="ex">محيط <span class="m">2025</span> ⇐ أطول ضلع <span class="m">≤ 1012</span></span></div>
+<div class="law"><b>زوايا المضلعات</b>مجموع الداخلية <span class="m">(n − 2)·180°</span>، والخارجية للمنتظم <span class="m">360°/n</span>.</div>
+<div class="law"><b>المثلث القائم</b>فيثاغورس <span class="m">a² + b² = c²</span>، ونصف قطر الدائرة الداخلية <span class="m">r = (a + b − c)/2</span>، ومساحة أي مثلث <span class="m">= r · s</span> (s نصف المحيط).</div>
+<div class="law"><b>الدائرة</b>العمود من المركز على الوتر ينصّفه: <span class="m">d² + (ℓ/2)² = r²</span>. المحيط <span class="m">2πr</span>، المساحة <span class="m">πr²</span>.</div>
+<div class="law"><b>الأحجام</b>مكعب <span class="m">a³</span>، أسطوانة <span class="m">πr²h</span>، كرة <span class="m">(4/3)πr³</span>، مخروط <span class="m">(1/3)πr²h</span>.<span class="ex">مكعب داخل أسطوانة: قطر القاعدة = قطر وجه المكعب <span class="m">a√2</span></span></div>
+<div class="law"><b>المستوى الإحداثي</b>المسافة <span class="m">√((x₂−x₁)² + (y₂−y₁)²)</span>، ومساحة المثلث <span class="m">½·القاعدة·الارتفاع</span>.</div>
+<div class="law"><b>النقاط الصحيحة</b>عدد النقاط التي تحقق <span class="m">|x| + |y| ≤ n</span> هو <span class="m">2n² + 2n + 1</span>.<span class="ex">النموذج: <span class="m">n = 11</span> ⇐ <span class="m">265</span></span></div>
+</div></section>
+
+<section class="card unit" id="u4"><h2><i>⚄</i><span class="gold">العدّ والاحتمالات</span></h2><p>عدّي بذكاء بدل العد الكامل.</p><div class="grid">
+<div class="law"><b>مبدأ العد</b>عدد طرق تنفيذ مهام متتالية = حاصل ضرب الطرق.<br>التباديل <span class="m">n!</span>، ومع التكرار <span class="m">n!/(a!·b!·…)</span>.</div>
+<div class="law"><b>التوافيق</b><span class="m">C(n, r) = n!/(r!(n − r)!)</span><br>المصافحات بين <span class="m">n</span>: <span class="m">C(n,2)</span>. المسارات على شبكة: <span class="m">C(m + n, n)</span>.</div>
+<div class="law"><b>الاحتواء والاستبعاد</b><span class="m">|A ∪ B| = |A| + |B| − |A ∩ B|</span></div>
+<div class="law"><b>النجوم والأشرطة</b>عدد حلول <span class="m">x₁ + … + x<sub>k</sub> = n</span> بأعداد غير سالبة: <span class="m">C(n + k − 1, k − 1)</span>.</div>
+<div class="law"><b>الاحتمال والمتممة</b><span class="m">P = عدد المرغوب / عدد الممكن</span>، و «على الأقل» ⇐ <span class="m">1 − P(لا شيء)</span>.</div>
+<div class="law"><b>مبدأ برج الحمام</b>إذا وُزّع <span class="m">n + 1</span> عنصرًا على <span class="m">n</span> صندوقًا فأحدها فيه عنصران.<span class="ex">النموذج: ٥ لاعبين حتى ١٠ نقاط ⇐ أقصى جولات <span class="m">5·9 + 1 = 46</span></span></div>
+<div class="law wide"><b>جدول مجموع حجري نرد (من ٣٦)</b><table class="dice"><tr><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table></div>
+</div></section>
+
+<section class="card unit" id="u5"><h2><i>✦</i><span class="gold">استراتيجيات الاختيار من متعدد</span></h2><div class="grid">
+<div class="law"><b>جرّبي حالات صغيرة</b>إذا كان العدد كبيرًا (2025، 5000) جرّبي 1، 2، 3 لاكتشاف النمط.</div>
+<div class="law"><b>عوّضي بالخيارات</b>أحيانًا أسرع طريق هو تجريب البدائل الخمسة في الشروط.</div>
+<div class="law"><b>احذفي المستحيل</b>استبعدي الخيارات غير المنطقية (سالبة، كسرية، أكبر من الممكن).</div>
+<div class="law"><b>«لا شيء مما سبق»</b>لا تختاريها إلا بعد حساب دقيق؛ قد تكون صحيحة.</div>
+<div class="law"><b>ابحثي عن الثابت</b>إذا طُلبت قيمة مقدار بلا قيم للمتغيرات، فالناتج غالبًا ثابت: بسّطي حتى يختفي المتغير.</div>
+<div class="law"><b>إدارة الوقت</b>ابدئي بالسهل، وعلّمي الصعب لتعودي إليه، ولا تتركي سؤالًا يستهلك الوقت كله.</div>
+</div></section>
+<div class="foot">إعداد المعلمة: <b>ناهد علي عطار</b> · مدرسة الموهوبات التقنية الثانوية بمكة المكرمة</div>
+</div></body></html>

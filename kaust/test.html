@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريب مسابقة كاوست للرياضيات</title><link rel="stylesheet" href="style.css">
+<style>
+.intro{text-align:center;padding:40px 24px}
+.intro .ic{font-size:44px;width:92px;height:92px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:rgba(212,175,106,.08);color:var(--gold2)}
+.intro h1{font-size:30px}.intro p{color:var(--mut);margin:8px 0 18px}
+.legend{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0 24px}
+.stages{display:flex;gap:4px;margin:0 0 16px}.stages i{flex:1;height:7px;border-radius:9px;background:rgba(255,255,255,.1)}
+.stages i.s1{background:#7fe3b4}.stages i.s2{background:#ffd37a}.stages i.s3{background:#ff9e9e}.stages i.cur{outline:2px solid var(--gold2);outline-offset:2px}
+.stages i.ok{opacity:1}.stages i.no{opacity:.35}
+.qh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.qn{color:var(--gold2);font-weight:800}.tm{color:var(--mut);font-size:13.5px}
+.qt{font-size:19px;font-weight:700;margin:6px 0 14px}
+.tg{color:var(--mut);font-size:12.5px}
+.ops{display:grid;gap:10px;margin:14px 0}
+.op{display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.03);cursor:pointer;font-size:17px;font-family:inherit;color:inherit;text-align:right;transition:.15s}
+.op:hover{border-color:var(--gold);background:rgba(212,175,106,.07)}
+.op .L{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:900;border:1px solid var(--line);color:var(--gold2);direction:ltr;font-family:Georgia,serif}
+.op.sel{border-color:var(--gold);background:rgba(212,175,106,.13)}
+.op.right{border-color:var(--ok);background:rgba(60,207,145,.12)}.op.right .L{background:var(--ok);color:#062;border-color:var(--ok)}
+.op.wrong{border-color:var(--bad);background:rgba(255,122,122,.1)}.op.wrong .L{background:var(--bad);color:#400;border-color:var(--bad)}
+.box{border-radius:16px;padding:12px 16px;margin-top:10px;font-size:15.5px}
+.hint{background:rgba(243,220,164,.08);border:1px dashed var(--line);color:var(--gold2)}
+.sol{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.sol b{color:var(--gold2)}
+.act{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-top:16px}
+.res{text-align:center;padding:34px 22px}
+.ring{width:170px;height:170px;margin:6px auto 14px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ring b{font-size:40px;color:var(--gold2);line-height:1}.ring small{display:block;color:var(--mut);font-size:13px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.lv div{border:1px solid var(--line);border-radius:16px;padding:10px}.lv b{font-size:22px;display:block}
+.msg{font-size:17px;font-weight:800;margin:6px 0}
+.rv{text-align:right;margin-top:18px}.rv details{border-top:1px solid rgba(255,255,255,.08);padding:10px 2px}.rv summary{cursor:pointer;font-weight:700}
+</style></head><body><div class="wrap">
+<div class="top"><div class="brand"><div class="seal">∑</div><div><b>تدريب الموهوبات لمسابقة كاوست للرياضيات</b><small>مدرسة الموهوبات التقنية الثانوية · مكة المكرمة</small></div></div><a class="back" href="index.html">← رحلة التدريب</a></div>
+<div id="app" class="card"></div>
+<div class="foot">إعداد المعلمة: <b>ناهد علي عطار</b> · تدريب ذاتي لا تُرسل نتائجه</div>
+</div>
+<script src="data.js"></script>
+<script>
+var id=+(new URLSearchParams(location.search).get("t")||1),T=TESTS.filter(function(t){return t.id===id})[0]||TESTS[0],N=T.q.length,LT=["A","B","C","D","E"],
+DN={1:"سهل",2:"متوسط",3:"صعب"},DI={1:"🟢",2:"🟡",3:"🔴"},app=document.getElementById("app"),cur=0,ans=[],seen=[],t0=0,tick=null;
+function chip(d){return '<span class="chip d'+d+'">'+DI[d]+' '+DN[d]+'</span>'}
+function ar(n){return String(n).replace(/\d/g,function(d){return"٠١٢٣٤٥٦٧٨٩"[d]})}
+function clock(){var s=Math.floor((Date.now()-t0)/1000);return ar(Math.floor(s/60))+":"+ar(("0"+s%60).slice(-2))}
+function best(){try{return JSON.parse(localStorage.getItem("ka-best-"+T.id)||"null")}catch(e){return null}}
+function intro(){var b=best();
+ app.innerHTML='<div class="intro"><div class="ic">'+T.ic+'</div><h1 class="gold">'+T.title+'</h1><p>'+T.sub+' · '+ar(N)+' أسئلة اختيار من متعدد · وقت مفتوح</p>'+
+ '<div class="legend">'+chip(1)+chip(2)+chip(3)+'</div><p style="margin:0 0 20px">تبدأ الأسئلة من السهل ثم المتوسط ثم الصعب. لكل سؤال تلميح، وبعد إجابتك يظهر الحل مباشرة.</p>'+
+ (b?'<p style="color:var(--gold2)">🏅 أفضل نتيجة سابقة لكِ: '+ar(b.s)+' من '+ar(N)+'</p>':'')+'<button class="btn" onclick="start()">ابدئي التدريب ✦</button></div>'}
+function start(){cur=0;ans=[];seen=[];t0=Date.now();clearInterval(tick);tick=setInterval(function(){var e=document.getElementById("tm");if(e)e.textContent="⏱ "+clock()},1000);show()}
+function show(){var q=T.q[cur],st="";
+ for(var i=0;i<N;i++)st+='<i class="s'+T.q[i].d+(i==cur?' cur':'')+(ans[i]==null?'':(ans[i]===T.q[i].a?' ok':' no'))+'"></i>';
+ app.innerHTML='<div class="stages">'+st+'</div><div class="qh"><span class="qn">السؤال '+ar(cur+1)+' من '+ar(N)+'</span>'+chip(q.d)+'<span class="tg">'+q.tg+'</span><span class="tm" id="tm">⏱ '+clock()+'</span></div>'+
+ '<div class="qt">'+q.q+'</div>'+(q.f||'')+'<div class="ops">'+q.o.map(function(o,i){return '<button class="op" data-i="'+i+'"><span class="L">'+LT[i]+'</span><span>'+o+'</span></button>'}).join('')+'</div>'+
+ '<div id="hb"></div><div id="sb"></div><div class="act"><button class="btn ghost" id="hn">💡 تلميح</button><button class="btn" id="ck" disabled>تحقّقي</button></div>';
+ var sel=null;
+ app.querySelectorAll(".op").forEach(function(b){b.onclick=function(){if(ans[cur]!=null)return;app.querySelectorAll(".op").forEach(function(x){x.classList.remove("sel")});b.classList.add("sel");sel=+b.dataset.i;document.getElementById("ck").disabled=false}});
+ document.getElementById("hn").onclick=function(){document.getElementById("hb").innerHTML='<div class="box hint">💡 '+q.h+'</div>';this.disabled=true};
+ document.getElementById("ck").onclick=function(){
+  if(ans[cur]==null){ans[cur]=sel;var ok=sel===q.a;app.querySelectorAll(".op").forEach(function(x){var i=+x.dataset.i;if(i===q.a)x.classList.add("right");else if(i===sel)x.classList.add("wrong")});
+   document.getElementById("sb").innerHTML='<div class="box sol"><b>'+(ok?'✔ أحسنتِ! ':'✘ الإجابة الصحيحة ('+LT[q.a]+'). ')+'</b>'+q.s+'</div>';
+   this.textContent=cur<N-1?"السؤال التالي ←":"النتيجة ✦";var st=app.querySelectorAll(".stages i")[cur];st.classList.add(ok?"ok":"no")}
+  else{cur++;cur<N?show():finish()}}}
+function finish(){clearInterval(tick);var s=0,by={1:[0,0],2:[0,0],3:[0,0]};T.q.forEach(function(q,i){by[q.d][1]++;if(ans[i]===q.a){s++;by[q.d][0]++}});
+ var b=best(),pct=Math.round(100*s/N),dt=clock(),msg;
+ if(!b)msg="بداية موفّقة! أعيدي التدريب لتري تحسّن مستواك.";else if(s>b.s)msg="🚀 تحسّن مستواك بـ "+ar(s-b.s)+" "+(s-b.s>1?"إجابات":"إجابة")+" عن أفضل نتيجة سابقة!";else if(s==b.s)msg="ثبات رائع على مستواك — جرّبي الآن أسرع.";else msg="لا بأس، راجعي الحلول ثم أعيدي المحاولة.";
+ if(!b||s>b.s)try{localStorage.setItem("ka-best-"+T.id,JSON.stringify({s:s,n:N,t:Date.now()}))}catch(e){}
+ try{var h=JSON.parse(localStorage.getItem("ka-hist-"+T.id)||"[]");h.push(s);localStorage.setItem("ka-hist-"+T.id,JSON.stringify(h.slice(-10)))}catch(e){}
+ app.innerHTML='<div class="res"><h2 class="gold">'+T.title+'</h2><div class="ring" style="background:conic-gradient(var(--gold) '+pct+'%,rgba(255,255,255,.08) 0)"><div style="width:140px;height:140px;border-radius:50%;background:#0c2142;display:grid;place-items:center"><div><b>'+ar(s)+'/'+ar(N)+'</b><small>⏱ '+dt+'</small></div></div></div>'+
+ '<div class="msg">'+msg+'</div><div class="lv">'+[1,2,3].map(function(d){return '<div>'+chip(d)+'<b>'+ar(by[d][0])+' / '+ar(by[d][1])+'</b></div>'}).join('')+'</div>'+
+ '<div class="act" style="justify-content:center"><button class="btn" onclick="start()">↻ أعيدي التدريب</button><a class="btn ghost" href="index.html">رحلة التدريب</a></div>'+
+ '<div class="rv"><h3 style="color:var(--gold2);margin:18px 0 6px">مراجعة الحلول</h3>'+T.q.map(function(q,i){var ok=ans[i]===q.a;return '<details><summary>'+(ok?'✅':'❌')+' السؤال '+ar(i+1)+' · '+q.tg+'</summary><div class="qt" style="font-size:16px">'+q.q+'</div>'+(q.f||'')+'<div class="box sol"><b>الإجابة ('+LT[q.a]+'): </b>'+q.o[q.a]+'<br>'+q.s+'</div></details>'}).join('')+'</div></div>'}
+intro();
+</script></body></html>
