@@ -147,7 +147,7 @@ function build(){
   let h=`<div class="rings">
    <div class="rc rem">${ring(pr,"#8fd3f4","#1565c0",`${AR(rD)} من ${AR(n)}`)}<div style="flex:1"><h2>🩺 الخطة العلاجية</h2><p>نفّذتها ${AR(rD)} من ${AR(n)} طالبة</p><div class="bar"><i style="width:${pr}%"></i></div></div></div>
    <div class="rc enr">${ring(pe,"#b596f2","#4a2a9c",`${AR(eD)} من ${AR(n)}`)}<div style="flex:1"><h2>🚀 الخطة الإثرائية</h2><p>نفّذتها ${AR(eD)} من ${AR(n)} طالبة</p><div class="bar"><i style="width:${pe}%"></i></div></div></div></div>`;
-  const cell=(a,cls,full)=>{const v=full?100:lvl(a);return`<div class="pc ${cls}${full?" isfull":""}"${full?' title="درجة كاملة في اختبار الفصل"':""}><div class="bar"><i style="width:${v}%"></i></div><span class="pl ${full?"lfull":"l"+v}">${full?"ليس لديها خطة علاجية":lbl[v]}</span></div>`};
+  const cell=(a,cls,full)=>{const v=full?100:lvl(a);return`<div class="pc ${cls}${full?" isfull":""}"${full?' title="درجة كاملة في اختبار الفصل"':""}>${full?"":`<div class="bar"><i style="width:${v}%"></i></div>`}<span class="pl ${full?"lfull":"l"+v}">${full?"ليس لديها خطة علاجية":lbl[v]}</span></div>`};
   const half=n,cols=[L];
   const head='<div class="it hd"><span>م</span><span>اسم الطالبة</span><span>🩺 العلاجية</span><span>🚀 الإثرائية</span></div>';
   h+=`<div class="tbl">${n?cols.map((cl,k)=>`<div class="col">${head}${cl.map((s,i)=>`<div class="it"><span class="no">${AR(k*half+i+1)}</span><span class="nm">${esc(SHOW[s.n]||s.n)}</span>${cell(s.r,"rem",s.full)}${cell(s.e,"enr")}</div>`).join("")}</div>`).join(""):'<div class="empty">لا توجد أسماء لهذا الفصل بعد</div>'}</div>`;
