@@ -39,7 +39,7 @@ function draw(){var order=GQ.groups.map(function(g,i){return i});var mx=-1;
  if(!shown){var tt=function(i){var r=res[GQ.groups[i]];return r?(r.t||0):1e9};order.sort(function(x,y){return tt(x)-tt(y)||x-y})}
  if(shown){order.sort(function(a,b){return ((res[GQ.groups[b]]||{}).sc||0)-((res[GQ.groups[a]]||{}).sc||0)||((res[GQ.groups[a]]||{}).t||1e9)-((res[GQ.groups[b]]||{}).t||1e9)});mx=Math.max.apply(null,GQ.groups.map(function(g){return (res[g]||{}).sc||0}))}
  var med=["🥇","🥈","🥉",""],rank=0,prev=null;
- $("grid").innerHTML=order.map(function(i,k){var g=GQ.groups[i],r=res[g];if(shown){var key=(r?r.sc:-1);if(key!==prev){rank=k;prev=key}}
+ $("grid").innerHTML=order.map(function(i,k){var g=GQ.groups[i],r=res[g];if(shown){var key=(r?r.sc:-1);if(key!==prev){if(prev!==null)rank++;prev=key}}
   return '<div class="g'+(shown&&r&&r.sc===mx&&mx>0?' win':'')+'" style="background:linear-gradient(180deg,'+GQ.colors[i]+'cc,'+GQ.colors[i]+')"><div class="md">'+(shown&&r?med[Math.min(rank,3)]:"")+'</div><div class="ic">'+GQ.icons[i]+'</div><div class="nm">'+g+'</div><div class="st">'+(r?'✅ سلّمت'+(shown?'':' · '+['الأولى','الثانية','الثالثة','الرابعة'][k]):(shown?'⌛ لم تسلّم':SID?'✏️ تحلّ…':'جاهزة'))+'</div><div class="sc">'+(r?AR(r.sc):'٠')+'<small> / '+AR(TOT)+'</small></div></div>'}).join("");
  $("bd").className=shown?"shown":""}
 function tick(){if(!SID)return;var l=Math.max(0,Math.ceil((END-Date.now())/1000));$("clk").textContent=AR(Math.floor(l/60))+":"+AR(String(l%60).padStart(2,"0"));$("clk").className="clock"+(l<=30&&!shown?" low":"");if(l<=0&&!shown)setTimeout(function(){fetchRes().then(show)},4000)}
