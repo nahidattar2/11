@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مشروع الرياضيات الرقمية · برمجة قانونَي الميل والمسافة</title>
+<meta property="og:title" content="مشروع الرياضيات الرقمية · برمجة قانونَي الميل والمسافة"><meta property="og:description" content="التعليمات ومعايير التصحيح وأداة التحقق">
+<style>@font-face{font-family:Cairo;src:url(fonts-Cairo.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(180deg,#efe6fd,#e2d4fb);color:#2e1660;line-height:1.8;min-height:100vh}
+.w{max-width:860px;margin:0 auto;padding:20px 14px 40px}.top{display:flex;justify-content:space-between;margin-bottom:8px}.top a{font-weight:800;color:#5b36b8;text-decoration:none;background:#fff;border-radius:99px;padding:2px 14px;font-size:14px}
+h1{text-align:center;font-size:28px;font-weight:900;line-height:1.4}.sub{text-align:center;color:#6b5a99;font-weight:700;margin-bottom:6px}
+.card{background:#fff;border-radius:20px;padding:16px 18px;margin-top:14px;box-shadow:0 8px 22px rgba(110,70,190,.14)}
+h2{font-size:20px;font-weight:900;color:#5b36b8;margin-bottom:6px}
+ol.st{list-style:none;counter-reset:s}ol.st li{counter-increment:s;position:relative;padding:6px 44px 6px 0;border-bottom:1px dashed #e6dcf8}ol.st li:last-child{border:0}
+ol.st li:before{content:counter(s);position:absolute;right:0;top:8px;width:30px;height:30px;border-radius:50%;background:linear-gradient(180deg,#a986ee,#5b36b8);color:#fff;font-weight:900;display:grid;place-items:center}
+.law{display:grid;grid-template-columns:1fr 1fr;gap:10px}.law div{background:#f6f1fe;border-radius:14px;padding:10px;text-align:center;font-weight:800}.law b{display:block;color:#7b4fd0}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Consolas,Menlo,monospace;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:15px}th{background:#7b4fd0;color:#fff;padding:6px}td{border-bottom:1px solid #eee5fa;padding:6px;text-align:center}
+.crit li{margin:4px 22px 4px 0}.tag{display:inline-block;border-radius:99px;padding:0 10px;font-size:13px;font-weight:800;color:#fff;background:#2e9d57}.tag.f{background:#e0a020}
+.ck{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.ck input{font:inherit;font-size:17px;padding:6px;border:2px solid #d9ccf5;border-radius:12px;text-align:center;width:100%;direction:ltr}
+.ck label{font-size:13px;font-weight:800;color:#6b5a99;display:block;text-align:center}
+#out{margin-top:10px;background:#f6f1fe;border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:17px}
+.warn{background:#fff7e6;border-inline-start:5px solid #e0a020}
+@media(max-width:560px){.law,.ck{grid-template-columns:1fr 1fr}h1{font-size:22px}}
+</style></head><body><div class="w">
+<div class="top"><a href="tadreeb.html">← مساحة الرياضيات</a><a href="mashroo.html">🏆 مبدعات البرمجة</a></div>
+<h1>💻 مشروع الرياضيات الرقمية</h1><div class="sub">برمجة قانونَي الميل والمسافة بين نقطتين بلغة Python</div>
+
+<div class="card"><h2>🎯 المطلوب</h2>
+<p>برنامج بلغة Python يطلب من المستخدم إحداثيات نقطتين <span class="m">(x₁, y₁)</span> و <span class="m">(x₂, y₂)</span>، ثم يحسب ويطبع:</p>
+<div class="law" style="margin-top:8px"><div><b>📐 الميل</b><span class="m">m = (y₂ − y₁) ÷ (x₂ − x₁)</span></div><div><b>📏 المسافة بين النقطتين</b><span class="m">d = √((x₂ − x₁)² + (y₂ − y₁)²)</span></div></div></div>
+
+<div class="card"><h2>🪜 خطوات التسليم</h2><ol class="st">
+<li>افتحي فريق فصلكِ في <b>Teams</b> ← مجلد <b>الرياضيات</b>، وأنشئي مجلدًا <b>باسمكِ الثلاثي</b>.</li>
+<li>داخل مجلدكِ أنشئي ثلاثة مجلدات: <b>مشاريعي</b>، <b>شهاداتي</b>، <b>تقدّمي</b>.</li>
+<li>اكتبي البرنامج وجرّبيه حتى يعطي النتائج الصحيحة في جدول الاختبار أدناه.</li>
+<li>احفظي الملف باسم <span class="m">slope_distance.py</span> وارفعيه في مجلد <b>مشاريعي</b>.</li>
+<li>بعد التصحيح يظهر اسمكِ في لوحة <b>«مبدعات البرمجة»</b>.</li></ol></div>
+
+<div class="card"><h2>✅ كيف يُصحَّح البرنامج؟</h2>
+<p>يُشغَّل برنامجكِ بهذه النقاط، ويجب أن يطبع النتائج نفسها (يُقبل التقريب إلى منزلتين عشريتين):</p>
+<table><tr><th>النقطة الأولى</th><th>النقطة الثانية</th><th>الميل</th><th>المسافة</th></tr>
+<tr><td><span class="m">(1, 2)</span></td><td><span class="m">(3, 6)</span></td><td><span class="m">2</span></td><td><span class="m">4.47</span></td></tr>
+<tr><td><span class="m">(0, 0)</span></td><td><span class="m">(3, 4)</span></td><td><span class="m">1.33</span></td><td><span class="m">5</span></td></tr>
+<tr><td><span class="m">(−2, 5)</span></td><td><span class="m">(4, −1)</span></td><td><span class="m">−1</span></td><td><span class="m">8.49</span></td></tr>
+<tr><td><span class="m">(−3, 4)</span></td><td><span class="m">(5, 4)</span></td><td><span class="m">0</span></td><td><span class="m">8</span></td></tr>
+<tr><td><span class="m">(2, 1)</span></td><td><span class="m">(2, 7)</span></td><td>غير معرّف (مستقيم رأسي)</td><td><span class="m">6</span></td></tr></table>
+<ul class="crit" style="margin-top:10px">
+<li>البرنامج يعمل دون أخطاء ويقرأ الإحداثيات من المستخدم.</li>
+<li>قانون الميل وقانون المسافة صحيحان، والنتائج تطابق الجدول.</li>
+<li>عند <span class="m">x₁ = x₂</span> يطبع رسالة «الميل غير معرّف» بدل أن يتوقف بخطأ القسمة على صفر.</li>
+<li>المخرجات واضحة ومكتوبة بعبارات مثل: «الميل = …» و«المسافة = …».</li></ul>
+<p style="margin-top:6px">النتيجة في اللوحة: <span class="tag">سلّمت والبرنامج صحيح</span> أو <span class="tag f">تحتاج تصحيحًا</span> مع ملاحظة من المعلمة.</p></div>
+
+<div class="card"><h2>🧪 تحقّقي من نتائج برنامجكِ</h2>
+<p>اكتبي النقطتين نفسيهما في برنامجكِ وهنا، وقارني النتيجتين:</p>
+<div class="ck" style="margin-top:8px"><div><label>x₁</label><input id="a" value="1"></div><div><label>y₁</label><input id="b" value="2"></div><div><label>x₂</label><input id="c" value="3"></div><div><label>y₂</label><input id="d" value="6"></div></div>
+<div id="out"></div></div>
+
+<div class="card warn"><h2 style="color:#a06a00">💡 أخطاء شائعة</h2><ul class="crit">
+<li>نسيان تحويل المدخلات إلى أعداد: استعملي <span class="m">float(input())</span>.</li>
+<li>الجذر التربيعي: <span class="m">import math</span> ثم <span class="m">math.sqrt(...)</span>، أو الرفع للأس <span class="m">** 0.5</span>.</li>
+<li>الأقواس: <span class="m">(y2 - y1) / (x2 - x1)</span> وليس <span class="m">y2 - y1 / x2 - x1</span>.</li>
+<li>التربيع في Python هو <span class="m">**2</span> وليس <span class="m">^2</span>.</li></ul></div>
+</div><script>
+const $=i=>document.getElementById(i),f=v=>{v=String(v).replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace("−","-");return parseFloat(v)};
+const r=x=>Math.round(x*100)/100;
+function calc(){const x1=f($("a").value),y1=f($("b").value),x2=f($("c").value),y2=f($("d").value);
+ if([x1,y1,x2,y2].some(isNaN)){$("out").textContent="اكتبي أربعة أعداد";return}
+ const dx=x2-x1,dy=y2-y1,d=r(Math.hypot(dx,dy)),m=dx===0?null:r(dy/dx);
+ $("out").innerHTML='📐 الميل = '+(m===null?'غير معرّف (مستقيم رأسي)':'<span class="m">'+m+'</span>')+' &nbsp;·&nbsp; 📏 المسافة = <span class="m">'+d+'</span>'}
+["a","b","c","d"].forEach(i=>$(i).addEventListener("input",calc));calc();
+</script></body></html>
