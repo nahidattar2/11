@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>بورد التقويم الفردي · المنصفات في المثلث</title>
+<style>@font-face{font-family:Cairo;src:url(fonts-Cairo.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(180deg,#efe6fd,#e2d4fb);color:#241b3a;min-height:100vh}
+.w{max-width:1300px;margin:0 auto;padding:14px 20px 30px}.top{display:flex;justify-content:space-between}.top a,.top button{font:inherit;font-weight:800;color:#5b2fb0;text-decoration:none;background:#fff;border:0;border-radius:99px;padding:2px 14px;font-size:14px;cursor:pointer}
+h1{text-align:center;font-size:36px;font-weight:900;line-height:1.3}.sub{text-align:center;color:#6b6185;font-weight:800;font-size:18px}
+.cls{display:flex;justify-content:center;gap:10px;margin:10px 0}.cls button{font:inherit;font-weight:900;font-size:20px;border:2px solid #d9ccf5;background:#fff;border-radius:16px;padding:4px 22px;cursor:pointer;color:#241b3a}.cls button.on{background:#5b2fb0;color:#fff;border-color:#5b2fb0}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kp div{background:#fff;border-radius:18px;padding:8px;text-align:center;box-shadow:0 6px 16px rgba(110,70,190,.12)}.kp b{display:block;font-size:34px;font-weight:900;color:#5b2fb0;line-height:1.2}.kp small{font-weight:800;color:#6b6185}
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.qq{background:#fff;border-radius:18px;padding:10px 16px;box-shadow:0 6px 16px rgba(110,70,190,.12)}.qq .r{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px}.qq .bar{flex:1;height:14px;background:#ece5f6;border-radius:9px;overflow:hidden}.qq .bar i{display:block;height:100%;background:linear-gradient(90deg,#5cc77f,#1b8a4b)}
+.qq button{font:inherit;font-weight:800;font-size:14px;border:0;border-radius:99px;padding:1px 14px;background:#ece4fb;color:#4a2a9c;cursor:pointer;margin-top:6px}.qq .sv{display:none;margin-top:8px;font-size:16px;line-height:1.8}.qq .sv.on{display:block}
+.ltr{font-family:"Segoe UI",Arial,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}.fig{width:100%;max-width:330px;display:block;margin:6px auto;direction:ltr;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.names{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.n{border-radius:14px;padding:8px 10px;font-weight:900;font-size:20px;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.n b{background:rgba(255,255,255,.28);border-radius:10px;padding:0 10px;font-size:18px}.n.s2{background:linear-gradient(180deg,#a986ee,#5b2fb0)}.n.s1{background:linear-gradient(180deg,#f78fd0,#c81e85)}.n.s0{background:linear-gradient(180deg,#9aa3b5,#6b7385)}.n.no{background:#fff;color:#a99cc6;border:2px dashed #d9ccf5;font-weight:700}
+h3{font-size:18px;font-weight:900;color:#5b2fb0;margin-top:14px}
+@media(max-width:900px){.names,.kp{grid-template-columns:1fr 1fr}.qs{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<div class="top"><a href="links.html">→ لوحة التقويم</a><button id="rf">🔄 تحديث</button></div>
+<h1>👤 التقويم الفردي</h1><div class="sub" id="ls"></div>
+<div class="cls" id="cls"></div>
+<div class="kp" id="kp"></div><div class="qs" id="qs"></div>
+<h3>✅ سلّمن</h3><div class="names" id="dn"></div>
+<h3>⌛ لم يسلّمن بعد</h3><div class="names" id="nd"></div>
+</div>
+<script src="fardi-4-1.js?v=1"></script>
+<script>
+var API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec";
+var OFF={"1": ["أسيل عبدالله القرشي", "ألين وليد الحربي", "تالة عتاب السيامي", "جانيت علي فردان", "جنى سعد زبرماوي", "جوري إبراهيم الغامدي", "رتيل مازن الأحمدي", "روين عبدالعزيز الحجاجي", "ريما عبدالله شريفي", "رينا يوسف الغامدي", "سمر مطلق المالكي", "سمية إبراهيم الشنقيطي", "غيداء سعيد الشريف", "فاطمة عبدالهادي القرني", "ليال يوسف لبان", "لين أنس التويم", "لين مجدي العتيبي", "نوف سامي جهري", "وجن ساعد الجحدلي", "إيلان سعد الصواط"], "2": ["ألمى أحمد الزهراني", "أمل لافي الظفيري", "إيمان شكري سين جي", "تالين بدر مداح", "تالين محمد نجار", "جنى عبدالستار جوهرجي", "دانة نايف الحربي", "ريما عبدالعزيز الزهراني", "شادن يوسف البطحي", "شهد عايد السلمي", "صبا عبدالله الزهراني", "لارين عبدالله فلمبان", "ليان رضا كردي", "مريم حمزة الشامي", "ملاذ بادر الدعجاني", "منار خالد نصيف", "ملاذ محمد القرني", "ألين عبدالرحمن القارحي", "ريما عبدالعزيز الغامدي"], "3": ["آية منصور مساوى", "أصايل تركي الثقفي", "أنجي حسين سمكري", "تولين محمد بناء", "حلا رائد خان", "حنين خالد العتيبي", "ديالا ياسين الحربي", "ريتال سلطان البنيان", "فاطمة سلطان الحازمي", "لجين عيسى نور ولي", "ليان عمار صميلي", "ليان يحيى الودعاني", "مريم عثمان هوساوي", "وتين عبدالوهاب الهاشمي الأمير", "ود مصطفى الفلاتي", "وفاء محمد الشهري", "عبير عثمان العمري", "فرح فارس بدر"]};
+var $=function(i){return document.getElementById(i)},AR=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
+var cls="1",ROWS=[];$("ls").textContent=FQ.lesson+" · سؤال بسيط وسؤال متوسط";
+var nrm=function(s){return String(s||"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/[ًٌٍَُِّْـ]/g,"").replace(/\s+/g," ").trim()};
+function same(a,b){a=nrm(a).split(" ");b=nrm(b).split(" ");return a[0]===b[0]&&(a.length<2||b.length<2||a[1]===b[1])&&(a.length<3||b.length<3||a[a.length-1].replace(/^ال/,"")===b[b.length-1].replace(/^ال/,""))}
+function two(n){var p=String(n).trim().split(/\s+/);return p.length>1?p[0]+" "+p[p.length-1]:p[0]}
+function jsonp(u){return new Promise(function(ok,no){var cb="cb"+Math.random().toString(36).slice(2),s=document.createElement("script"),to=setTimeout(function(){delete window[cb];s.remove();no()},12000);window[cb]=function(d){clearTimeout(to);delete window[cb];s.remove();ok(d)};s.onerror=function(){clearTimeout(to);no()};s.src=u+"&callback="+cb+"&_="+Date.now();document.body.appendChild(s)})}
+function load(){jsonp(API+"?tab="+encodeURIComponent(FQ.tab)).then(function(d){ROWS=d.rows||[];draw()}).catch(function(){})}
+function draw(){$("cls").innerHTML=["1","2","3"].map(function(c){return '<button data-c="'+c+'"'+(c===cls?' class="on"':'')+'>أولى '+AR(c)+'</button>'}).join("");
+ var by={};ROWS.filter(function(r){return String(r["الفصل"])===cls}).forEach(function(r){var off=(OFF[cls]||[]).find(function(o){return same(o,r["اسم الطالبة"])})||r["اسم الطالبة"];if(!by[off])by[off]=r});
+ var done=Object.keys(by),roster=OFF[cls]||[],nd=roster.filter(function(o){return !by[o]}),n=done.length;
+ var avg=n?done.reduce(function(s,k){return s+(+by[k]["الدرجة"]||0)},0)/n:0,full=done.filter(function(k){return +by[k]["الدرجة"]===2}).length;
+ $("kp").innerHTML='<div><b>'+AR(n)+' / '+AR(roster.length)+'</b><small>سلّمن</small></div><div><b>'+AR(full)+'</b><small>الدرجة الكاملة</small></div><div><b>'+AR(Math.round(avg*10)/10)+'</b><small>المتوسط من ٢</small></div><div><b>'+AR(n?Math.round(100*full/n):0)+'٪</b><small>نسبة الإتقان</small></div>';
+ $("qs").innerHTML=FQ.qs.map(function(q,i){var c=done.filter(function(k){return +by[k]["س"+(i+1)]===1}).length,p=n?Math.round(100*c/n):0;
+  return '<div class="qq"><div class="r"><span>'+(i?'⭐ السؤال المتوسط':'🌱 السؤال البسيط')+'</span><div class="bar"><i style="width:'+p+'%"></i></div><span>'+AR(p)+'٪</span></div><button data-v="'+i+'">👁️ السؤال والحل</button><div class="sv" id="v'+i+'"><p>'+q.q+'</p>'+q.f+'<p><b>الإجابة:</b> ('+"أبجد"[q.a]+') '+q.o[q.a]+'</p><p><b>✅ الحل:</b> '+q.s+'</p></div></div>'}).join("");
+ done.sort(function(a,b){return (+by[b]["الدرجة"])-(+by[a]["الدرجة"])||(+by[a]["المدة (ثانية)"]||0)-(+by[b]["المدة (ثانية)"]||0)});
+ $("dn").innerHTML=done.map(function(k){var s=+by[k]["الدرجة"];return '<div class="n s'+s+'"><span>'+two(k)+'</span><b>'+AR(s)+' / ٢</b></div>'}).join("")||'<p style="color:#6b6185;font-weight:700">لا يوجد بعد</p>';
+ $("nd").innerHTML=nd.map(function(k){return '<div class="n no"><span>'+two(k)+'</span></div>'}).join("")||'<p style="color:#1b8a4b;font-weight:800">🎉 سلّمت جميع الطالبات</p>'}
+document.addEventListener("click",function(e){var b=e.target.closest("[data-c]");if(b){cls=b.dataset.c;draw();return}var v=e.target.closest("[data-v]");if(v)$("v"+v.dataset.v).classList.toggle("on")});
+$("rf").onclick=load;draw();load();setInterval(load,5000);
+</script></body></html>
