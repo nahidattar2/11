@@ -342,6 +342,10 @@ $("go").onclick=function(){
  ans=st.a||Q.map(function(){return null});
  if(st.st=="done"){finish(st.auto,true);return}
  show("s1");render();tick();iv=setInterval(tick,1000);
+ var sv=ans.filter(function(x){return x!==null}).length,t=document.createElement("div");
+ t.style.cssText="position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99;background:linear-gradient(180deg,#a986ee,#5b36b8);color:#fff;font-weight:800;border-radius:16px;padding:10px 20px;box-shadow:0 8px 22px rgba(80,40,160,.35);text-align:center;max-width:92vw";
+ t.innerHTML="👋 أهلًا بعودتكِ"+(st.n?" يا "+String(st.n).split(" ")[0]:"")+"!<br><span style='font-weight:600'>حُفظت إجاباتكِ ("+sv+" من "+N+") — أكملي من السؤال "+(cur+1)+"</span>";
+ document.body.appendChild(t);setTimeout(function(){t.style.transition="opacity .6s";t.style.opacity="0";setTimeout(function(){t.remove()},700)},5000);
 })();
 $("again").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 $("rv").onclick=function(e){
