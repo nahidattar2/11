@@ -18,10 +18,19 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{background:#7b4fd0;c
 #out{margin-top:10px;background:#f6f1fe;border-radius:14px;padding:10px;text-align:center;font-weight:800;font-size:17px}
 .warn{background:#fff7e6;border-inline-start:5px solid #e0a020}
 @media(max-width:560px){.law,.ck{grid-template-columns:1fr 1fr}h1{font-size:22px}}
+.alertpy{display:flex;gap:14px;align-items:center;margin-top:14px;border-radius:20px;padding:14px 18px;color:#fff;background:linear-gradient(135deg,#f45bb5,#c81e85 55%,#7b2fc4);box-shadow:0 10px 26px rgba(200,30,133,.35);animation:pp 1.8s ease-in-out infinite}
+.alertpy .ai{font-size:46px;line-height:1}.alertpy b{font-size:22px;font-weight:900;display:block}.alertpy p{font-weight:700;font-size:17px;margin-top:2px}
+.alertpy .ext{direction:ltr;unicode-bidi:isolate;display:inline-block;background:#fff;color:#c81e85;font-weight:900;font-size:22px;border-radius:10px;padding:0 10px;margin:0 4px;font-family:Consolas,Menlo,monospace}
+.alertpy .m{background:rgba(255,255,255,.18);border-radius:6px;padding:0 6px}.alertpy .no{opacity:.95}
+@keyframes pp{0%,100%{box-shadow:0 10px 26px rgba(200,30,133,.35)}50%{box-shadow:0 10px 34px rgba(200,30,133,.65)}}
 </style></head><body><div class="w">
 <div class="top"><a href="tadreeb.html">← مساحة الرياضيات</a><a href="mashroo.html">🏆 مبدعات البرمجة</a></div>
 <h1>💻 مشروع الرياضيات الرقمية</h1><div class="sub">برمجة قانونَي الميل والمسافة بين نقطتين بلغة Python</div>
 
+<div class="alertpy"><div class="ai">⚠️</div><div><b>مهم جدًا قبل التسليم</b>
+<p>يُرفع البرنامج بصيغة <span class="m">Python</span> وامتداده <span class="ext">.py</span> فقط</p>
+<p class="no">❌ لا يُقبل: <span class="m">.html</span> · <span class="m">.txt</span> · صورة · ملف Word</p>
+<p class="ok">✅ اسم الملف الصحيح: <span class="m">slope_distance.py</span></p></div></div>
 <div class="card"><h2>🎯 المطلوب</h2>
 <p>برنامج بلغة Python يطلب من المستخدم إحداثيات نقطتين <span class="m">(x₁, y₁)</span> و <span class="m">(x₂, y₂)</span>، ثم يحسب ويطبع:</p>
 <div class="law" style="margin-top:8px"><div><b>📐 الميل</b><span class="m">m = (y₂ − y₁) ÷ (x₂ − x₁)</span></div><div><b>📏 المسافة بين النقطتين</b><span class="m">d = √((x₂ − x₁)² + (y₂ − y₁)²)</span></div></div></div>
