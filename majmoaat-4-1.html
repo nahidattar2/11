@@ -1,0 +1,64 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تمارين المجموعات · المنصفات في المثلث</title>
+<style>@font-face{font-family:Cairo;src:url(fonts-Cairo.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(180deg,#efe6fd,#e2d4fb);color:#241b3a;min-height:100vh;line-height:1.8}
+.w{max-width:860px;margin:0 auto;padding:18px 14px 40px}h1{text-align:center;font-size:26px;font-weight:900;line-height:1.4}.sub{text-align:center;color:#6b6185;font-weight:700}
+.card{background:#fff;border-radius:20px;padding:16px 18px;margin-top:14px;box-shadow:0 8px 22px rgba(110,70,190,.14)}
+.ltr{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;direction:ltr;unicode-bidi:isolate;display:inline-block}
+.gp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.gb{font:inherit;font-weight:900;font-size:24px;color:#fff;border:0;border-radius:18px;padding:22px 8px;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;color:#fff;border-radius:18px;padding:10px 18px;font-weight:900;font-size:20px}
+.tm{font-size:30px;font-weight:900;direction:ltr;unicode-bidi:isolate;background:rgba(255,255,255,.22);border-radius:14px;padding:0 14px}
+.wait{text-align:center;font-size:22px;font-weight:800;padding:30px 10px}.wait .sp{font-size:54px;display:block;animation:pl 1.4s infinite}@keyframes pl{50%{transform:scale(1.15)}}
+.qh{display:flex;gap:8px;align-items:center;margin-bottom:6px}.lv{border-radius:99px;padding:0 12px;font-weight:800;font-size:14px;color:#fff}.lv.m{background:#2f9d57}.lv.h{background:#c81e85}
+.q{font-weight:700;font-size:18px}.fig{width:100%;max-width:380px;display:block;margin:8px auto;direction:ltr;font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+.ops{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.op{font:inherit;font-size:20px;font-weight:800;background:#f6f1fe;border:3px solid #e2d6fa;border-radius:14px;padding:10px;cursor:pointer;color:#241b3a}
+.op.sel{border-color:#5b2fb0;background:#e9defd}.op.ok{border-color:#1b8a4b;background:#e3f5ea}.op.no{border-color:#c0392b;background:#fbe7e4}.op:disabled{cursor:default}
+.hn{display:none;background:#fff7e0;border-radius:12px;padding:6px 12px;margin-top:8px;font-size:15.5px}.hn.on{display:block}.hb{font:inherit;font-weight:800;font-size:14px;border:0;border-radius:99px;padding:2px 14px;background:#fff1c9;color:#7a5200;cursor:pointer;margin-top:8px}
+.sol{display:none;background:#f3fbf6;border-inline-start:5px solid #1b8a4b;border-radius:12px;padding:8px 12px;margin-top:10px}.sol.on{display:block}
+.send{font:inherit;font-weight:900;font-size:22px;color:#fff;border:0;border-radius:16px;padding:12px;width:100%;margin-top:14px;cursor:pointer;background:linear-gradient(180deg,#a986ee,#5b2fb0)}.send:disabled{opacity:.6}
+.done{text-align:center;font-size:22px;font-weight:900;color:#1b8a4b}.sm{font-size:13px;color:#6b6185;text-align:center;margin-top:10px}.sm a{color:#5b2fb0}
+@media(max-width:560px){.ops{grid-template-columns:1fr}}
+</style></head><body><div class="w">
+<h1>👥 تمارين المجموعات</h1><div class="sub" id="ls"></div>
+<div id="app"></div>
+</div>
+<script src="majmoaat-4-1.js?v=1"></script>
+<script>
+var API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec";
+var $=function(i){return document.getElementById(i)},AR=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
+var G=null,SID=null,END=0,START=0,ans=[null,null],sent=false,iv=null,poll=null;
+try{G=localStorage.getItem("grp-4-1")}catch(e){}
+$("ls").textContent=GQ.lesson;
+function jsonp(u){return new Promise(function(ok,no){var cb="cb"+Math.random().toString(36).slice(2),s=document.createElement("script"),to=setTimeout(function(){delete window[cb];s.remove();no()},12000);window[cb]=function(d){clearTimeout(to);delete window[cb];s.remove();ok(d)};s.onerror=function(){clearTimeout(to);no()};s.src=u+"&callback="+cb+"&_="+Date.now();document.body.appendChild(s)})}
+function rows(){return jsonp(API+"?tab="+encodeURIComponent(GQ.tab)).then(function(d){return d.rows||[]})}
+function pick(){$("app").innerHTML='<div class="card"><h2 style="text-align:center;font-size:22px">اختاري مجموعتكِ</h2><div class="gp">'+GQ.groups.map(function(g,i){return '<button class="gb" data-g="'+i+'" style="background:'+GQ.colors[i]+'">'+GQ.icons[i]+' '+g+'</button>'}).join("")+'</div><p class="sm">يُختار مرة واحدة لهذا الجهاز</p></div>';
+ $("app").onclick=function(e){var b=e.target.closest("[data-g]");if(!b)return;G=b.getAttribute("data-g");try{localStorage.setItem("grp-4-1",G)}catch(x){}waitStart()}}
+function head(){return '<div class="head" style="background:'+GQ.colors[G]+'"><span>'+GQ.icons[G]+' المجموعة '+GQ.groups[G]+'</span><span class="tm" id="tm"></span></div>'}
+function waitStart(){$("app").onclick=null;$("app").innerHTML=head()+'<div class="card wait"><span class="sp">⏳</span>انتظرن… ستبدأ الجولة عندما تضغط المعلمة «ابدئي الجولة» على السبورة</div><p class="sm"><a href="#" id="chg">تغيير المجموعة</a></p>';
+ $("chg").onclick=function(e){e.preventDefault();try{localStorage.removeItem("grp-4-1")}catch(x){}G=null;clearInterval(poll);pick()};
+ clearInterval(poll);var f=function(){rows().then(function(r){var st=r.filter(function(x){return x["النوع"]==="بدء"}).pop();if(!st)return;var ts=+st["البداية"],dur=+st["المدة"];if(Date.now()-ts>dur*1000+600000)return;
+  var sid=String(st["الجلسة"]);var mine=r.some(function(x){return x["النوع"]==="نتيجة"&&String(x["الجلسة"])===sid&&String(x["المجموعة"])===GQ.groups[G]});
+  clearInterval(poll);SID=sid;START=ts;END=ts+dur*1000;var k="g41-"+sid;try{var sv=JSON.parse(localStorage.getItem(k)||"null");if(sv){ans=sv.a;sent=sv.s}}catch(x){}
+  if(mine)sent=true;play()}).catch(function(){})};f();poll=setInterval(f,3000)}
+function play(){
+ var h=head();GQ.qs.forEach(function(q,i){h+='<div class="card"><div class="qh"><span class="lv '+(i?'h':'m')+'">'+(i?'🔥 سؤال عالٍ':'⭐ سؤال متوسط')+'</span><b>التمرين '+AR(i+1)+'</b><span class="sm" style="margin:0">'+AR(q.pts)+(q.pts>1?' درجتان':' درجة')+'</span></div><p class="q">'+q.q+'</p>'+q.f+'<div class="ops" id="o'+i+'">'+q.o.map(function(o,j){return '<button class="op'+(ans[i]===j?' sel':'')+'" data-q="'+i+'" data-j="'+j+'">'+"أبجد"[j]+') '+o+'</button>'}).join("")+'</div><button class="hb" data-h="'+i+'">💡 تلميح</button><div class="hn" id="h'+i+'">'+q.h+'</div><div class="sol" id="s'+i+'"><b>✅ الحل:</b> '+q.s+'</div></div>'});
+ h+='<div id="ft"></div>';$("app").innerHTML=h;
+ $("app").onclick=function(e){var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.h!=null){$("h"+b.dataset.h).classList.toggle("on");return}
+  if(b.dataset.q!=null&&!sent){ans[+b.dataset.q]=+b.dataset.j;store();[].forEach.call(document.querySelectorAll('#o'+b.dataset.q+' .op'),function(x){x.classList.toggle("sel",x===b)})}
+  if(b.id==="snd")submit(false)};
+ foot();watchReveal();clearInterval(iv);tick();iv=setInterval(tick,500)}
+function store(){try{localStorage.setItem("g41-"+SID,JSON.stringify({a:ans,s:sent}))}catch(e){}}
+function score(){var s=0;GQ.qs.forEach(function(q,i){if(ans[i]===q.a)s+=q.pts});return s}
+function total(){return GQ.qs.reduce(function(a,q){return a+q.pts},0)}
+function watchReveal(){clearInterval(poll);poll=setInterval(function(){rows().then(function(r){if(r.some(function(x){return x["النوع"]==="كشف"&&String(x["الجلسة"])===SID})){clearInterval(poll);clearInterval(iv);reveal()}}).catch(function(){})},4000)}
+function foot(){$("ft").innerHTML=sent?'<div class="card done">✅ تم التسليم — انظرن إلى السبورة 👀</div>':'<button class="send" id="snd">📤 تسليم إجابات المجموعة</button>'}
+function tick(){var l=Math.max(0,Math.ceil((END-Date.now())/1000));$("tm").textContent=AR(Math.floor(l/60))+":"+AR(String(l%60).padStart(2,"0"));
+ if(l<=0){clearInterval(iv);if(!sent)submit(true);reveal()}}
+function submit(auto){if(sent)return;if(!auto&&ans.some(function(x){return x===null})&&!confirm("لم تُجيبي عن كل التمارين. هل تسلّمين الآن؟"))return;
+ sent=true;store();foot();var sc=score();
+ fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:GQ.tab,row:{"النوع":"نتيجة","الجلسة":SID,"المجموعة":GQ.groups[G],"الدرجة":sc,"من":total(),"الإجابات":ans.map(function(x){return x===null?"-":"أبجد"[x]}).join(""),"المدة":Math.round((Date.now()-START)/1000),"تلقائي":auto?"نعم":""}})}).catch(function(){})}
+var revealed=false;function reveal(){if(revealed)return;revealed=true;clearInterval(poll);GQ.qs.forEach(function(q,i){[].forEach.call(document.querySelectorAll('#o'+i+' .op'),function(x,j){x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===ans[i])x.classList.add("no")});$("s"+i).classList.add("on")});
+ $("ft").innerHTML='<div class="card done">🏁 انتهت الجولة — درجة مجموعتكِ '+AR(score())+' من '+AR(total())+'</div>';setTimeout(function(){revealed=false;ans=[null,null];sent=false;waitStart()},90000)}
+G===null?pick():waitStart();
+</script></body></html>
