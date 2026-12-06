@@ -229,7 +229,7 @@ function save(st,extra){try{var o={st:st,n:$("nm").value,c:$("cl").value,t0:t0,a
 function getState(){try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){return null}}
 function norm(x){return String(x||"").replace(/\s+/g," ").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").trim()}
 function already(name,cls,cb){
- if(!/^https:/.test(API))return cb(false);
+ return cb(false);
  var fn="ck"+Date.now(),sc=document.createElement("script"),fin=false;
  function end(v){if(fin)return;fin=true;delete window[fn];sc.remove();cb(v)}
  var to=setTimeout(function(){end(false)},8000);
@@ -347,7 +347,8 @@ $("go").onclick=function(){
  t.innerHTML="👋 أهلًا بعودتكِ"+(st.n?" يا "+String(st.n).split(" ")[0]:"")+"!<br><span style='font-weight:600'>حُفظت إجاباتكِ ("+sv+" من "+N+") — أكملي من السؤال "+(cur+1)+"</span>";
  document.body.appendChild(t);setTimeout(function(){t.style.transition="opacity .6s";t.style.opacity="0";setTimeout(function(){t.remove()},700)},5000);
 })();
-$("again").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+$("again").onclick=function(){try{var o=getState()||{};localStorage.removeItem(KEY);localStorage.setItem("practice-ch3-name",o.n||$("nm").value||"");var c=+(localStorage.getItem("practice-ch3-tries")||1);localStorage.setItem("practice-ch3-tries",c+1)}catch(e){}location.reload()};
+(function(){try{if(!getState()){var n=localStorage.getItem("practice-ch3-name");if(n&&!$("nm").value)$("nm").value=n}}catch(e){}})();
 $("rv").onclick=function(e){
  var b=e.target.closest(".rbt");
  if(b){var c=b.closest(".card"),k=b.getAttribute("data-p");[].forEach.call(c.querySelectorAll(".rpn"),function(p){p.classList.toggle("on",p.getAttribute("data-k")==k&&!p.classList.contains("on"))});[].forEach.call(c.querySelectorAll(".rbt"),function(x){x.classList.toggle("on",x===b&&c.querySelector('.rpn[data-k="'+k+'"]').classList.contains("on"))});return}
