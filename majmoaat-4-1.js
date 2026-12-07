@@ -23,5 +23,5 @@ var GQ={
 function L(s){return '<span class="ltr">'+s+'</span>'}
 function OV(s){return '<span style="text-decoration:overline">'+s+'</span>'}
 /* من يملك كل لون: يُقرأ بترتيب الصفوف في الجدول، فأول جهاز يختار اللون يفوز به */
-function GOWN(rows){var o={},cut=Date.now()-12*3600e3;rows.forEach(function(x){var t=+x["الوقت"]||0;if(t<cut)return;var k=x["النوع"],g=String(x["المجموعة"]||""),d=String(x["الجهاز"]||"");
+function GOWN(rows){var o={},cut=Date.now()-12*3600e3;rows.forEach(function(x){var tv=x["الوقت"],t=typeof tv==="number"?tv:(Date.parse(tv)||+tv||0);if(t<cut)return;var k=x["النوع"],g=String(x["المجموعة"]||""),d=String(x["الجهاز"]||"");
  if(k==="تفريغ")o={};else if(k==="اختيار"&&g&&!o[g])o[g]=d;else if(k==="إلغاء"&&o[g]===d)delete o[g]});return o}

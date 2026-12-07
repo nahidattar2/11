@@ -22,7 +22,7 @@
 <h1>👥 تمارين المجموعات</h1><div class="sub" id="ls"></div>
 <div id="app"></div>
 </div>
-<script src="majmoaat-4-1.js?v=3"></script>
+<script src="majmoaat-4-1.js?v=4"></script>
 <script>
 var API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec";
 var $=function(i){return document.getElementById(i)},AR=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
@@ -38,7 +38,8 @@ function pick(note){clearInterval(poll);busy=false;var draw=function(){$("app").
  var f=function(){if(busy)return;rows().then(function(r){if(busy)return;OWN=GOWN(r);draw()}).catch(function(){})};draw();f();poll=setInterval(f,3000);
  $("app").onclick=function(e){var b=e.target.closest("[data-g]");if(!b||b.disabled||busy)return;var gi=b.getAttribute("data-g"),g=GQ.groups[gi];busy=true;clearInterval(poll);
   $("app").innerHTML='<div class="card wait"><span class="sp">'+GQ.icons[gi]+'</span>جارٍ حجز اللون '+g+'…</div>';
-  gpost("اختيار",g).then(function(){setTimeout(function(){rows().then(function(r){OWN=GOWN(r);if(OWN[g]===DEV){G=gi;try{localStorage.setItem("grp-4-1",G)}catch(x){}busy=false;waitStart()}else pick("سبقتكِ مجموعة أخرى إلى اللون "+g+" — اختاري لونًا آخر")}).catch(function(){pick("تعذّر الاتصال — حاولي مرة أخرى")})},2500)})}}
+  gpost("اختيار",g);var n=0,ok=function(){G=gi;try{localStorage.setItem("grp-4-1",G)}catch(x){}busy=false;waitStart()};
+  var chk=function(){n++;rows().then(function(r){OWN=GOWN(r);if(OWN[g]===DEV)ok();else if(OWN[g])pick("سبقتكِ مجموعة أخرى إلى اللون "+g+" — اختاري لونًا آخر");else if(n<5)setTimeout(chk,2000);else ok()}).catch(function(){n<5?setTimeout(chk,2000):ok()})};setTimeout(chk,2000)}}
 function head(){return '<div class="head" style="background:'+GQ.colors[G]+'"><span>'+GQ.icons[G]+' المجموعة '+GQ.groups[G]+'</span><span class="tm" id="tm"></span></div>'}
 var claimed=false;function waitStart(){claimed=false;$("app").onclick=null;$("app").innerHTML=head()+'<div class="card wait"><span class="sp">⏳</span>انتظرن… ستبدأ الجولة عندما تضغط المعلمة «ابدئي الجولة» على السبورة</div><p class="sm"><a href="#" id="chg">تغيير المجموعة</a></p>';
  $("chg").onclick=function(e){e.preventDefault();var g=GQ.groups[G];try{localStorage.removeItem("grp-4-1")}catch(x){}G=null;clearInterval(poll);gpost("إلغاء",g).then(function(){pick()})};
