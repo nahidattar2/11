@@ -22,7 +22,7 @@
 <h1>👥 تمارين المجموعات</h1><div class="sub" id="ls"></div>
 <div id="app"></div>
 </div>
-<script src="majmoaat-4-1.js?v=4"></script>
+<script src="majmoaat-4-1.js?v=5"></script>
 <script>
 var API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec";
 var $=function(i){return document.getElementById(i)},AR=function(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[d]})};
@@ -43,10 +43,14 @@ function pick(note){clearInterval(poll);busy=false;var draw=function(){$("app").
 function head(){return '<div class="head" style="background:'+GQ.colors[G]+'"><span>'+GQ.icons[G]+' المجموعة '+GQ.groups[G]+'</span><span class="tm" id="tm"></span></div>'}
 var claimed=false;function waitStart(){claimed=false;$("app").onclick=null;$("app").innerHTML=head()+'<div class="card wait"><span class="sp">⏳</span>انتظرن… ستبدأ الجولة عندما تضغط المعلمة «ابدئي الجولة» على السبورة</div><p class="sm"><a href="#" id="chg">تغيير المجموعة</a></p>';
  $("chg").onclick=function(e){e.preventDefault();var g=GQ.groups[G];try{localStorage.removeItem("grp-4-1")}catch(x){}G=null;clearInterval(poll);gpost("إلغاء",g).then(function(){pick()})};
- clearInterval(poll);var f=function(){rows().then(function(r){var ow=GOWN(r),gn=GQ.groups[G];if(ow[gn]&&ow[gn]!==DEV){try{localStorage.removeItem("grp-4-1")}catch(x){}G=null;pick("اللون "+gn+" اختارته مجموعة أخرى — اختاري لونًا آخر");return}if(!ow[gn]&&!claimed){claimed=true;gpost("اختيار",gn)}var st=r.filter(function(x){return x["النوع"]==="بدء"}).pop();if(!st)return;var ts=+st["البداية"],dur=+st["المدة"];if(Date.now()-ts>dur*1000+600000)return;
-  var sid=String(st["الجلسة"]);var mine=r.some(function(x){return x["النوع"]==="نتيجة"&&String(x["الجلسة"])===sid&&String(x["المجموعة"])===GQ.groups[G]});
-  clearInterval(poll);SID=sid;START=ts;END=ts+dur*1000;var k="g41-"+sid;try{var sv=JSON.parse(localStorage.getItem(k)||"null");if(sv){ans=sv.a;sent=sv.s}}catch(x){}
-  if(mine)sent=true;play()}).catch(function(){})};f();poll=setInterval(f,3000)}
+ clearInterval(poll);var f=function(){rows().then(function(r){var ow=GOWN(r),gn=GQ.groups[G];if(ow[gn]&&ow[gn]!==DEV){try{localStorage.removeItem("grp-4-1")}catch(x){}G=null;pick("اللون "+gn+" اختارته مجموعة أخرى — اختاري لونًا آخر");return}if(!ow[gn]&&!claimed){claimed=true;gpost("اختيار",gn)}
+  var st=live(r);if(st){clearInterval(poll);join(st,r)}}).catch(function(){})};f();poll=setInterval(f,3000)}
+var DONE={};try{DONE=JSON.parse(localStorage.getItem("g41-done")||"{}")}catch(e){}
+function live(r){var st=r.filter(function(x){return x["النوع"]==="بدء"}).pop();if(!st)return null;var sid=String(st["الجلسة"]),ts=+st["البداية"],dur=+st["المدة"];
+ if(DONE[sid]||Date.now()>ts+dur*1000+15000||r.some(function(x){return x["النوع"]==="كشف"&&String(x["الجلسة"])===sid}))return null;return st}
+function join(st,r){var sid=String(st["الجلسة"]);SID=sid;START=+st["البداية"];END=START+(+st["المدة"])*1000;ans=[null,null];sent=false;revealed=false;
+ try{var sv=JSON.parse(localStorage.getItem("g41-"+sid)||"null");if(sv){ans=sv.a;sent=sv.s}}catch(x){}
+ if(r.some(function(x){return x["النوع"]==="نتيجة"&&String(x["الجلسة"])===sid&&String(x["المجموعة"])===GQ.groups[G]}))sent=true;play()}
 function play(){
  var h=head();GQ.qs.forEach(function(q,i){h+='<div class="card"><div class="qh"><span class="lv '+(i?'h':'m')+'">'+(i?'🔥 سؤال عالٍ':'⭐ سؤال متوسط')+'</span><b>التمرين '+AR(i+1)+'</b><span class="sm" style="margin:0">'+AR(q.pts)+(q.pts>1?' درجتان':' درجة')+'</span></div><p class="q">'+q.q+'</p>'+q.f+'<div class="ops" id="o'+i+'">'+q.o.map(function(o,j){return '<button class="op'+(ans[i]===j?' sel':'')+'" data-q="'+i+'" data-j="'+j+'">'+"أبجد"[j]+') '+o+'</button>'}).join("")+'</div><button class="hb" data-h="'+i+'">💡 تلميح</button><div class="hn" id="h'+i+'">'+q.h+'</div><div class="sol" id="s'+i+'"><b>✅ الحل:</b> '+q.s+'</div></div>'});
  h+='<div id="ft"></div>';$("app").innerHTML=h;
@@ -58,14 +62,17 @@ function play(){
 function store(){try{localStorage.setItem("g41-"+SID,JSON.stringify({a:ans,s:sent}))}catch(e){}}
 function score(){var s=0;GQ.qs.forEach(function(q,i){if(ans[i]===q.a)s+=q.pts});return s}
 function total(){return GQ.qs.reduce(function(a,q){return a+q.pts},0)}
-function watchReveal(){clearInterval(poll);poll=setInterval(function(){rows().then(function(r){if(r.some(function(x){return x["النوع"]==="كشف"&&String(x["الجلسة"])===SID})){clearInterval(poll);clearInterval(iv);reveal()}}).catch(function(){})},4000)}
+function watchReveal(){clearInterval(poll);poll=setInterval(function(){rows().then(function(r){if(r.some(function(x){return x["النوع"]==="كشف"&&String(x["الجلسة"])===SID})){clearInterval(poll);clearInterval(iv);reveal();return}
+ var st=r.filter(function(x){return x["النوع"]==="بدء"}).pop();if(st&&String(st["الجلسة"])!==SID&&+st["البداية"]>START){clearInterval(poll);clearInterval(iv);markDone();join(st,r)}}).catch(function(){})},3000)}
+function markDone(){DONE[SID]=1;try{localStorage.setItem("g41-done",JSON.stringify(DONE))}catch(e){}}
 function foot(){$("ft").innerHTML=sent?'<div class="card done">✅ تم التسليم — انظرن إلى السبورة 👀</div>':'<button class="send" id="snd">📤 تسليم إجابات المجموعة</button>'}
 function tick(){var l=Math.max(0,Math.ceil((END-Date.now())/1000));$("tm").textContent=AR(Math.floor(l/60))+":"+AR(String(l%60).padStart(2,"0"));
  if(l<=0){clearInterval(iv);if(!sent)submit(true);reveal()}}
 function submit(auto){if(sent)return;if(!auto&&ans.some(function(x){return x===null})&&!confirm("لم تُجيبي عن كل التمارين. هل تسلّمين الآن؟"))return;
  sent=true;store();foot();var sc=score();
  fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:GQ.tab,row:{"النوع":"نتيجة","الجلسة":SID,"المجموعة":GQ.groups[G],"الدرجة":sc,"من":total(),"الإجابات":ans.map(function(x){return x===null?"-":"أبجد"[x]}).join(""),"المدة":Math.round((Date.now()-START)/1000),"تلقائي":auto?"نعم":""}})}).catch(function(){})}
-var revealed=false;function reveal(){if(revealed)return;revealed=true;clearInterval(poll);GQ.qs.forEach(function(q,i){[].forEach.call(document.querySelectorAll('#o'+i+' .op'),function(x,j){x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===ans[i])x.classList.add("no")});$("s"+i).classList.add("on")});
- $("ft").innerHTML='<div class="card done">🏁 انتهت الجولة — درجة مجموعتكِ '+AR(score())+' من '+AR(total())+'</div>';setTimeout(function(){revealed=false;ans=[null,null];sent=false;waitStart()},90000)}
+var revealed=false;function reveal(){if(revealed)return;revealed=true;markDone();clearInterval(poll);clearInterval(iv);GQ.qs.forEach(function(q,i){[].forEach.call(document.querySelectorAll('#o'+i+' .op'),function(x,j){x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===ans[i])x.classList.add("no")});$("s"+i).classList.add("on")});
+ $("ft").innerHTML='<div class="card done">🏁 انتهت الجولة — درجة مجموعتكِ '+AR(score())+' من '+AR(total())+'</div>';setTimeout(function(){if(!revealed)return;revealed=false;ans=[null,null];sent=false;waitStart()},90000);rejoin()}
+function rejoin(){clearInterval(poll);poll=setInterval(function(){rows().then(function(r){var st=live(r);if(st){clearInterval(poll);join(st,r)}}).catch(function(){})},3000)}
 G===null?pick():waitStart();
 </script></body></html>
