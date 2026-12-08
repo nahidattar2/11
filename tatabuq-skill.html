@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خطة المهارة · المثلثات المتطابقة</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Geeza Pro","GeezaPro","Noto Naskh Arabic","Segoe UI",Tahoma,sans-serif;background:#f3f4f7;color:#1f2233;line-height:1.8}
+.top{background:linear-gradient(135deg,#4b33b5,#7a68d6);color:#fff;padding:22px 18px 26px;text-align:center}
+.top h1{font-size:22px}.top .sk{font-size:15px;opacity:.95;margin-top:4px}
+.top .who{display:inline-block;margin-top:10px;background:rgba(255,255,255,.18);border-radius:20px;padding:3px 16px;font-size:14px}
+.wrap{max-width:760px;margin:-14px auto 40px;padding:0 14px}
+.card{background:#fff;border-radius:14px;box-shadow:0 1px 5px rgba(30,30,60,.12);padding:18px 18px;margin-bottom:14px}
+h2{font-size:17px;color:#3d2a9c;margin-bottom:8px}
+.rule{background:#f7f6fe;border:1px solid #e1def5;border-radius:10px;padding:10px 14px;font-size:15px}
+.q{font-size:17px;margin:6px 0 10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.opt{border:2px solid #e1e3ea;border-radius:10px;padding:10px 12px;background:#fff;cursor:pointer;font:inherit;font-size:16px;text-align:center;transition:.15s}
+.opt:hover{border-color:#7a68d6;background:#f7f6fe}
+.opt.ok{border-color:#1a9e5a;background:#e3f5eb}.opt.no{border-color:#d64545;background:#fde8e8}
+.opt:disabled{cursor:default}
+.btn{display:inline-block;border:0;border-radius:10px;padding:10px 20px;font:inherit;font-size:16px;font-weight:bold;cursor:pointer;background:#4b33b5;color:#fff;margin-top:12px}
+.btn.ghost{background:#ece9fb;color:#4b33b5}
+.hint{display:none;margin-top:10px;background:#fff8e6;border:1px solid #f3d58a;border-radius:10px;padding:8px 12px;font-size:15px}
+.fb{margin-top:10px;border-radius:10px;padding:10px 14px;font-size:15px}
+.fb.ok{background:#e3f5eb;color:#137a45}.fb.no{background:#fde8e8;color:#b42323}
+.step{border-right:4px solid #7a68d6;padding-right:12px;margin-bottom:16px}
+.step .n{font-size:13px;color:#7a68d6;font-weight:bold}
+.done{opacity:.75}
+.m{direction:ltr;unicode-bidi:isolate;font-family:"Times New Roman",serif;font-size:1.08em}
+.fc{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.82em;line-height:1.15;margin:0 2px}
+.fc span:first-child{border-bottom:1.5px solid currentColor;padding:0 2px}
+.fig{text-align:center;margin:6px 0}
+.fig svg{max-width:330px;width:100%;height:auto}
+.prog{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.prog i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.35)}.prog i.on{background:#fff}
+.big{text-align:center;font-size:20px;font-weight:bold;padding:10px}
+label{display:block;margin:8px 0 4px;font-weight:bold}
+input,select{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:2px solid #e1e3ea;border-radius:10px}
+.foot{text-align:center;color:#8a8ea0;font-size:13px;margin-top:16px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.dtoast{position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:999;width:min(92vw,440px);background:#fff;border:2px solid #1e8a4a;border-radius:18px;box-shadow:0 10px 30px rgba(20,80,40,.25);padding:14px 16px;text-align:center;display:flex;flex-direction:column;gap:6px;animation:dtin .35s ease;transition:opacity .5s}.dtoast b{color:#1e8a4a;font-size:1.1rem}.dtoast span{color:#33415c;font-size:.95rem;line-height:1.6}.dtoast button{align-self:center;background:#1e8a4a;color:#fff;border:0;border-radius:12px;padding:6px 22px;font-weight:700;font-family:inherit;cursor:pointer}.dtoast.hide{opacity:0}@keyframes dtin{from{opacity:0;transform:translate(-50%,-12px)}}</style>
+</head>
+<body>
+<div class="top"><h1 id="ttl">تدريب المهارة</h1><div class="sk" id="sk"></div><div class="who" id="who"></div></div>
+<div class="wrap" id="app"></div>
+<div class="foot">اختبار فصل المثلثات المتطابقة · معلمة الرياضيات: ناهد علي عطار · مدرسة الموهوبات التقنية الثانوية</div>
+<script>
+const P=new URLSearchParams(location.search);
+const SID=Math.min(8,Math.max(1,parseInt(P.get("s")||"1")));
+const MODE=P.get("m")==="e"?"e":"r";
+let NAME=P.get("name")||"", CLS=P.get("cls")||"";
+const T0=Date.now(); let saved=false, attempts=0;
+
+/* ---------- helpers ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const neg=n=>n<0?"−"+Math.abs(n):""+n;
+function F(n,d){ if(d<0){n=-n;d=-d} const g=gcd(n,d);n/=g;d/=g;
+  if(d===1) return M(neg(n));
+  return `<bdi dir="ltr" class="m">${n<0?"−":""}<span class="fc"><span>${Math.abs(n)}</span><span>${d}</span></span></bdi>`;}
+const M=s=>`<bdi dir="ltr" class="m">${s}</bdi>`;
+function coefX(n,d,v){ // coefficient times variable
+  if(d<0){n=-n;d=-d} const g=gcd(n,d);n/=g;d/=g;
+  if(n===0) return "";
+  if(d===1){ if(n===1) return v; if(n===-1) return "−"+v; return neg(n)+v; }
+  return F(n,d)+v;}
+function lin(n,d,b,yv="y",xv="x"){ // y = (n/d)x + b
+  let s=yv+" = "; const c=coefX(n,d,xv);
+  if(c){ s+=c; if(b>0) s+=" + "+b; else if(b<0) s+=" − "+(-b); }
+  else s+=neg(b);
+  return M(s);}
+const minus=(v,k)=>k===0?v:(k>0?`(${v} − ${k})`:`(${v} + ${-k})`);
+const minusN=(v,k)=>k===0?v:(k>0?`${v} − ${k}`:`${v} + ${-k}`);
+function ptSlope(n,d,x1,y1){ const g=gcd(n,d); n/=g; d/=g; if(d<0){n=-n;d=-d}
+  let c = d===1 ? (n===1?"":n===-1?"−":neg(n)) : F(n,d);
+  return M(`${minusN("y",y1)} = ${c}${minus("x",x1)}`);}
+function expr(p,q){ return M(`(${p===1?"":p}x ${q>=0?"+ "+q:"− "+(-q)})°`); }
+function mk(correct,wrongs){ const seen=new Set([correct]); const w=[];
+  for(const x of wrongs){ if(!seen.has(x)){seen.add(x);w.push(x)} if(w.length===3)break; }
+  const all=shuf([correct,...w]); return {opts:all,ci:all.indexOf(correct)}; }
+function S(q,correct,wrongs,hint){ return Object.assign({q,hint},mk(correct,wrongs)); }
+
+/* ---------- مهارات الفصل الثالث: المثلثات المتطابقة ---------- */
+const T=(q,correct,wrongs,hint)=>S(q,correct,wrongs,hint);
+function P3(q,correct,wrongs,hint,sol,steps){ return Object.assign({q,hint,sol,steps},mk(correct,wrongs)); }
+const SK=[null,
+{name:"تصنيف المثلثات بالزوايا والأضلاع",
+ rule:"<b>بالزوايا</b>: حاد الزوايا (كل زواياه أقل من 90°)، قائم الزاوية (زاوية 90°)، منفرج الزاوية (زاوية أكبر من 90°).<br><b>بالأضلاع</b>: مختلف الأضلاع، متطابق الضلعين (ضلعان متساويان)، متطابق الأضلاع (الثلاثة متساوية).<br>لحساب طول ضلع من الإحداثيات: "+M("d = √((x₂ − x₁)² + (y₂ − y₁)²)"),
+ gen(){ return pick([
+  ()=>P3(`مثلث قياسات زواياه ${M("30°, 60°, 90°")}. ما تصنيفه وفقًا لزواياه وأضلاعه؟`,"قائم الزاوية ومختلف الأضلاع",["قائم الزاوية ومتطابق الضلعين","حاد الزوايا ومختلف الأضلاع","منفرج الزاوية ومتطابق الضلعين"],
+     "ابحثي أولًا عن زاوية قياسها 90°، ثم هل توجد زاويتان متساويتان؟",`فيه زاوية ${M("90°")} فهو قائم الزاوية، وزواياه الثلاث مختلفة فأضلاعه مختلفة: قائم الزاوية ومختلف الأضلاع.`,
+     [T("هل في المثلث زاوية قياسها 90°؟","نعم، فهو قائم الزاوية",["لا، فهو حاد الزوايا","لا، فهو منفرج الزاوية"],"انظري إلى القياس 90°."),
+      T("هل توجد زاويتان متساويتان في القياس؟","لا، فأضلاعه مختلفة",["نعم، فهو متطابق الضلعين","نعم، فهو متطابق الأضلاع"],"الزوايا 30 و60 و90 كلها مختلفة.")]),
+  ()=>P3(`مثلث قياسات زواياه ${M("40°, 40°, 100°")}. ما تصنيفه؟`,"منفرج الزاوية ومتطابق الضلعين",["حاد الزوايا ومتطابق الضلعين","منفرج الزاوية ومختلف الأضلاع","قائم الزاوية ومتطابق الضلعين"],
+     "الزاوية 100° أكبر من 90°، والزاويتان 40° متساويتان.",`الزاوية ${M("100°")} منفرجة، والزاويتان المتساويتان تقابلان ضلعين متساويين: منفرج الزاوية ومتطابق الضلعين.`,
+     [T(`ما نوع الزاوية ${M("100°")}؟`,"منفرجة",["حادة","قائمة"],"المنفرجة أكبر من 90° وأقل من 180°."),
+      T("زاويتان متساويتان في المثلث تعنيان أن…","ضلعين متساويين",["الأضلاع الثلاثة متساوية","الأضلاع كلها مختلفة"],"الضلعان المقابلان للزاويتين المتساويتين متساويان.")]),
+  ()=>P3(`رؤوس ${M("△ABC")} هي ${M("A(0, 0), B(4, 0), C(2, 3)")}. ما تصنيفه وفقًا لأضلاعه؟`,"متطابق الضلعين",["مختلف الأضلاع","متطابق الأضلاع","قائم الزاوية"],
+     "احسبي AB و AC و BC بقانون المسافة.",`${M("AB = 4")}، ${M("AC = √(2² + 3²) = √13")}، ${M("BC = √(2² + 3²) = √13")}، فالمثلث متطابق الضلعين.`,
+     [T(`ما طول ${M("AC")}؟`,M("√13"),[M("5"),M("√5"),M("13")],M("AC = √((2 − 0)² + (3 − 0)²)")),
+      T(`ما طول ${M("BC")}؟`,M("√13"),[M("√5"),M("4"),M("13")],M("BC = √((2 − 4)² + (3 − 0)²)")),
+      T(`بما أن ${M("AB = 4")} و ${M("AC = BC = √13")} فالمثلث…`,"متطابق الضلعين",["مختلف الأضلاع","متطابق الأضلاع"],"ضلعان متساويان فقط.")])
+ ])(); }},
+{name:"زوايا المثلث والزاوية الخارجية",
+ rule:"مجموع قياسات زوايا المثلث <b>180°</b>.<br>قياس <b>الزاوية الخارجية</b> يساوي مجموع قياسي الزاويتين الداخليتين البعيدتين.<br>الزاويتان الحادتان في المثلث القائم <b>متتامتان</b> (مجموعهما 90°).",
+ gen(){ return pick([
+  ()=>P3(`في ${M("△ABC")}: ${M("m∠A = 48°")} و ${M("m∠B = 67°")}. ما ${M("m∠C")}؟`,M("65°"),[M("75°"),M("115°"),M("55°")],
+     "اطرحي مجموع الزاويتين من 180°.",M("m∠C = 180° − (48° + 67°) = 65°"),
+     [T("ما مجموع قياسات زوايا المثلث؟",M("180°"),[M("360°"),M("90°")],"نظرية مجموع زوايا المثلث."),
+      T(`ما ${M("48° + 67°")}؟`,M("115°"),[M("105°"),M("125°")],"اجمعي القياسين."),
+      T(`إذن ${M("m∠C = 180° − 115°")} =`,M("65°"),[M("75°"),M("55°")],"اطرحي.")]),
+  ()=>P3(`الزاوية الخارجية عند الرأس C في ${M("△ABC")} قياسها ${M("125°")}، و ${M("m∠A = 70°")}. ما ${M("m∠B")}؟`,M("55°"),[M("70°"),M("125°"),M("35°")],
+     "الزاوية الخارجية = مجموع الزاويتين الداخليتين البعيدتين.",M("125° = 70° + m∠B ⇐ m∠B = 55°"),
+     [T("الزاوية الخارجية عند C تساوي…",`${M("m∠A + m∠B")}`,[`${M("m∠C")}`,`${M("180° − m∠A")}`],"الزاويتان البعيدتان هما A و B."),
+      T(`حلي ${M("70° + m∠B = 125°")}`,M("m∠B = 55°"),[M("m∠B = 65°"),M("m∠B = 195°")],"اطرحي 70 من 125.")]),
+  ()=>P3(`مثلث قائم الزاوية، قياسا زاويتيه الحادتين ${M("2x°")} و ${M("3x°")}. ما قياس الزاوية الحادة الكبرى؟`,M("54°"),[M("36°"),M("18°"),M("72°")],
+     "الزاويتان الحادتان في المثلث القائم مجموعهما 90°.",M("2x + 3x = 90 ⇐ x = 18 ⇐ 3x = 54°"),
+     [T("ما مجموع الزاويتين الحادتين في المثلث القائم؟",M("90°"),[M("180°"),M("45°")],"مع الزاوية القائمة يصبح المجموع 180°."),
+      T(`حلي ${M("5x = 90")}`,M("x = 18"),[M("x = 36"),M("x = 45")],"اقسمي على 5."),
+      T(`الزاوية الكبرى ${M("3x")} =`,M("54°"),[M("36°"),M("18°")],"عوّضي x = 18.")])
+ ])(); }},
+{name:"المثلث المتطابق الضلعين والمتطابق الأضلاع",
+ rule:"في المثلث <b>المتطابق الضلعين</b>: زاويتا القاعدة متطابقتان، والضلعان المقابلان لهما متساويان.<br>المثلث <b>المتطابق الأضلاع</b> متطابق الزوايا، وقياس كل زاوية فيه <b>60°</b>.<br>انتبهي: الشرطات المتماثلة على ضلعين تعني تساويهما، والزاويتان المقابلتان لهما متساويتان.",
+ gen(){ return pick([
+  ()=>P3(`مثلث متطابق الضلعين، قياس زاوية الرأس فيه ${M("40°")}. ما قياس كل زاوية من زاويتي القاعدة؟`,M("70°"),[M("40°"),M("140°"),M("50°")],
+     "زاويتا القاعدة متساويتان ومجموعهما 180° − 40°.",M("(180° − 40°) ÷ 2 = 70°"),
+     [T("زاويتا القاعدة في المثلث المتطابق الضلعين…","متطابقتان",["متتامتان","مختلفتان"],"نظرية المثلث المتطابق الضلعين."),
+      T(`مجموع زاويتي القاعدة = ${M("180° − 40°")} =`,M("140°"),[M("160°"),M("120°")],"اطرحي زاوية الرأس."),
+      T(`كل زاوية = ${M("140° ÷ 2")} =`,M("70°"),[M("60°"),M("80°")],"اقسمي على 2.")]),
+  ()=>P3(`في مثلث متطابق الضلعين، قياسا زاويتي القاعدة ${M("(3x + 5)°")} و ${M("50°")}. ما قيمة x؟`,M("15"),[M("25"),M("45"),M("18.3")],
+     "زاويتا القاعدة متساويتان.",M("3x + 5 = 50 ⇐ 3x = 45 ⇐ x = 15"),
+     [T("ما المعادلة الصحيحة؟",M("3x + 5 = 50"),[M("3x + 5 + 50 = 180"),M("3x + 5 = 180")],"زاويتا القاعدة متطابقتان."),
+      T(`حلي ${M("3x = 45")}`,M("x = 15"),[M("x = 135"),M("x = 42")],"اقسمي على 3.")]),
+  ()=>P3(`مثلث متطابق الأضلاع، طولا ضلعين فيه ${M("4x − 2")} و ${M("2x + 6")}. ما طول ضلعه؟`,M("14"),[M("4"),M("10"),M("18")],
+     "أضلاع المثلث المتطابق الأضلاع متساوية.",M("4x − 2 = 2x + 6 ⇐ x = 4 ⇐ 4(4) − 2 = 14"),
+     [T("ما المعادلة؟",M("4x − 2 = 2x + 6"),[M("4x − 2 + 2x + 6 = 180"),M("4x − 2 = 60")],"الأضلاع متساوية."),
+      T(`حلي ${M("2x = 8")}`,M("x = 4"),[M("x = 2"),M("x = 16")],"اقسمي على 2."),
+      T(`طول الضلع ${M("4(4) − 2")} =`,M("14"),[M("16"),M("12")],"عوّضي x = 4.")])
+ ])(); }},
+{name:"العناصر المتناظرة وعبارة التطابق",
+ rule:"في عبارة التطابق ${M('△ABC ≅ △DEF')} <b>ترتيب الحروف</b> يحدد التناظر: A↔D و B↔E و C↔F.<br>فالضلع ${M('BC')} يناظر ${M('EF')}، والزاوية ${M('∠C')} تناظر ${M('∠F')}.<br><b>العناصر المتناظرة في المثلثين المتطابقين متطابقة.</b>".replace(/\$\{M\('([^']*)'\)\}/g,(m,x)=>M(x)),
+ gen(){ return pick([
+  ()=>P3(`إذا كان ${M("△ABC ≅ △XYZ")}، فما الضلع الذي يناظر ${M("BC")}؟`,M("YZ"),[M("XY"),M("XZ"),M("BC")],
+     "B تناظر Y، و C تناظر Z.",`B↔Y و C↔Z، إذن ${M("BC")} يناظر ${M("YZ")}.`,
+     [T("أي رأس يناظر B؟",M("Y"),[M("X"),M("Z")],"B هو الحرف الثاني في الأولى، فيناظر الحرف الثاني في الثانية."),
+      T("أي رأس يناظر C؟",M("Z"),[M("X"),M("Y")],"الحرف الثالث يناظر الحرف الثالث.")]),
+  ()=>P3(`إذا كان ${M("△PQR ≅ △KLM")}، فأي زاوية تناظر ${M("∠R")}؟`,M("∠M"),[M("∠K"),M("∠L"),M("∠Q")],
+     "R هو الحرف الثالث في المثلث الأول.",`R↔M، إذن ${M("∠R ≅ ∠M")}.`,
+     [T(`ما موقع الحرف R في ${M("△PQR")}؟`,"الثالث",["الأول","الثاني"],"P ثم Q ثم R."),
+      T(`ما الحرف الثالث في ${M("△KLM")}؟`,M("M"),[M("K"),M("L")],"K ثم L ثم M.")]),
+  ()=>P3(`إذا كان ${M("△DEF ≅ △RST")}، فأي العبارات الآتية صحيحة؟`,M("EF ≅ ST"),[M("DE ≅ ST"),M("∠D ≅ ∠T"),M("DF ≅ RS")],
+     "طابقي الحروف بالترتيب: D↔R، E↔S، F↔T.",`E↔S و F↔T، إذن ${M("EF ≅ ST")}.`,
+     [T("ما الرأس المناظر لـ E؟",M("S"),[M("R"),M("T")],"الحرف الثاني يناظر الحرف الثاني."),
+      T(`إذن ${M("EF")} يناظر…`,M("ST"),[M("RS"),M("RT")],"F تناظر T.")])
+ ])(); }},
+{name:"حساب قياسات باستعمال المثلثات المتطابقة",
+ rule:"إذا تطابق مثلثان فإن <b>الأضلاع المتناظرة متساوية</b> و<b>الزوايا المتناظرة متساوية</b>؛ فنكتب معادلة بين العنصرين المتناظرين ثم نحلّها.<br>ويمكن استعمال مجموع زوايا المثلث 180° لإيجاد زاوية ثالثة.",
+ gen(){ return pick([
+  ()=>P3(`إذا كان ${M("△ABC ≅ △DEF")}، و ${M("m∠A = 50°")}، و ${M("m∠E = 60°")}، فما ${M("m∠F")}؟`,M("70°"),[M("50°"),M("60°"),M("110°")],
+     "∠E تناظر ∠B، و ∠F تناظر ∠C.",`${M("m∠B = m∠E = 60°")}، ${M("m∠C = 180° − 50° − 60° = 70°")}، و ${M("∠F ≅ ∠C")} إذن ${M("m∠F = 70°")}.`,
+     [T(`${M("∠E")} تناظر…`,M("∠B"),[M("∠A"),M("∠C")],"الحرف الثاني يناظر الحرف الثاني."),
+      T(`${M("m∠C = 180° − 50° − 60°")} =`,M("70°"),[M("80°"),M("60°")],"مجموع زوايا المثلث 180°."),
+      T(`${M("∠F")} تناظر ${M("∠C")}، إذن ${M("m∠F")} =`,M("70°"),[M("60°"),M("50°")],"الزوايا المتناظرة متطابقة.")]),
+  ()=>P3(`إذا كان ${M("△JKL ≅ △PQR")}، و ${M("JK = 3x + 2")}، و ${M("PQ = 17")}، فما قيمة x؟`,M("5"),[M("6.3"),M("15"),M("19")],
+     "JK يناظر PQ.",M("3x + 2 = 17 ⇐ 3x = 15 ⇐ x = 5"),
+     [T(`${M("JK")} يناظر…`,M("PQ"),[M("QR"),M("PR")],"الحرفان الأولان في كل مثلث."),
+      T(`حلي ${M("3x + 2 = 17")}`,M("x = 5"),[M("x = 6"),M("x = 19/3")],"اطرحي 2 ثم اقسمي على 3.")]),
+  ()=>P3(`إذا كان ${M("△MNO ≅ △STU")}، و ${M("m∠N = (2x + 10)°")}، و ${M("m∠T = 70°")}، فما قيمة x؟`,M("30"),[M("40"),M("35"),M("80")],
+     "∠N تناظر ∠T.",M("2x + 10 = 70 ⇐ 2x = 60 ⇐ x = 30"),
+     [T(`${M("∠N")} تناظر…`,M("∠T"),[M("∠S"),M("∠U")],"الحرف الثاني يناظر الحرف الثاني."),
+      T(`حلي ${M("2x + 10 = 70")}`,M("x = 30"),[M("x = 40"),M("x = 35")],"اطرحي 10 ثم اقسمي على 2.")])
+ ])(); }},
+{name:"إثبات تطابق مثلثين بـ SSS و SAS",
+ rule:"<b>SSS</b>: ثلاثة أضلاع في مثلث تطابق نظائرها في المثلث الآخر.<br><b>SAS</b>: ضلعان والزاوية <b>المحصورة بينهما</b> تطابق نظائرها.<br>الضلع المشترك بين مثلثين متطابق مع نفسه (خاصية الانعكاس).",
+ gen(){ return pick([
+  ()=>P3(`إذا كان ${M("AB ≅ DE")}، و ${M("BC ≅ EF")}، و ${M("AC ≅ DF")}، فما المسلّمة التي تثبت أن ${M("△ABC ≅ △DEF")}؟`,M("SSS"),[M("SAS"),M("ASA"),M("AAS")],
+     "كم ضلعًا متطابقًا معطى؟",`ثلاثة أضلاع متطابقة ⇐ ${M("SSS")}.`,
+     [T("ما المعطى في السؤال؟","ثلاثة أضلاع متطابقة",["ضلعان وزاوية","زاويتان وضلع"],"عدّي الأضلاع والزوايا."),
+      T("ثلاثة أضلاع متطابقة تعني المسلّمة…",M("SSS"),[M("SAS"),M("ASA")],"S تعني ضلعًا.")]),
+  ()=>P3(`إذا كان ${M("AB ≅ DE")}، و ${M("∠B ≅ ∠E")}، و ${M("BC ≅ EF")}، فما المسلّمة التي تثبت أن ${M("△ABC ≅ △DEF")}؟`,M("SAS"),[M("SSS"),M("ASA"),M("AAS")],
+     "هل الزاوية B محصورة بين AB و BC؟",`الزاوية B محصورة بين الضلعين AB و BC ⇐ ${M("SAS")}.`,
+     [T(`هل ${M("∠B")} محصورة بين ${M("AB")} و ${M("BC")}؟`,"نعم",["لا"],"الزاوية المحصورة رأسها نقطة التقاء الضلعين."),
+      T("ضلعان والزاوية المحصورة بينهما تعني…",M("SAS"),[M("SSS"),M("ASA")],"ضلع – زاوية – ضلع.")]),
+  ()=>P3(`إذا كان ${M("AB ≅ DE")}، و ${M("BC ≅ EF")}، و ${M("∠A ≅ ∠D")}، فهل يمكن إثبات ${M("△ABC ≅ △DEF")} بالمسلّمة SAS؟`,"لا، لأن الزاوية ليست محصورة بين الضلعين",["نعم، بالمسلّمة SAS","نعم، بالمسلّمة SSS","نعم، بالمسلّمة ASA"],
+     "الزاوية المحصورة بين AB و BC هي ∠B وليست ∠A.",`الزاوية المعطاة ${M("∠A")} ليست محصورة بين ${M("AB")} و ${M("BC")}، فلا يمكن استعمال SAS.`,
+     [T(`ما الزاوية المحصورة بين ${M("AB")} و ${M("BC")}؟`,M("∠B"),[M("∠A"),M("∠C")],"الحرف المشترك بين الضلعين."),
+      T(`هل المعطى ${M("∠A")} هو الزاوية المحصورة؟`,"لا",["نعم"],"قارني بالخطوة السابقة.")])
+ ])(); }},
+{name:"إثبات تطابق مثلثين بـ ASA و AAS",
+ rule:"<b>ASA</b>: زاويتان والضلع <b>المحصور بينهما</b>.<br><b>AAS</b>: زاويتان وضلع <b>غير محصور</b> بينهما.<br>تطابق الزوايا الثلاث فقط (AAA) <b>لا</b> يكفي لإثبات التطابق.<br>زاويتا القاعدة في المثلث المتطابق الضلعين متطابقتان (نظرية المثلث المتطابق الضلعين).",
+ gen(){ return pick([
+  ()=>P3(`إذا كان ${M("∠A ≅ ∠D")}، و ${M("AB ≅ DE")}، و ${M("∠B ≅ ∠E")}، فما الذي يثبت أن ${M("△ABC ≅ △DEF")}؟`,M("ASA"),[M("AAS"),M("SAS"),M("SSS")],
+     "هل الضلع AB محصور بين الزاويتين A و B؟",`${M("AB")} محصور بين ${M("∠A")} و ${M("∠B")} ⇐ ${M("ASA")}.`,
+     [T(`هل ${M("AB")} محصور بين ${M("∠A")} و ${M("∠B")}؟`,"نعم",["لا"],"طرفا الضلع AB هما الرأسان A و B."),
+      T("زاويتان والضلع المحصور بينهما…",M("ASA"),[M("AAS"),M("SAS")],"زاوية – ضلع – زاوية.")]),
+  ()=>P3(`إذا كان ${M("∠A ≅ ∠D")}، و ${M("∠B ≅ ∠E")}، و ${M("BC ≅ EF")}، فما الذي يثبت أن ${M("△ABC ≅ △DEF")}؟`,M("AAS"),[M("ASA"),M("SAS"),M("SSS")],
+     "هل BC محصور بين ∠A و ∠B؟",`${M("BC")} ليس محصورًا بين ${M("∠A")} و ${M("∠B")} ⇐ ${M("AAS")}.`,
+     [T(`هل ${M("BC")} محصور بين ${M("∠A")} و ${M("∠B")}؟`,"لا",["نعم"],"الضلع المحصور بين A و B هو AB."),
+      T("زاويتان وضلع غير محصور…",M("AAS"),[M("ASA"),M("SSS")],"زاوية – زاوية – ضلع.")]),
+  ()=>P3(`إذا كان ${M("∠A ≅ ∠D")}، و ${M("∠B ≅ ∠E")}، و ${M("∠C ≅ ∠F")} فقط، فهل المثلثان متطابقان بالضرورة؟`,"لا، فتطابق الزوايا وحده لا يكفي",["نعم، بـ ASA","نعم، بـ AAS","نعم، بـ SAS"],
+     "هل أُعطي أي ضلع؟",`لم يُعطَ أي ضلع، والمثلثان قد يختلفان في الحجم، فـ ${M("AAA")} لا تثبت التطابق.`,
+     [T("كم ضلعًا متطابقًا معطى؟","لا شيء",["ضلع واحد","ضلعان"],"المعطى زوايا فقط."),
+      T("هل يكفي تطابق الزوايا الثلاث لإثبات التطابق؟","لا",["نعم"],"مثلثان متشابهان قد يختلفان في الحجم.")])
+ ])(); }},
+{name:"المثلثات والبرهان الإحداثي",
+ rule:"ضعي المثلث في المستوى الإحداثي بحيث يكون أحد رؤوسه عند <b>نقطة الأصل</b> وأحد أضلاعه على <b>محور x</b>.<br>المثلث المتطابق الضلعين الذي قاعدته ${M('b')}: ${M('A(0, 0), B(b, 0), C(b/2, c)')}.<br>نقطة المنتصف: ${M('((x₁ + x₂)/2 , (y₁ + y₂)/2)')}، والمسافة: ${M('√((x₂ − x₁)² + (y₂ − y₁)²)')}.".replace(/\$\{M\('([^']*)'\)\}/g,(m,x)=>M(x)),
+ gen(){ return pick([
+  ()=>P3("مثلث قائم الزاوية رأس زاويته القائمة عند نقطة الأصل، وطولا ساقيه a على محور x و b على محور y. ما إحداثيات رؤوسه المناسبة؟",M("(0, 0), (a, 0), (0, b)"),[M("(0, 0), (a, 0), (a, b)"),M("(0, 0), (a, b), (b, a)"),M("(a, 0), (0, b), (a, b)")],
+     "الزاوية القائمة عند (0, 0)، وكل ساق على محور.",`الرأس القائم ${M("(0, 0)")}، والساق على محور x تنتهي عند ${M("(a, 0)")}، والساق على محور y عند ${M("(0, b)")}.`,
+     [T("أين رأس الزاوية القائمة؟",M("(0, 0)"),[M("(a, 0)"),M("(a, b)")],"عند نقطة الأصل."),
+      T("أين ينتهي الضلع الذي طوله a على محور x؟",M("(a, 0)"),[M("(0, a)"),M("(a, a)")],"على محور x يكون y = 0.")]),
+  ()=>P3(`ما إحداثيات نقطة منتصف ${M("AB")} حيث ${M("A(0, 0)")} و ${M("B(2a, 2b)")}؟`,M("(a, b)"),[M("(2a, 2b)"),M("(a, 2b)"),M("(2a, b)")],
+     "اجمعي الإحداثيات واقسمي على 2.",M("((0 + 2a)/2 , (0 + 2b)/2) = (a, b)"),
+     [T("الإحداثي x لنقطة المنتصف =",M("(0 + 2a) ÷ 2 = a"),[M("2a"),M("a/2")],"متوسط الإحداثيين x."),
+      T("الإحداثي y لنقطة المنتصف =",M("(0 + 2b) ÷ 2 = b"),[M("2b"),M("b/2")],"متوسط الإحداثيين y.")]),
+  ()=>P3(`مثلث متطابق الضلعين قاعدته ${M("AB")} حيث ${M("A(0, 0)")} و ${M("B(2a, 0)")}. ما الإحداثيات المناسبة للرأس C؟`,M("C(a, b)"),[M("C(2a, b)"),M("C(0, b)"),M("C(b, a)")],
+     "الرأس C يقع فوق منتصف القاعدة.",`منتصف القاعدة ${M("(a, 0)")}، فالرأس C يقع فوقه مباشرة: ${M("C(a, b)")}.`,
+     [T(`ما منتصف القاعدة ${M("AB")}؟`,M("(a, 0)"),[M("(2a, 0)"),M("(a, a)")],M("(0 + 2a) ÷ 2 = a")),
+      T("الرأس C في المثلث المتطابق الضلعين يقع…","فوق منتصف القاعدة",["فوق الرأس A","فوق الرأس B"],"حتى يتساوى CA و CB.")])
+ ])(); }}
+];
+
+/* ---------- تحديات الخطط الإثرائية ---------- */
+const EN=[null,
+ {q:`رؤوس مثلث هي ${M("A(0, 0)")} و ${M("B(6, 0)")} و ${M("C(3, k)")} حيث ${M("k > 0")}. ما قيمة k التي تجعل المثلث متطابق الأضلاع؟`,opts:[M("3√3"),M("6"),M("3"),M("3√2")],ci:0,hint:"يجب أن يكون AC = AB = 6.",sol:M("AC² = 3² + k² = 36 ⇐ k² = 27 ⇐ k = 3√3")},
+ {q:`قياس زاوية خارجية لمثلث ${M("(4x + 10)°")}، وقياسا الزاويتين الداخليتين البعيدتين ${M("(x + 20)°")} و ${M("(2x + 15)°")}. ما قياس الزاوية الخارجية؟`,opts:[M("110°"),M("25°"),M("45°"),M("70°")],ci:0,hint:"الزاوية الخارجية = مجموع الزاويتين البعيدتين.",sol:M("4x + 10 = 3x + 35 ⇐ x = 25 ⇐ 4(25) + 10 = 110°")},
+ {q:"مثلث متطابق الضلعين، قياس زاوية الرأس فيه يساوي مثلي قياس إحدى زاويتي القاعدة. ما قياس زاوية الرأس؟",opts:[M("90°"),M("60°"),M("45°"),M("120°")],ci:0,hint:"إذا كانت زاوية القاعدة b فزاوية الرأس 2b.",sol:M("b + b + 2b = 180 ⇐ b = 45° ⇐ 2b = 90°")},
+ {q:`إذا كان ${M("△ABC ≅ △DEF")}، و ${M("AB = 2x + 1")}، و ${M("DE = 11")}، و ${M("BC = 3y − 4")}، و ${M("EF = y + 6")}، فما قيمة ${M("x + y")}؟`,opts:[M("10"),M("5"),M("11"),M("15")],ci:0,hint:"AB يناظر DE، و BC يناظر EF.",sol:M("2x + 1 = 11 ⇐ x = 5")+"، "+M("3y − 4 = y + 6 ⇐ y = 5")+"، "+M("x + y = 10")},
+ {q:`إذا كان ${M("△ABC ≅ △DEF")}، و ${M("m∠A = (2x + 5)°")}، و ${M("m∠D = (3x − 15)°")}، و ${M("m∠B = 75°")}، فما ${M("m∠F")}؟`,opts:[M("60°"),M("45°"),M("75°"),M("20°")],ci:0,hint:"∠A ≅ ∠D، ثم ∠F تناظر ∠C.",sol:M("2x + 5 = 3x − 15 ⇐ x = 20 ⇐ m∠A = 45°")+"، "+M("m∠C = 180° − 45° − 75° = 60° = m∠F")},
+ {q:`في الشكل الرباعي ${M("ABCD")}: ${M("AB ≅ CD")} و ${M("BC ≅ DA")}، ورُسم القطر ${M("AC")}. ما المسلّمة التي تثبت أن ${M("△ABC ≅ △CDA")}؟`,opts:[M("SSS"),M("SAS"),M("ASA"),M("AAS")],ci:0,hint:"القطر AC ضلع مشترك بين المثلثين.",sol:`${M("AB ≅ CD")} و ${M("BC ≅ DA")} و ${M("AC ≅ CA")} (ضلع مشترك) ⇐ ${M("SSS")}.`},
+ {q:`المثلثان ${M("△ABC")} و ${M("△DBC")} يشتركان في الضلع ${M("BC")}، و ${M("∠ABC ≅ ∠DBC")} و ${M("∠ACB ≅ ∠DCB")}. ما الذي يثبت تطابقهما؟`,opts:[M("ASA"),M("AAS"),M("SAS"),M("SSS")],ci:0,hint:"الضلع المشترك BC محصور بين الزاويتين عند B و C.",sol:`زاويتان متطابقتان والضلع المشترك ${M("BC")} محصور بينهما ⇐ ${M("ASA")}.`},
+ {q:`مثلث رؤوسه ${M("A(0, 0)")} و ${M("B(2a, 0)")} و ${M("C(a, b)")}. ما طول ${M("AC")}؟`,opts:[M("√(a² + b²)"),M("a + b"),M("√(4a² + b²)"),M("2a")],ci:0,hint:"استعملي قانون المسافة بين A و C.",sol:M("AC = √((a − 0)² + (b − 0)²) = √(a² + b²)")+" ، ويساوي BC أيضًا، فالمثلث متطابق الضلعين."}
+];
+
+/* ---------- saving (جدول «متابعة الخطط العلاجية والإثرائية» — ورقة «كل النتائج») ---------- */
+const PLANS_API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec", PLANS_SS="1CwKsXEYO8UiZ6qSyYCxvBbxVitAUyeiHiEP4vylvJKw";
+const SKLBL="م"+SID+" "+SK[SID].name;
+function payload(score,total,marks){return JSON.stringify({tab:"كل النتائج",ss:PLANS_SS,row:{"اسم الطالبة":NAME,"الفصل":CLS,"فصل الكتاب":"المثلثات المتطابقة","الخطة":MODE==="r"?"علاجية":"إثرائية","المهارة":SKLBL,"النتيجة":marks[0]==="أتقنت"?"أتقنت ✓":marks[0]==="نفّذت الخطة"?"نفّذت الخطة ✓":marks[0],"عدد المحاولات":String(marks[1]??1),"المدة (ثانية)":String(Math.round((Date.now()-T0)/1000))}});}
+function send(body){try{fetch(PLANS_API,{method:"POST",mode:"no-cors",keepalive:true,headers:{"Content-Type":"text/plain;charset=utf-8"},body})}catch(e){}}
+function save(score,total,marks){ if(saved) return; saved=true; send(payload(score,total,marks)); }
+let doneSent=false, doneRow=false;
+function markDone(){ if(doneSent||MODE!=="r") return; doneSent=true;
+  setTimeout(()=>{ if(saved||doneRow) return; doneRow=true; send(payload(1,1,["نفّذت الخطة",Math.max(attempts,1)])); },800);
+  const t=document.createElement("div");t.className="dtoast";t.innerHTML='<b>✅ تم تسجيل تنفيذكِ للخطة العلاجية</b><span>أحسنتِ! أجبتِ إجابة صحيحة، وسُجّل التنفيذ عند المعلمة. أكملي حتى الإتقان 💪</span><button type="button">حسنًا</button>';
+  document.body.appendChild(t);t.querySelector("button").onclick=()=>t.remove();setTimeout(()=>{if(t.isConnected)t.classList.add("hide")},7000);setTimeout(()=>t.remove(),7600);}
+window.addEventListener("pagehide",()=>{ if(doneSent&&!doneRow&&!saved){ doneRow=true; saved=true; try{navigator.sendBeacon(PLANS_API,payload(1,1,["نفّذت الخطة",Math.max(attempts,1)]))}catch(e){} return; } if(!saved&&NAME&&started&&MODE==="r"){ saved=true; try{navigator.sendBeacon(PLANS_API,payload(0,1,["لم تتقن بعد",attempts]))}catch(e){} }});
+
+/* ---------- UI ---------- */
+const app=document.getElementById("app"); let started=false;
+document.getElementById("ttl").textContent=MODE==="r"?"خطة علاجية حتى الإتقان":"خطة إثرائية";
+document.getElementById("sk").textContent="المهارة "+SID+": "+SK[SID].name;
+function who(){document.getElementById("who").textContent=NAME?(NAME+(CLS?" · "+CLS:"")):"";}
+who();
+function el(h){const d=document.createElement("div");d.innerHTML=h;return d.firstElementChild;}
+
+function askQ(box,prob,onAnswer,{retry=false}={}){ // renders options
+  const o=box.querySelector(".opts"); const hb=box.querySelector(".hb"), hn=box.querySelector(".hint");
+  if(hb) hb.onclick=()=>{hn.style.display="block"};
+  prob.opts.forEach((t,k)=>{const b=document.createElement("button");b.className="opt";b.innerHTML=t;o.appendChild(b);
+    b.onclick=()=>{ const ok=k===prob.ci;
+      if(ok) markDone();
+      if(ok){ b.classList.add("ok"); o.querySelectorAll("button").forEach(x=>x.disabled=true); onAnswer(true); }
+      else if(retry){ b.classList.add("no"); b.disabled=true; hn.style.display="block"; onAnswer(false); }
+      else { b.classList.add("no"); o.children[prob.ci].classList.add("ok"); o.querySelectorAll("button").forEach(x=>x.disabled=true); onAnswer(false); } };});
+}
+function qCard(title,prob){ return el(`<div class="card"><h2>${title}</h2>${prob.fig?`<div class="fig">${typeof prob.fig==="function"?prob.fig():prob.fig}</div>`:""}
+  <div class="q">${prob.q}</div><div class="opts"></div><button class="btn ghost hb">💡 تلميحة</button><div class="hint">${prob.hint}</div></div>`); }
+
+function start(){ started=true; app.innerHTML="";
+  app.appendChild(el(`<div class="card"><h2>تذكير بالقاعدة</h2><div class="rule">${SK[SID].rule}</div></div>`));
+  if(MODE==="e") return enrich();
+  mastery(); }
+
+function mastery(){ attempts++; const p=SK[SID].gen(); const c=qCard(attempts===1?"سؤال المهارة":"سؤال تحقّق جديد ("+attempts+")",p); app.appendChild(c); c.scrollIntoView({behavior:"smooth"});
+  askQ(c,p,ok=>{
+    if(ok){ c.appendChild(el(`<div class="fb ok">✔ إجابة صحيحة! ${p.sol}</div>`));
+      app.appendChild(el(`<div class="card"><div class="big">🌟 أحسنتِ يا ${NAME.split(" ")[0]||"بطلة"}! أتقنتِ المهارة</div><p style="text-align:center">${attempts===1?"من المحاولة الأولى":"بعد "+attempts+" محاولات"} — انتهى التدريب وحُفظت نتيجتكِ.</p></div>`));
+      save(1,1,["أتقنت",attempts]); }
+    else { c.appendChild(el(`<div class="fb no">✘ الإجابة غير صحيحة. الحل: ${p.sol}</div>`));
+      const b=el(`<button class="btn">ابدئي التدريب خطوة بخطوة ←</button>`); c.appendChild(b); b.onclick=()=>{b.remove();training();}; }
+  });}
+
+function training(){ const p=SK[SID].gen(); const c=el(`<div class="card"><h2>تدريب موجَّه: نحلّ معًا خطوة بخطوة</h2>${p.fig?`<div class="fig">${p.fig}</div>`:""}<div class="q">${p.q}</div><div class="steps"></div></div>`);
+  app.appendChild(c); c.scrollIntoView({behavior:"smooth"}); const box=c.querySelector(".steps"); let k=0;
+  (function next(){ if(k>=p.steps.length){ c.appendChild(el(`<div class="fb ok">✔ أنهيتِ خطوات الحل: ${p.sol}</div>`));
+       const b=el(`<button class="btn">جرّبي سؤالًا بنفسكِ ←</button>`); c.appendChild(b); b.onclick=()=>{b.remove();mastery();}; return; }
+    const s=p.steps[k]; const sc=el(`<div class="step"><div class="n">الخطوة ${k+1} من ${p.steps.length}</div><div class="q">${s.q}</div><div class="opts"></div><button class="btn ghost hb">💡 تلميحة</button><div class="hint">${s.hint}</div></div>`);
+    box.appendChild(sc); askQ(sc,s,ok=>{ if(ok){ sc.classList.add("done"); sc.querySelector(".hb").remove(); k++; next(); } },{retry:true}); })();
+}
+
+function enrich(){ const e=EN[SID]; const c=qCard("تحدٍّ إثرائي",e); app.appendChild(c);
+  askQ(c,e,ok=>{ c.appendChild(el(`<div class="fb ${ok?"ok":"no"}">${ok?"✔ رائع! إجابة صحيحة.":"✘ ليست الإجابة الصحيحة."} <br>${e.sol}</div>`)); save(ok?1:0,1,[ok?"صحيحة":"خاطئة"]); });}
+
+if(NAME) start();
+else{ app.appendChild(el(`<div class="card"><h2>قبل البدء</h2><label>اسم الطالبة (باللغة العربية)</label><input id="nm" placeholder="اكتبي اسمك الثلاثي بالحروف العربية"><label>الفصل</label>
+  <select id="cl"><option>أولى ١</option><option>أولى ٢</option><option>أولى ٣</option></select><button class="btn" id="go">ابدئي</button></div>`));
+  document.getElementById("go").onclick=()=>{const v=document.getElementById("nm").value.trim(); if(!v) return; NAME=v; CLS=document.getElementById("cl").value; who(); start();}; }
+</script>
+<script>/* الاسم بالعربية فقط */(function(){function bad(v){v=(v||"").trim();return v&&(/[A-Za-z]/.test(v)||!/[\u0600-\u06FF]/.test(v))}
+function msg(i,show){var m=document.getElementById("arnm");if(!m){m=document.createElement("div");m.id="arnm";m.style.cssText="color:#c62828;font-weight:700;font-size:.92rem;margin:6px 0 2px";m.textContent="⚠️ اكتبي اسمك باللغة العربية فقط (بدون حروف إنجليزية).";i.insertAdjacentElement("afterend",m)}m.style.display=show?"block":"none"}
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#go");var i=document.getElementById("nm");if(!b||!i||i.type==="hidden")return;
+if(bad(i.value)){e.preventDefault();e.stopImmediatePropagation();msg(i,true);i.focus()}else msg(i,false)},true);
+document.addEventListener("input",function(e){if(e.target&&e.target.id==="nm"&&!bad(e.target.value))msg(e.target,false)},true)})();</script></body>
+</html>
