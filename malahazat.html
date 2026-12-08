@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملاحظات الطالبات على التصحيح</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:#f3f1fa;color:#2b1d55}
+.top{background:linear-gradient(135deg,#4b2fb0,#d63fa0);color:#fff;text-align:center;padding:20px 14px}
+.top h1{margin:0;font-size:25px}.top p{margin:2px 0 0;opacity:.9}
+.wrap{max-width:1150px;margin:14px auto;padding:0 14px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.bar button{font:inherit;font-weight:800;border:2px solid #ddd3f6;background:#fff;border-radius:99px;padding:5px 16px;cursor:pointer;color:#4b2fb0}
+.bar button.on{background:#4b2fb0;color:#fff;border-color:#4b2fb0}
+.kp{margin-right:auto;font-weight:800;color:#6b5f8c}
+.list{display:grid;gap:10px}
+.n{background:#fff;border-radius:16px;padding:12px 14px;box-shadow:0 3px 12px rgba(60,30,140,.08);display:flex;gap:12px;align-items:center;cursor:pointer;border-right:6px solid #e0a106}
+.n.yes{border-right-color:#1f9d55}.n.no{border-right-color:#8a80aa}
+.n b{font-size:17px}.n .m{flex:1}.n small{color:#6b5f8c}
+.st{border-radius:99px;padding:2px 12px;font-size:13px;font-weight:800;color:#fff;white-space:nowrap}
+.lock{max-width:380px;margin:40px auto;background:#fff;border-radius:18px;padding:22px;text-align:center}
+.lock input{font:inherit;font-size:24px;text-align:center;width:100%;border:2px solid #ddd3f6;border-radius:12px;padding:8px;letter-spacing:6px}
+.btn{font:inherit;font-weight:900;font-size:17px;border:0;border-radius:12px;padding:10px 20px;color:#fff;background:linear-gradient(180deg,#a17df5,#5b36c4);cursor:pointer;margin-top:12px}
+#det{position:fixed;inset:0;background:rgba(30,15,70,.55);display:none;z-index:9;overflow:auto;padding:16px}
+.dbox{max-width:1150px;margin:0 auto;background:#fff;border-radius:18px;padding:16px;display:grid;grid-template-columns:1fr 1.15fr;gap:16px}
+.paper img{width:100%;border-radius:10px;border:1px solid #eee;margin-bottom:8px}
+.info h2{margin:0;font-size:22px;color:#4b2fb0}
+.blk{background:#f7f4ff;border-radius:12px;padding:10px 12px;margin-top:10px;line-height:1.8}
+.blk h4{margin:0 0 4px;color:#d63fa0}
+.ev{border-radius:12px;padding:12px;margin-top:10px;font-weight:700;line-height:1.8}
+.ev.g{background:#e3f6ea;color:#14633a}.ev.r{background:#fde6e4;color:#9b2a20}.ev.y{background:#fff4d9;color:#7a5400}
+.acts{display:flex;gap:10px;margin-top:14px}.acts button{flex:1}
+.x{float:left;font-size:22px;border:0;background:#eee8fb;border-radius:50%;width:36px;height:36px;cursor:pointer}
+.mm{direction:ltr;unicode-bidi:isolate;display:inline-block}
+@media(max-width:800px){.dbox{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><h1>💬 ملاحظات الطالبات على التصحيح</h1><p>اختبار فصل المثلثات المتطابقة</p></div>
+<div id="lockC" class="lock"><b style="font-size:18px">رمز المعلمة</b><p style="color:#6b5f8c">لعرض أوراق الطالبات</p><input id="code" inputmode="numeric" maxlength="6"><br><button class="btn" id="open">دخول</button><div id="lm" style="color:#c0392b;font-weight:800;margin-top:8px"></div></div>
+<div class="wrap" id="main" style="display:none">
+ <div class="bar" id="flt"><button data-f="all" class="on">الكل</button><button data-f="new">⏳ قيد المراجعة</button><button data-f="yes">✅ عُدّلت</button><button data-f="no">لا تعديل</button><span class="kp" id="kp"></span></div>
+ <div class="list" id="list"></div>
+</div>
+<div id="det"><div class="dbox"><div class="paper" id="paper"></div><div class="info"><button class="x" id="cls">×</button><div id="info"></div>
+ <div class="acts"><button class="btn" id="yes" style="background:linear-gradient(180deg,#5fd39a,#1a9e5a)">✅ تستحق التعديل</button><button class="btn" id="no" style="background:linear-gradient(180deg,#b9b0d6,#8a80aa)">❌ لا تعديل</button></div>
+ <p style="font-size:13px;color:#8a80aa">بعد قراركِ تظهر النتيجة للطالبة في صفحة الملاحظة. لتعديل الدرجة في جدول الدرجات والتقرير أخبري Claude بأسماء من اعتمدتِ لهن التعديل.</p></div></div></div>
+<script>
+const API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="ملاحظات الطالبات",TEST="المثلثات المتطابقة";
+const Q=[{"t": "صنّفي المثلث القائم الذي فيه زاوية 45°", "k": "B", "a": "قائم الزاوية ومتطابق الضلعين", "s": "الزاوية الثالثة = 180° − 90° − 45° = 45°، فيه زاويتان متطابقتان ⇐ ضلعان متطابقان."}, {"t": "أطوال أضلاع △EFG وتصنيفه", "k": "A", "a": "EF = FG = 4√2 , EG = 8؛ متطابق الضلعين", "s": "EF = √(4² + 4²) = 4√2، FG = √(4² + 4²) = 4√2، EG = √(0² + 8²) = 8."}, {"t": "قيمة x وطول ضلع △ABC المتطابق الأضلاع", "k": "C", "a": "x = 3، طول الضلع 24", "s": "10x − 6 = 7x + 3 ⇐ x = 3، والضلع 8(3) = 24."}, {"t": "m∠1", "k": "D", "a": "70°", "s": "الزاوية الداخلية عند الرأس = 180° − 110° = 70°، والضلعان المعلَّمان متطابقان فالزاويتان المقابلتان لهما متطابقتان ⇐ m∠1 = 70°."}, {"t": "m∠2", "k": "B", "a": "140°", "s": "الزاوية الثالثة في المثلث = 180° − 70° − 70° = 40°، و∠2 تكملها على المستقيم ⇐ 180° − 40° = 140°."}, {"t": "m∠3", "k": "A", "a": "50°", "s": "الزاوية المقابلة بالرأس للزاوية 40° في المثلث القائم ⇐ m∠3 = 90° − 40° = 50°."}, {"t": "m∠M في الشكل الرباعي MNQP", "k": "D", "a": "105°", "s": "NP ينصّف ∠N و∠P: m∠MNP = 25°، m∠MPN = 50° ⇐ m∠M = 180° − 25° − 50° = 105°."}, {"t": "القطعة المناظرة لـ DL", "k": "B", "a": "ES", "s": "D↔E و L↔S ⇐ DL يناظر ES."}, {"t": "المثلثان المتطابقان في الشكل", "k": "C", "a": "△ABE ≅ △CBD", "s": "AB ≅ CB، BE ≅ BD، AE ≅ CD ⇐ SSS بترتيب A↔C، B↔B، E↔D."}, {"t": "عبارة التطابق الصحيحة", "k": "C", "a": "△ABC ≅ △FDG", "s": "مطابقة علامات الأضلاع والزوايا: A↔F، B↔D، C↔G."}, {"t": "قيمة x", "k": "A", "a": "5", "s": "m∠S = m∠W = 180° − 50° − 45° = 85° ⇐ 16x + 5 = 85 ⇐ x = 5."}, {"t": "المسلّمة التي تثبت △EGA ≅ △JAG", "k": "B", "a": "SAS", "s": "EG ≅ JA، ∠EGA ≅ ∠JAG، و GA ضلع مشترك ⇐ SAS."}, {"t": "المثلثان المتطابقان بـ SAS", "k": "D", "a": "△ABC ≅ △DEF", "s": "ساقان متطابقتان والزاوية القائمة محصورة بينهما."}, {"t": "النظرية والمسلّمة", "k": "A", "a": "نظرية المثلث المتطابق الضلعين؛ AAS", "s": "KL ≅ ML ⇐ ∠K ≅ ∠M، ومع ∠1 ≅ ∠2 و KL ≅ ML ⇐ AAS."}, {"t": "ما يثبت ∠1 ≅ ∠2", "k": "C", "a": "العناصر المتناظرة في المثلثين المتطابقين متطابقة", "s": "∠1 و∠2 عنصران متناظران في △MLT ≅ △MNT."}, {"t": "زوايا المثلث الناتج من طي الورقة", "k": "D", "a": "45°, 45°, 90°", "s": "طي المربع حول قطره يعطي مثلثًا قائمًا متطابق الضلعين."}, {"t": "m∠1", "k": "B", "a": "50°", "s": "الزاوية 1 هي الزاوية الحادة الأخرى في المثلث القائم ⇐ 90° − 40° = 50°."}, {"t": "قيمة x", "k": "D", "a": "4", "s": "المثلث متطابق الأضلاع فكل زاوية 60° ⇐ 10x + 20 = 60 ⇐ x = 4."}, {"t": "إحداثيات رؤوس المثلث المتطابق الضلعين", "k": "A", "a": "A(0, 0), B(b, 0), C(b/2, c)", "s": "الرأس C يقع فوق منتصف القاعدة."}, {"t": "إحداثيا P والعلاقة بين AB و CP", "k": "B", "a": "P(b/2, b/2) ؛ AB = 2CP", "s": "AB = b√2، CP = √((b/2)² + (b/2)²) = b√2/2 ⇐ AB = 2CP."}];
+const $=i=>document.getElementById(i),AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
+const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+const mx=s=>esc(s).replace(/([0-9A-Za-z△∠≅√↔°()²+−=\/.,:; ]*[0-9A-Za-z△∠≅√°)][0-9A-Za-z△∠≅√↔°()²+−=\/.,:; ]*)/g,m=>m.trim()?'<span class="mm">'+m+'</span>':m);
+let KEY=null,ROWS=[],DEC={},CUR=null,FL="all";const CACHE={};
+function jsonp(u){return new Promise((ok,no)=>{const cb="cb"+Math.random().toString(36).slice(2),s=document.createElement("script");const to=setTimeout(()=>{delete window[cb];s.remove();no()},15000);window[cb]=d=>{clearTimeout(to);delete window[cb];s.remove();ok(d)};s.onerror=()=>{clearTimeout(to);no()};s.src=u+"&callback="+cb+"&_="+Date.now();document.body.appendChild(s)})}
+async function derive(code){const e=new TextEncoder();const b=await crypto.subtle.importKey("raw",e.encode(code),"PBKDF2",false,["deriveBits"]);
+ const bits=await crypto.subtle.deriveBits({name:"PBKDF2",hash:"SHA-256",salt:e.encode("nahidattar2|notes-1448|"),iterations:250000},b,256);return crypto.subtle.importKey("raw",bits,"AES-GCM",false,["decrypt"])}
+async function fidOf(n){const h=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("nahid|"+n));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,"0")).join("").slice(0,24)}
+async function blob(n){if(CACHE[n])return CACHE[n];const r=await fetch("notes3/"+await fidOf(n)+".bin");if(!r.ok)return null;const b=await r.arrayBuffer();
+ const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));return CACHE[n]=JSON.parse(new TextDecoder().decode(p))}
+const nrm=s=>String(s||"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
+let NAMES=null;
+async function unlock(code){$("lm").textContent="جارٍ التحقق…";try{KEY=await derive(code);await blob("آية منصور مساوى");}catch(e){KEY=null;$("lm").textContent="الرمز غير صحيح";return false}
+ try{localStorage.setItem("notes-code",code)}catch(e){};$("lockC").style.display="none";$("main").style.display="block";load();setInterval(load,15000);return true}
+$("open").onclick=()=>unlock($("code").value.trim());$("code").onkeydown=e=>{if(e.key==="Enter")$("open").click()};
+try{const c=localStorage.getItem("notes-code");if(c)unlock(c)}catch(e){}
+async function load(){try{const d=await jsonp(API+"?tab="+encodeURIComponent(TAB));const r=d.rows||[];DEC={};
+ r.filter(x=>x["النوع"]==="قرار").forEach(x=>DEC[x["رقم الملاحظة"]]=x["القرار"]);
+ ROWS=r.filter(x=>x["النوع"]==="ملاحظة"&&x["الاختبار"]===TEST).reverse();draw()}catch(e){}}
+function stOf(x){const d=DEC[x["رقم الملاحظة"]];return d==="عُدّلت"?"yes":d==="لا تعديل"?"no":"new"}
+function draw(){const L=ROWS.filter(x=>FL==="all"||stOf(x)===FL);
+ $("kp").textContent=AR(ROWS.length)+" ملاحظة · "+AR(ROWS.filter(x=>stOf(x)==="new").length)+" قيد المراجعة";
+ $("list").innerHTML=L.length?L.map((x,i)=>{const s=stOf(x);return `<div class="n ${s}" data-id="${esc(x["رقم الملاحظة"])}"><div class="m"><b>${esc(x["اسم الطالبة"])}</b> <small>${esc(x["الفصل"])}</small><br><small>السؤال ${AR(x["السؤال"])} · ${esc(x["نوع الملاحظة"])}</small></div>${s==="yes"?'<span class="st" style="background:#1f9d55">✅ عُدّلت</span>':s==="no"?'<span class="st" style="background:#8a80aa">لا تعديل</span>':'<span class="st" style="background:#e0a106">⏳ جديدة</span>'}</div>`}).join(""):'<p style="text-align:center;color:#8a80aa;font-weight:800">لا توجد ملاحظات بعد</p>'}
+$("flt").onclick=e=>{const b=e.target.closest("button");if(!b)return;FL=b.dataset.f;[...$("flt").querySelectorAll("button")].forEach(x=>x.classList.toggle("on",x===b));draw()};
+function evaluate(x,bl){const q=+x["السؤال"],k=Q[q-1].k,cl=x["إجابتها"],rd=bl?bl.a[q-1]:"?",t=x["نوع الملاحظة"];
+ if(cl===k&&rd===k)return["g","إجابتها في هذا السؤال محتسبة صحيحة أصلًا في التصحيح؛ لا يلزم تعديل."];
+ if(cl===k)return["g",`<b>تقييمي: تستحق التعديل إذا ظهر الحرف (${k}) في ورقتها.</b><br>قرأتُ في ورقتها (${rd})، وهي تقول إنها اختارت (${k}) وهو الصحيح. انظري إلى المربع والدائرة في السؤال ${AR(q)} في الورقة المجاورة؛ إن كان اختيارها (${k}) أو اختارت إجابتين إحداهما (${k}) دون حذف، فتستحق الدرجة حسب قاعدة التصحيح.`];
+ if(/أكثر من إجابة|خطأ أو غموض/.test(t))return["y",`<b>تقييمي: لا تستحق في الغالب.</b><br>تحققتُ من السؤال ${AR(q)} بالحساب، وله إجابة صحيحة واحدة هي (${k}). إجابتها (${cl}) غير صحيحة. إن رأيتِ في نص السؤال أو رسمه ما يربك فعلًا فالقرار لكِ.`];
+ return["r",`<b>تقييمي: لا تستحق التعديل.</b><br>الحرف الذي تقول إنها اختارته (${cl}) ليس الإجابة الصحيحة؛ الصحيحة (${k}).`]}
+document.addEventListener("click",async e=>{const n=e.target.closest(".n");if(!n)return;CUR=ROWS.find(x=>x["رقم الملاحظة"]===n.dataset.id);if(!CUR)return;
+ $("det").style.display="block";$("paper").innerHTML="<p>جارٍ تحميل الورقة…</p>";$("info").innerHTML="";
+ let bl=null;const nm=nrm(CUR["اسم الطالبة"]);try{bl=await blob(CUR["اسم الطالبة"]);if(!bl){NAMES=NAMES||["أمل لافي الظفيري", "ألمى أحمد الزهراني", "مريم حمزة الشامي", "إيمان شكري سين جي", "ليان رضا كردي", "تالين بدر مداح", "سمر مطلق المالكي", "جنى عبدالستار جوهرجي", "دانة نايف الحربي", "شهد عايد السلمي", "ملاذ بادر الدعجاني", "ألين عبدالرحمن القارحي", "شادن يوسف البطحي", "صبا عبدالله الزهراني", "ريما عبدالعزيز الزهراني", "منار خالد نصيف", "تالين محمد نجار", "ملاذ محمد القرني", "ليال يوسف لبان", "لين مجدي العتيبي", "لين أنس التويم", "أسيل عبدالله القرشي", "تالة عتاب السيامي", "إيلان سعد الصواط", "سمية إبراهيم الشنقيطي", "رينا يوسف الغامدي", "غيداء سعيد الشريف", "رتيل مازن الأحمدي", "فاطمة عبدالهادي القرني", "جانيت علي فردان", "ألين وليد الحربي", "جوري إبراهيم الغامدي", "وجن ساعد الجحدلي", "روين عبدالعزيز الحجاجي", "جنى سعد زبرماوي", "حلا رائد خان", "ليان يحيى الودعاني", "آية منصور مساوى", "أنجي حسين سمكري", "لجين عيسى نور ولي", "فرح فارس بدر", "أصايل تركي الثقفي", "ديالا ياسين الحربي", "تولين محمد بناء", "ليان عمار صميلي", "ود مصطفى الفلاتي", "مريم عثمان هوساوي", "وتين عبدالوهاب الهاشمي", "فاطمة سلطان الحازمي", "عبير عثمان العمري", "ريتال سلطان البنيان"];const hit=NAMES.find(z=>nrm(z)===nm)||NAMES.find(z=>nm.split(" ")[0]===nrm(z).split(" ")[0]&&nm.split(" ").pop()===nrm(z).split(" ").pop());if(hit)bl=await blob(hit)}}catch(e){}
+ const q=+CUR["السؤال"],S=Q[q-1],ev=evaluate(CUR,bl);
+ $("paper").innerHTML=bl?(q>12?[1,0]:[0,1]).map(i=>`<img src="data:image/jpeg;base64,${bl.pages[i]}">`).join(""):'<p style="color:#c0392b;font-weight:800">لم أجد ورقة بهذا الاسم.</p>';
+ $("info").innerHTML=`<h2>${esc(CUR["اسم الطالبة"])}</h2><div style="color:#6b5f8c;font-weight:700">${esc(CUR["الفصل"])}${bl?" · درجتها "+AR(bl.s)+" / ٢٠":""}</div>
+ <div class="blk"><h4>السؤال ${AR(q)}: ${mx(S.t)}</h4>الإجابة الصحيحة: <b>(${S.k}) ${mx(S.a)}</b><br><small>${esc(S.s)}</small></div>
+ <div class="blk"><h4>ملاحظة الطالبة</h4><b>${esc(CUR["نوع الملاحظة"])}</b><br>تقول إنها اختارت: <b>(${esc(CUR["إجابتها"])})</b> · قراءة التصحيح: <b>(${bl?bl.a[q-1]:"؟"})</b><br>${esc(CUR["الملاحظة"])}</div>
+ <div class="ev ${ev[0]}">${ev[1]}</div>`});
+$("cls").onclick=()=>$("det").style.display="none";$("det").onclick=e=>{if(e.target.id==="det")$("det").style.display="none"};
+function decide(v){if(!CUR)return;DEC[CUR["رقم الملاحظة"]]=v;fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:TAB,row:{"النوع":"قرار","رقم الملاحظة":CUR["رقم الملاحظة"],"الاختبار":TEST,"اسم الطالبة":CUR["اسم الطالبة"],"السؤال":CUR["السؤال"],"القرار":v}})});$("det").style.display="none";draw()}
+$("yes").onclick=()=>decide("عُدّلت");$("no").onclick=()=>decide("لا تعديل");
+</script></body></html>

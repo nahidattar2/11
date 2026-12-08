@@ -56,6 +56,7 @@ input:focus{border-color:#7a68d6}
   <a class="btn" href="reports3/model.pdf" target="_blank" style="background:linear-gradient(180deg,#ffd77a 0%,#e0a106 45%,#b97f00 calc(100% - 5px),#7a5400 calc(100% - 5px))">نموذج الإجابة</a>
   <button class="btn" id="back" style="background:#ece9fb;color:#4b33b5;padding-bottom:12px">رجوع</button>
   <div class="plans" id="plans" style="display:none"><h3>خططي العلاجية والإثرائية</h3><div class="hint">يتحوّل الزر إلى اللون الأخضر ✅ عندما تنفّذين الخطة</div><div id="plist"></div></div>
+  <div class="plans" id="notesB"><h3>💬 ملاحظة على تصحيح سؤال</h3><div class="hint">إذا رأيتِ أن سؤالًا صُحّح خطأ، اضغطي رقمه واكتبي ملاحظتكِ للمعلمة</div><div id="qnb" style="display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px"></div></div>
   <div class="note">التقرير فيه ورقة اختباركِ في آخره، وتجدين أزرار الخطط هنا وداخل التقرير.</div>
  </div>
 </div>
@@ -114,7 +115,7 @@ async function go(){
     if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(pdf);
     try{fetch("https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:"فتح تقارير الفصول",row:{"فصل الكتاب":"المثلثات المتطابقة","اسم الطالبة":meta.name,"الفصل":meta.cls}})})}catch(e){}
     ME=meta.name; PL=readPlans(plain.slice(4+ml)); drawPlans(null); refreshPlans();
-    $("nm").textContent=meta.name; $("cl").textContent="فصل "+meta.cls;
+    $("nm").textContent=meta.name;$("qnb").innerHTML=Array.from({length:20},(_,i)=>`<a href="tatabuq-note.html?q=${i+1}&name=${encodeURIComponent(meta.name)}&cls=${encodeURIComponent(meta.cls)}" style="text-decoration:none;text-align:center;font-weight:900;color:#4b33b5;background:#f1edff;border:2px solid #d9d0f7;border-radius:10px;padding:6px 0">${"٠١٢٣٤٥٦٧٨٩"[0]&&String(i+1).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}</a>`).join(""); $("cl").textContent="فصل "+meta.cls;
     $("open").href=url; $("dl").href=url; $("dl").download=meta.name+" - تقرير اختبار المثلثات المتطابقة.pdf";
     $("login").style.display="none"; $("done").style.display="block";
     const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
