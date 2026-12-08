@@ -81,7 +81,7 @@ document.addEventListener("click",async e=>{const n=e.target.closest(".n");if(!n
  $("paper").innerHTML=bl?(q>12?[1,0]:[0,1]).map(i=>`<img src="data:image/jpeg;base64,${bl.pages[i]}">`).join(""):'<p style="color:#c0392b;font-weight:800">لم أجد ورقة بهذا الاسم.</p>';
  $("info").innerHTML=`<h2>${esc(CUR["اسم الطالبة"])}</h2><div style="color:#6b5f8c;font-weight:700">${esc(CUR["الفصل"])}${bl?" · درجتها "+AR(bl.s)+" / ٢٠":""}</div>
  <div class="blk"><h4>السؤال ${AR(q)}: ${mx(S.t)}</h4>الإجابة الصحيحة: <b>(${S.k}) ${mx(S.a)}</b><br><small>${esc(S.s)}</small></div>
- <div class="blk"><h4>ملاحظة الطالبة</h4><b>${esc(CUR["نوع الملاحظة"])}</b><br>تقول إنها اختارت: <b>(${esc(CUR["إجابتها"])})</b> · قراءة التصحيح: <b>(${bl?bl.a[q-1]:"؟"})</b><br>${esc(CUR["الملاحظة"])}</div>
+ <div class="blk"><h4>ملاحظة الطالبة</h4><b>${esc(CUR["نوع الملاحظة"])}</b><br>تقول إنها اختارت: <b>(${esc(CUR["إجابتها"])})</b> · قراءة التصحيح: <b>(${bl?bl.a[q-1]:"؟"})</b>${CUR["الملاحظة"]?"<br>"+esc(CUR["الملاحظة"]):""}</div>
  <div class="ev ${ev[0]}">${ev[1]}</div>`});
 $("cls").onclick=()=>$("det").style.display="none";$("det").onclick=e=>{if(e.target.id==="det")$("det").style.display="none"};
 function decide(v){if(!CUR)return;DEC[CUR["رقم الملاحظة"]]=v;fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:TAB,row:{"النوع":"قرار","رقم الملاحظة":CUR["رقم الملاحظة"],"الاختبار":TEST,"اسم الطالبة":CUR["اسم الطالبة"],"السؤال":CUR["السؤال"],"القرار":v}})});$("det").style.display="none";draw()}
