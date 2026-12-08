@@ -47,8 +47,9 @@ textarea{min-height:120px;resize:vertical}
  <div class="types" id="type">
   <button data-v="إجابتي صحيحة وصُحّحت خطأ">✅ إجابتي صحيحة لكنها صُحّحت خطأ</button>
   <button data-v="قُرئ الحرف في ورقتي خطأ">👀 الحرف الذي كتبتُه قُرئ خطأ</button>
-  <button data-v="أرى أن للسؤال أكثر من إجابة صحيحة">🔀 أرى أن للسؤال أكثر من إجابة صحيحة</button>
-  <button data-v="في السؤال أو الرسم خطأ أو غموض">⚠️ في السؤال أو الرسم خطأ أو غموض</button>
+  <button data-v="اخترتُ إجابتين إحداهما صحيحة ولم تُحتسب">✏️ اخترتُ إجابتين إحداهما صحيحة ولم تُحتسب</button>
+  <button data-v="أخرى">🖊️ ملاحظة أخرى:</button>
+  <input id="other" maxlength="80" placeholder="اكتبي نوع ملاحظتكِ في سطر واحد" style="display:none;width:100%;font:inherit;font-size:16px;border:2px solid #d63fa0;border-radius:12px;padding:9px 10px">
  </div>
  <label>٤. سببكِ أو خطوات حلّكِ <small>(٢٠ حرفًا على الأقل)</small></label>
  <textarea id="txt" maxlength="600" placeholder="اكتبي هنا لماذا ترين أن إجابتكِ صحيحة، أو خطوات حلّكِ…"></textarea>
@@ -69,7 +70,7 @@ $("q").innerHTML=Array.from({length:20},(_,i)=>`<option value="${i+1}">السؤ�
 if(P.get("q"))$("q").value=P.get("q");
 let A="",T="";
 $("ans").onclick=e=>{const b=e.target.closest("button");if(!b)return;A=b.dataset.v;[...$("ans").children].forEach(x=>x.classList.toggle("on",x===b))};
-$("type").onclick=e=>{const b=e.target.closest("button");if(!b)return;T=b.dataset.v;[...$("type").children].forEach(x=>x.classList.toggle("on",x===b))};
+$("type").onclick=e=>{const b=e.target.closest("button");if(!b)return;T=b.dataset.v;[...$("type").querySelectorAll("button")].forEach(x=>x.classList.toggle("on",x===b));$("other").style.display=T==="أخرى"?"block":"none";if(T==="أخرى")$("other").focus()};
 $("txt").oninput=()=>$("cnt").textContent=AR($("txt").value.length)+" / ٦٠٠";
 function jsonp(u){return new Promise((ok,no)=>{const cb="cb"+Math.random().toString(36).slice(2),s=document.createElement("script");const to=setTimeout(()=>{delete window[cb];s.remove();no()},15000);window[cb]=d=>{clearTimeout(to);delete window[cb];s.remove();ok(d)};s.onerror=()=>{clearTimeout(to);no()};s.src=u+"&callback="+cb+"&_="+Date.now();document.body.appendChild(s)})}
 const nrm=s=>String(s||"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
@@ -83,10 +84,11 @@ mine();
 $("send").onclick=()=>{const t=$("txt").value.trim();
  if(!A){$("msg").className="msg err";$("msg").textContent="اختاري الحرف الذي اخترتِه في ورقتكِ.";return}
  if(!T){$("msg").className="msg err";$("msg").textContent="اختاري نوع الملاحظة.";return}
+ const TT=T==="أخرى"?$("other").value.trim():T;if(!TT){$("msg").className="msg err";$("msg").textContent="اكتبي نوع ملاحظتكِ في السطر.";return}
  if(t.length<20){$("msg").className="msg err";$("msg").textContent="اكتبي سببكِ بوضوح (٢٠ حرفًا على الأقل).";return}
  $("send").disabled=true;const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);
- fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:TAB,row:{"النوع":"ملاحظة","رقم الملاحظة":id,"الاختبار":TEST,"اسم الطالبة":NAME,"الفصل":CLS,"السؤال":$("q").value,"إجابتها":A,"نوع الملاحظة":T,"الملاحظة":t}})})
+ fetch(API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:TAB,row:{"النوع":"ملاحظة","رقم الملاحظة":id,"الاختبار":TEST,"اسم الطالبة":NAME,"الفصل":CLS,"السؤال":$("q").value,"إجابتها":A,"نوع الملاحظة":TT,"الملاحظة":t}})})
  .then(()=>{$("form").style.display="none";$("done").style.display="block";setTimeout(mine,2500)})
  .catch(()=>{$("send").disabled=false;$("msg").className="msg err";$("msg").textContent="تعذّر الإرسال، حاولي مرة أخرى."})};
-$("again").onclick=()=>{$("done").style.display="none";$("form").style.display="block";$("send").disabled=false;$("txt").value="";A="";T="";$("msg").textContent="";[...document.querySelectorAll(".on")].forEach(x=>x.classList.remove("on"))};
+$("again").onclick=()=>{$("done").style.display="none";$("form").style.display="block";$("send").disabled=false;$("txt").value="";$("other").value="";$("other").style.display="none";A="";T="";$("msg").textContent="";[...document.querySelectorAll(".on")].forEach(x=>x.classList.remove("on"))};
 </script></body></html>
