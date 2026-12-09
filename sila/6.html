@@ -46,6 +46,8 @@
     transition:transform .1s}
   .opt:nth-child(1){background:var(--teal);box-shadow:0 7px 0 #0f8e80}
   .opt:nth-child(2){background:var(--purple);box-shadow:0 7px 0 #6a3fd6}
+  .opt:nth-child(3){background:var(--pink);box-shadow:0 7px 0 #d94d84}
+  .opt:nth-child(4){background:#3b82f6;box-shadow:0 7px 0 #2563c9}
   .opt:active{transform:translateY(3px)}
   .opt.right{background:var(--green)!important;box-shadow:0 7px 0 #169a48!important}
   .opt.wrong{background:var(--red)!important;box-shadow:0 7px 0 #d23c3c!important;opacity:.85}
@@ -84,8 +86,11 @@ const rand = n => Math.floor(Math.random()*n);
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=rand(i+1);[a[i],a[j]]=[a[j],a[i]]} return a; };
 
 function near(ans, step){
-  const c = [ans+step, ans-step, ans+1, ans-1].filter(x => x>0 && x!==ans);
-  return c[rand(c.length)];
+  const close = shuffle([ans+step, ans-step, ans+1, ans-1]);
+  const far = shuffle([ans+2*step, ans-2*step, ans+2, ans-2, ans+step+1, ans+step-1, ans+3, ans+4]);
+  const out=[];
+  for(const x of close.concat(far)){ if(x>0 && x!==ans && !out.includes(x)) out.push(x); if(out.length===3) break; }
+  return shuffle(out);
 }
 
 const LEVELS = [
@@ -117,7 +122,7 @@ const LEVELS = [
         { word:true, text:`${NAME} has ${6*ns[2]} stickers. She shares them equally between 6 friends. How many stickers does each friend get?`, ans:ns[2], wrong:near(ns[2],1), dots:{rows:ns[2], div:true} },
         { word:true, text:`There are ${ns[3]} boxes. Each box has 6 cupcakes. How many cupcakes are there in total?`, ans:6*ns[3], wrong:near(6*ns[3],6), dots:{rows:ns[3]} },
         { word:true, text:`A teacher puts ${6*ns[4]} pencils into groups of 6. How many groups are there?`, ans:ns[4], wrong:near(ns[4],1), dots:{rows:ns[4], div:true} },
-        { word:true, text:`A spider has 8 legs, but a bug has 6 legs. How many legs do 5 bugs have?`, ans:30, wrong:40, dots:{rows:5} }
+        { word:true, text:`A spider has 8 legs, but a bug has 6 legs. How many legs do 5 bugs have?`, ans:30, wrong:[40,24,36], dots:{rows:5} }
       ];
       return qs;
   }}
@@ -167,7 +172,7 @@ function home(){
 }
 
 function start(i, chain){
-  const qs = LEVELS[i].make().map(q => ({...q, opts: shuffle([q.ans, q.wrong])}));
+  const qs = LEVELS[i].make().map(q => ({...q, opts: shuffle([q.ans, ...q.wrong])}));
   state = { lvl:i, chain, qs, k:0, score:0, missed:[], firstTry:true };
   ask();
 }
@@ -223,7 +228,7 @@ function pick(btn, q){
     btn.classList.add("wrong"); btn.disabled = true;
     if(s.firstTry){ s.missed.push(q); s.firstTry = false; }
     fb.className = "fb bad";
-    fb.textContent = "Oops! Try the other one 😊";
+    fb.textContent = "Oops! Try again 😊";
     card.classList.remove("shake"); void card.offsetWidth; card.classList.add("shake");
     document.getElementById("dots").classList.add("show");
     beep(false);
@@ -270,7 +275,7 @@ function finish(){
     </div>`;
   document.getElementById("home").onclick = home;
   if(s.missed.length) document.getElementById("retry").onclick = () => {
-    const qs = shuffle(s.missed).map(q => ({...q, opts: shuffle([q.ans, q.wrong])}));
+    const qs = shuffle(s.missed).map(q => ({...q, opts: shuffle([q.ans, ...q.wrong])}));
     state = { lvl:s.lvl, chain:false, qs, k:0, score:0, missed:[], firstTry:true };
     ask();
   };
