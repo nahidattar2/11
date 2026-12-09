@@ -86,4 +86,13 @@ var u=navigator.userAgent,ios=/iPad|iPhone|iPod/.test(u)||(navigator.platform===
 if(ios)m='<b>في الآيباد أو الآيفون (سفاري):</b> اضغطي زر المشاركة <b>⬆️</b> أعلى الشاشة ← <b>إضافة إلى الشاشة الرئيسية</b> ← <b>إضافة</b>.';
 else if(saf)m='<b>في الماك (سفاري):</b> من القائمة العلوية <b>ملف</b> ← <b>إضافة إلى Dock</b>، أو زر المشاركة ⬆️ ← <b>إضافة إلى Dock</b>.';
 else m='<b>في Chrome أو Edge على اللابتوب:</b> اضغطي أيقونة التثبيت 🖥️⬇ في آخر شريط العنوان، أو القائمة <b>⋮</b> ← <b>حفظ ومشاركة</b> ← <b>تثبيت الصفحة كتطبيق</b> ← <b>تثبيت</b>.<br>بعدها تظهر أيقونة «الرياضيات» على سطح المكتب وشريط المهام.';
-ih.innerHTML=m;ih.style.display=ih.style.display==="block"?"none":"block"}})();</script></body></html>
+ih.innerHTML=m;ih.style.display=ih.style.display==="block"?"none":"block"}})();</script><style>.apptools{position:fixed;top:10px;left:10px;z-index:99999;display:flex;gap:6px;font-family:Cairo,Tahoma,sans-serif}
+.apptools button{width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:18px;line-height:38px;padding:0;cursor:pointer;color:#6b45c4}
+.apptools button:active{transform:scale(.92)}
+.apptoast{position:fixed;top:56px;left:10px;z-index:99999;background:#6b45c4;color:#fff;font-family:Cairo,Tahoma,sans-serif;font-weight:700;font-size:14px;padding:6px 14px;border-radius:12px;opacity:0;transition:.3s;pointer-events:none}
+.apptoast.on{opacity:1}</style>
+<div class="apptools"><button title="تحديث" aria-label="تحديث" onclick="location.reload()">⟳</button><button title="نسخ الرابط" aria-label="نسخ الرابط" onclick="appCopyLink()">🔗</button></div><div class="apptoast" id="apptoast">تم نسخ الرابط ✓</div>
+<script>function appCopyLink(){var u="https://nahidattar2.github.io/11/tadreeb.html",t=document.getElementById('apptoast');function ok(){t.classList.add('on');setTimeout(function(){t.classList.remove('on')},1600)}
+function fb(){var a=document.createElement('textarea');a.value=u;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();a.setSelectionRange(0,99999);try{document.execCommand('copy')}catch(e){}document.body.removeChild(a);ok()}
+if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(ok,fb);else fb()}</script>
+</body></html>
