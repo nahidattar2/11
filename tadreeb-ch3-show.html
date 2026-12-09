@@ -1,0 +1,184 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="اختبار الفصل ٣">
+<title>عرض اختبار الفصل الثالث — المثلثات المتطابقة</title>
+<style>
+@font-face{font-family:Cairo;src:url(fonts-Cairo.ttf)}
+:root{--pri:#5b2fb0;--tx:#1f1535;--card:#fff;--ok:#1f9a55;--bg:#f4effc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);font-family:Cairo,sans-serif;color:var(--tx)}
+.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:800}
+#top{display:flex;align-items:center;justify-content:space-between;padding:10px 26px;background:linear-gradient(135deg,#2e1a5e,#6a3fc4);color:#fff}
+#top h1{margin:0;font-size:clamp(18px,2vw,26px);font-weight:800}
+#cnt{font-size:clamp(20px,2.2vw,30px);font-weight:800;background:rgba(255,255,255,.18);padding:2px 18px;border-radius:30px}
+#dots{display:flex;gap:8px;justify-content:center;padding:10px}
+#dots i{width:16px;height:16px;border-radius:50%;background:#d9cdf3;cursor:pointer}
+#dots i.on{background:var(--pri);transform:scale(1.25)}
+#dots i.seen{background:#a98ae6}
+#main{max-width:1500px;margin:0 auto;padding:4px 30px 130px}
+#tag{align-self:flex-start}
+#qa{font-size:calc(var(--s,1)*clamp(26px,3vw,48px))}
+#tag{display:inline-block;background:#ead9ff;color:#3b1470;font-weight:800;font-size:.5em;padding:2px 16px;border-radius:14px}
+#q{font-size:1em;font-weight:800;line-height:1.55;margin:.2em 0 .3em}
+#f{font-size:.75em}
+#lay.side{display:grid;grid-template-columns:1fr minmax(0,38%);gap:1em;align-items:center}
+#lay.side #f svg{height:auto!important;width:100%!important;max-height:calc(var(--s,1)*52vh)}
+#lay:not(.side) #o{margin-top:.4em}
+#lay:not(.side){display:flex;flex-direction:column}
+#lay:not(.side) #f{order:2}#lay:not(.side) #rc{display:contents}#lay:not(.side) #o{order:3}
+#f svg{height:calc(var(--s,1)*36vh);width:auto!important;max-width:100%!important}
+.note{text-align:center;font-size:.5em;color:#7a6a99;margin:0}
+table.cmp{margin:10px auto;border-collapse:collapse;font-size:1.05em;min-width:70%}
+table.cmp th{background:var(--pri);color:#fff;padding:10px 24px}
+table.cmp td{border:3px solid #cdb2f6;padding:16px 24px;text-align:center;font-weight:800;background:#fff}
+#o{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin-top:.4em}
+.op{display:flex;align-items:center;gap:18px;background:#fff;border:4px solid #d9cdf3;border-radius:22px;padding:.3em .5em;font-size:.95em;font-weight:800;transition:.3s}
+.op b{flex:none;width:1.6em;height:1.6em;border-radius:50%;background:#ead9ff;color:#3b1470;display:flex;align-items:center;justify-content:center;font-size:.85em}
+.op.ok{border-color:var(--ok);background:#e3f7ea;box-shadow:0 0 0 6px rgba(31,154,85,.25)}
+.op.ok b{background:var(--ok);color:#fff}
+.op.dim{opacity:.35}
+#e{display:none;margin-top:20px;background:#fff;border-right:10px solid var(--ok);border-radius:18px;padding:.35em .6em;font-size:.7em;font-weight:700;line-height:1.7}
+#e.show{display:block}
+#e h3{margin:0 0 4px;color:var(--ok);font-size:1em}
+#bar{position:fixed;bottom:0;left:0;right:0;display:flex;gap:16px;justify-content:center;padding:14px;background:rgba(244,239,252,.95)}
+#bar button{font-family:Cairo;font-size:clamp(20px,2vw,28px);font-weight:800;border:0;border-radius:18px;padding:10px 30px;cursor:pointer;background:#ead9ff;color:#3b1470}
+#bar #show{background:linear-gradient(135deg,#c2185b,#e0559a 55%,#f48fc4);color:#fff}
+#bar #nx{background:var(--pri);color:#fff}
+#bar button:disabled{opacity:.35;cursor:default}
+#fs{position:fixed;top:64px;left:14px;font-size:22px;background:#fff;border:2px solid #cdb2f6;border-radius:12px;cursor:pointer;padding:2px 10px}
+#end{display:none;text-align:center;padding-top:10vh}
+#end h2{font-size:clamp(40px,5vw,80px);color:var(--pri);margin:0}
+#end p{font-size:clamp(24px,2.5vw,36px);font-weight:700}
+
+body.big #top,body.big #dots{display:none}
+body.big #fs{top:8px}
+@media (max-width:760px){
+ #main{padding:4px 12px 110px}
+ #top{padding:8px 12px}#top h1{font-size:15px}#cnt{font-size:16px}
+ #fs{top:56px;left:8px}
+ #o{grid-template-columns:1fr}
+ #lay.side{display:flex;flex-direction:column}#lay.side #f{order:-1}#lay.side #f svg{max-height:calc(var(--s,1)*30vh)}
+ #qa{font-size:calc(var(--s,1)*clamp(22px,6vw,34px))}
+ #bar{gap:8px;padding:10px;padding-bottom:max(10px,env(safe-area-inset-bottom))}
+ #bar button{font-size:17px;padding:10px 14px}
+}
+@media (max-height:500px) and (orientation:landscape){#qa{font-size:calc(var(--s,1)*clamp(18px,3.6vh,30px))}#bar{padding:6px}#bar button{font-size:16px;padding:6px 18px}}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.7em;line-height:1.05;margin:0 2px}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 2px}
+#tag{display:none!important}
+.ov{display:inline-block;border-top:.09em solid currentColor;line-height:1.05;padding-top:.04em}
+#lay.one #o{grid-template-columns:1fr}
+#lay.side{grid-template-columns:1fr minmax(0,33%)}
+</style></head><body>
+<div id="top"><h1>اختبار الفصل الثالث — المثلثات المتطابقة</h1><span id="cnt"></span></div>
+<button id="fs" title="ملء الشاشة">⛶</button>
+<div id="dots"></div>
+<div id="main"><div id="qa" style="--s:1"><div id="lay"><div id="rc"><span id="tag"></span><div id="q"></div><div id="o"></div></div><div id="f"></div></div><div id="e"></div></div>
+<div id="end"><h2>انتهت الأسئلة 🌟</h2><p>أحسنتنّ يا موهوبات! راجعن الأسئلة التي أخطأتنّ فيها 💜</p></div></div>
+<div id="bar"><button id="pv">→ السابق</button><button id="show">✅ إظهار الإجابة</button><button id="nx">التالي ←</button></div>
+<script>
+function L(s){return '<span class="ltr">'+s+'</span>'}
+function OL(s){return '<span class="ltr"><span class="ov">'+s+'</span></span>'}
+function FR(a,b){return '<span class="fr"><span>'+a+'</span><span>'+b+'</span></span>'}
+var SV=function(vb,w){return '<svg viewBox="'+vb+'" style="direction:ltr;max-width:'+(w||420)+'px" font-family="Cairo,sans-serif" font-size="15" font-weight="700" fill="none" stroke-linecap="round">'};
+var S='stroke="#5b2fb0" stroke-width="2.6"', T='fill="#1f1535" stroke="none"';
+function tk(x1,y1,x2,y2,n){var mx=(x1+x2)/2,my=(y1+y2)/2,dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,px=-uy,py=ux,o='';for(var i=0;i<n;i++){var s=(i-(n-1)/2)*5,cx=mx+ux*s,cy=my+uy*s;o+='<line x1="'+(cx-px*7)+'" y1="'+(cy-py*7)+'" x2="'+(cx+px*7)+'" y2="'+(cy+py*7)+'" stroke="#1f1535" stroke-width="2"/>'}return o}
+function arc(cx,cy,a1,a2,r){var p=function(a){return [cx+r*Math.cos(a*Math.PI/180),cy-r*Math.sin(a*Math.PI/180)]},s=p(a1),e=p(a2),lg=Math.abs(a2-a1)>180?1:0;return '<path d="M'+s[0]+','+s[1]+' A'+r+','+r+' 0 '+lg+' 0 '+e[0]+','+e[1]+'" stroke="#1f1535" stroke-width="1.8"/>'}
+function arcs(cx,cy,a1,a2,r,n){var o='';for(var i=0;i<n;i++)o+=arc(cx,cy,a1,a2,r+i*5);return o}
+function ra(x,y,dx1,dy1,dx2,dy2){var s=11;return '<path d="M'+(x+dx1*s)+','+(y+dy1*s)+' L'+(x+dx1*s+dx2*s)+','+(y+dy1*s+dy2*s)+' L'+(x+dx2*s)+','+(y+dy2*s)+'" stroke="#1f1535" stroke-width="1.6"/>'}
+function tx(x,y,t,a){return '<text x="'+x+'" y="'+y+'" '+T+(a?' text-anchor="'+a+'"':'')+'>'+t+'</text>'}
+function ang(ax,ay,bx,by){return Math.atan2(-(by-ay),bx-ax)*180/Math.PI}
+var F46=SV('0 0 270 160',460)+'<line x1="10" y1="90" x2="255" y2="90" '+S+'/><path d="M10,90 l10,-5 v10 z" fill="#5b2fb0" stroke="none"/>'
+ +'<polygon points="70,90 93.4,25.7 170,90" '+S+'/><line x1="170" y1="90" x2="230" y2="140.4" '+S+'/><line x1="230" y1="90" x2="230" y2="140.4" '+S+'/>'
+ +tk(93.4,25.7,170,90,1)+tk(70,90,170,90,1)+ra(230,90,-1,0,0,1)
+ +tx(30,82,'110°')+tx(92,48,'1')+tx(186,82,'2')+tx(218,128,'3')+'</svg>';
+var Q=[
+{q:'صنّفي المثلث المجاور وفقًا لزواياه وأضلاعه.',
+ f:SV('0 0 200 150',300)+'<polygon points="25,15 25,135 185,135" '+S+'/>'+ra(25,135,1,0,0,-1)+arc(185,135,180,143,28)+tx(128,126,'45°')+'</svg>',
+ o:['قائم الزاوية ومختلف الأضلاع','قائم الزاوية ومتطابق الضلعين','حاد الزوايا ومتطابق الضلعين','منفرج الزاوية ومتطابق الضلعين'],a:1},
+{q:'إحداثيات رؤوس '+L('△EFG')+' هي: '+L('E(−3, 3), F(1, −1), G(−3, −5)')+'. ما أطوال أضلاعه وما تصنيفه وفقًا لأضلاعه؟',
+ o:[L('EF = FG = 4√2 , EG = 8')+'؛ متطابق الضلعين',L('EF = FG = 4√2 , EG = 8')+'؛ مختلف الأضلاع',L('EF = FG = EG = 8')+'؛ متطابق الأضلاع',L('EF = 4√2 , FG = 8 , EG = 4')+'؛ مختلف الأضلاع'],a:0},
+{q:'إذا كان '+L('△ABC')+' المجاور متطابق الأضلاع، فما قيمة '+L('x')+' وطول ضلعه؟',
+ f:SV('0 0 260 165',380)+'<polygon points="50,130 130,20 210,130" '+S+'/>'+tx(130,14,'B','middle')+tx(36,140,'A')+tx(216,140,'C')+tx(80,70,'10x − 6','end')+tx(180,70,'7x + 3')+tx(130,155,'8x','middle')+'</svg>',
+ o:[L('x = 3')+'، طول الضلع '+L('27'),L('x = 9')+'، طول الضلع '+L('72'),L('x = 3')+'، طول الضلع '+L('24'),L('x = 4')+'، طول الضلع '+L('34')],a:2},
+{q:'استعملي الشكل المجاور: ما '+L('m∠1')+'؟',f:F46,o:[L('40°'),L('55°'),L('110°'),L('70°')],a:3},
+{q:'استعملي الشكل المجاور: ما '+L('m∠2')+'؟',f:F46,o:[L('40°'),L('140°'),L('70°'),L('110°')],a:1},
+{q:'استعملي الشكل المجاور: ما '+L('m∠3')+'؟',f:F46,o:[L('50°'),L('40°'),L('70°'),L('90°')],a:0},
+{q:'الشكل الرباعي '+L('MNQP')+' يتكوّن من مثلثين متطابقين، و '+OL('NP')+' تنصّف كلًّا من '+L('∠N')+' و '+L('∠P')+'. إذا كان '+L('m∠N = 50°')+' و '+L('m∠P = 100°')+'، فما '+L('m∠M')+'؟',
+ f:SV('0 0 160 190',230)+'<polygon points="80,15 25,95 80,170 135,95" '+S+'/><line x1="80" y1="15" x2="80" y2="170" '+S+'/>'+tx(80,11,'N','middle')+tx(10,100,'M')+tx(141,100,'Q')+tx(80,186,'P','middle')+'</svg>',
+ o:[L('25°'),L('50°'),L('60°'),L('105°')],a:3},
+{q:'إذا كان '+L('△DJL ≅ △EGS')+'، فما القطعة المستقيمة التي تناظر '+OL('DL')+'؟',o:[OL('EG'),OL('ES'),OL('GS'),OL('GL')],a:1},
+{q:'ما المثلثان المتطابقان في الشكل المجاور؟',
+ f:SV('0 0 240 160',340)+'<line x1="30" y1="20" x2="30" y2="140" '+S+'/><line x1="210" y1="20" x2="210" y2="140" '+S+'/><line x1="30" y1="20" x2="120" y2="50" '+S+'/><line x1="210" y1="20" x2="120" y2="50" '+S+'/><line x1="30" y1="140" x2="120" y2="50" '+S+'/><line x1="210" y1="140" x2="120" y2="50" '+S+'/>'
+ +tk(30,20,120,50,1)+tk(210,20,120,50,1)+tk(30,20,30,140,2)+tk(210,20,210,140,2)+tk(30,140,120,50,3)+tk(210,140,120,50,3)+tx(18,18,'A')+tx(214,18,'C')+tx(120,40,'B','middle')+tx(16,152,'E')+tx(214,152,'D')+'</svg>',
+ o:[L('△ABC ≅ △EBD'),L('△AEB ≅ △CBD'),L('△ABE ≅ △CBD'),L('△ABE ≅ △CDB')],a:2},
+{q:'أيُّ عبارات التطابق الآتية صحيحة للمثلثين المتطابقين في الشكل المجاور؟',
+ f:SV('0 0 300 170',420)+'<polygon points="25,25 125,25 75,150" '+S+'/><polygon points="230,15 195,135 280,140" '+S+'/>'
+ +tk(25,25,125,25,2)+tk(195,135,280,140,2)+tk(25,25,75,150,1)+tk(195,135,230,15,1)+tk(125,25,75,150,3)+tk(280,140,230,15,3)
+ +arcs(25,25,ang(25,25,75,150),0,14,3)+arcs(195,135,ang(195,135,280,140),ang(195,135,230,15),14,3)
+ +tx(12,20,'D')+tx(130,20,'F')+tx(75,166,'G','middle')+tx(230,11,'C','middle')+tx(181,140,'B')+tx(285,148,'A')+'</svg>',
+ o:[L('△ABC ≅ △DFG'),L('△ABC ≅ △GFD'),L('△ABC ≅ △FDG'),L('△ABC ≅ △FGD')],a:2},
+{q:'إذا كان '+L('△CJW ≅ △AGS')+'، و '+L('m∠A = 50°')+'، و '+L('m∠J = 45°')+'، و '+L('m∠S = (16x + 5)°')+'، فما قيمة '+L('x')+'؟',
+ f:SV('0 0 330 150',460)+'<polygon points="20,125 105,20 112,125" '+S+'/><polygon points="160,125 250,20 257,125" '+S+'/>'
+ +tk(20,125,112,125,3)+tk(160,125,257,125,3)+tk(105,20,112,125,2)+tk(250,20,257,125,2)
+ +arc(105,20,ang(105,20,20,125),ang(105,20,112,125),22)+tx(96,58,'45°')+arc(160,125,0,ang(160,125,250,20),26)+tx(184,119,'50°')+arc(257,125,ang(257,125,250,20),180,18)
+ +tx(8,138,'C')+tx(103,14,'J')+tx(115,140,'W')+tx(146,138,'A')+tx(248,14,'G')+tx(258,140,'S')+tx(262,108,'(16x + 5)°')+'</svg>',
+ o:[L('5'),L('6'),L('11.875'),L('17.5')],a:0},
+{q:'في الشكل المجاور، إذا كان '+OL('EG')+' ≅ '+OL('JA')+' و '+L('∠EGA ≅ ∠JAG')+'، فما المسلّمة التي تثبت أن '+L('△EGA ≅ △JAG')+'؟',
+ f:SV('0 0 300 160',440)+'<line x1="25" y1="18" x2="60" y2="140" '+S+'/><line x1="275" y1="18" x2="240" y2="140" '+S+'/><line x1="60" y1="140" x2="240" y2="140" '+S+'/><line x1="25" y1="18" x2="240" y2="140" '+S+'/><line x1="275" y1="18" x2="60" y2="140" '+S+'/>'
+ +tk(25,18,60,140,1)+tk(275,18,240,140,1)+arc(60,140,0,ang(60,140,25,18),20)+arc(240,140,ang(240,140,275,18),180,20)
+ +tx(12,16,'E')+tx(280,16,'J')+tx(48,156,'G')+tx(244,156,'A')+tx(150,70,'N','middle')+'</svg>',
+ o:['SSS','SAS','ASA','AAS'],a:1},
+{wide:1,q:'في الشكل الآتي، ودون اكتشاف تطابق أيّ أضلاع أو زوايا أخرى، أيُّ مثلثين يمكنك إثبات تطابقهما مستعملةً مسلّمة SAS؟',
+ f:(function(){var o=SV('0 0 420 130',560),lab=[['B','A','C'],['E','D','F'],['Y','X','Z'],['N','M','O']];for(var k=0;k<4;k++){var x=15+k*105,t=[x+10,12],r=[x+10,110],c=[x+75,110];o+='<polygon points="'+t+' '+r+' '+c+'" '+S+'/>'+ra(r[0],r[1],1,0,0,-1);
+ if(k<2)o+=tk(t[0],t[1],r[0],r[1],2)+tk(r[0],r[1],c[0],c[1],1);else o+=tk(t[0],t[1],c[0],c[1],3)+tk(r[0],r[1],c[0],c[1],2);
+ o+=tx(t[0]-4,t[1]+2,lab[k][0],'end')+tx(r[0]-4,r[1]+16,lab[k][1],'end')+tx(c[0]+2,c[1]+16,lab[k][2])}return o+'</svg>'})(),
+ o:[L('△XYZ ≅ △MNO'),L('△ABC ≅ △XYZ'),L('△DEF ≅ △MNO'),L('△ABC ≅ △DEF')],a:3},
+{q:L('△KLM')+' في الشكل المجاور متطابق الضلعين و '+L('∠1 ≅ ∠2')+'. ما النظرية التي تثبت أن '+L('∠LKP ≅ ∠LMN')+'، وما المسلّمة التي تثبت أن '+L('△LKP ≅ △LMN')+'؟',
+ f:SV('0 0 300 150',440)+'<polygon points="20,125 150,20 280,125" '+S+'/><line x1="150" y1="20" x2="110" y2="125" '+S+'/><line x1="150" y1="20" x2="190" y2="125" '+S+'/>'
+ +tk(20,125,150,20,1)+tk(280,125,150,20,1)+arc(110,125,ang(110,125,150,20),180,15)+arc(190,125,0,ang(190,125,150,20),15)
+ +tx(6,132,'K')+tx(285,132,'M')+tx(150,14,'L','middle')+tx(106,142,'P')+tx(186,142,'N')+tx(92,118,'1')+tx(200,118,'2')+'</svg>',
+ o:['نظرية المثلث المتطابق الضلعين؛ AAS','نظرية المثلث المتطابق الضلعين؛ SSS','نظرية الزاويتين المتبادلتين داخليًا؛ AAS','عكس نظرية المثلث المتطابق الضلعين؛ SAS'],a:0},
+{q:'في الشكل المجاور، إذا كان '+L('△MLT ≅ △MNT')+'، فأيُّ العبارات الآتية تُستعمل لإثبات أن '+L('∠1 ≅ ∠2')+'؟',
+ f:SV('0 0 180 160',250)+'<polygon points="90,18 20,135 160,135" '+S+'/><line x1="90" y1="18" x2="90" y2="135" '+S+'/>'+tx(90,13,'M','middle')+tx(6,140,'L')+tx(164,140,'N')+tx(90,152,'T','middle')+tx(80,48,'1')+tx(94,48,'2')+'</svg>',
+ o:['تعريف المثلث المتطابق الضلعين','تعريف العمود','العناصر المتناظرة في المثلثين المتطابقين متطابقة','تعريف منصّف الزاوية'],a:2},
+{q:'طُويت ورقة مستطيلة أبعادها '+L('8 in')+' في '+L('16 in')+' نصفين لتكوّن مربعًا، ثم طُويت ثانيةً حول قطرها لتكوّن مثلثًا. ما قياسات زوايا المثلث؟',
+ o:[L('30°, 60°, 90°'),L('60°, 60°, 60°'),L('30°, 75°, 75°'),L('45°, 45°, 90°')],a:3},
+{q:'ما '+L('m∠1')+' في الشكل المجاور؟',
+ f:SV('0 0 260 180',380)+'<polygon points="15,165 230,165 230,15" '+S+'/><line x1="230" y1="165" x2="122.5" y2="90" '+S+'/>'+ra(230,165,-1,0,0,-1)
+ +tk(15,165,122.5,90,1)+tk(122.5,90,230,15,1)+tk(230,165,122.5,90,1)+arc(15,165,0,ang(15,165,230,15),30)+tx(50,158,'40°')+tx(218,48,'1')+'</svg>',
+ o:[L('40°'),L('50°'),L('45°'),L('80°')],a:1},
+{q:'ما قيمة '+L('x')+' في الشكل المجاور؟',
+ f:SV('0 0 260 150',360)+'<polygon points="20,130 140,130 80,26" '+S+'/>'+tk(20,130,140,130,1)+tk(20,130,80,26,1)+tk(140,130,80,26,1)+arc(140,130,ang(140,130,80,26),180,18)+tx(152,128,'(10x + 20)°')+'</svg>',
+ o:[L('6'),L('8'),L('16'),L('4')],a:3},
+{q:L('△ABC')+' متطابق الضلعين، وطول قاعدته '+OL('AB')+' يساوي '+L('b')+' وحدة. أيٌّ مما يأتي إحداثيات مناسبة لرؤوسه في المستوى الإحداثي؟',
+ o:[L('A(0, 0) , B(b, 0) , C('+FR('b','2')+', c)'),L('A(0, 0) , B(b, 0) , C(b, c)'),L('A(0, 0) , B(2b, 0) , C('+FR('b','2')+', c)'),L('A(0, 0) , B(b, 0) , C(c, '+FR('b','2')+')')],a:0},
+{q:'في الشكل المجاور، '+OL('CP')+' تصل الرأس '+L('C')+' في المثلث المتطابق الضلعين والقائم الزاوية '+L('△ABC')+' مع '+L('P')+' نقطة منتصف '+OL('AB')+'. ما إحداثيا '+L('P')+'، وما العلاقة بين '+OL('AB')+' و '+OL('CP')+'؟',
+ f:SV('0 0 230 170',320)+'<line x1="15" y1="135" x2="215" y2="135" stroke="#1f1535" stroke-width="1.6"/><line x1="45" y1="160" x2="45" y2="8" stroke="#1f1535" stroke-width="1.6"/><path d="M215,135 l-8,-4 v8 z M45,8 l-4,8 h8 z" fill="#1f1535" stroke="none"/>'
+ +'<line x1="45" y1="30" x2="150" y2="135" '+S+'/><line x1="45" y1="135" x2="97.5" y2="82.5" '+S+'/>'+ra(45,135,1,0,0,-1)
+ +tx(52,30,'A(0, b)')+tx(150,153,'B(b, 0)','middle')+tx(40,153,'C(0, 0)','middle')+tx(103,80,'P')+tx(208,125,'x')+tx(52,16,'y')+'</svg>',
+ o:[L('P('+FR('b','2')+', '+FR('b','2')+')')+'؛ '+L('AB = CP'),L('P('+FR('b','2')+', '+FR('b','2')+')')+'؛ '+L('AB = 2CP'),L('P(b, b)')+'؛ '+L('AB = 2CP'),L('P('+FR('b','2')+', 0)')+'؛ '+L('CP = 2AB')],a:1}
+];
+var EXP=["في المثلث زاوية قائمة <span class=\"ltr\">90°</span>، إذن هو <b>قائم الزاوية</b>.<br>الزاوية الثالثة <span class=\"ltr\">= 180° − 90° − 45° = 45°</span>.<br>زاويتان متطابقتان (<span class=\"ltr\">45°</span> و <span class=\"ltr\">45°</span>)، إذن الضلعان المقابلان لهما متطابقان، فهو <b>متطابق الضلعين</b>.", "<span class=\"ltr\">EF = √((1 + 3)² + (−1 − 3)²) = √(16 + 16) = √32 = 4√2</span><br><span class=\"ltr\">FG = √((−3 − 1)² + (−5 + 1)²) = √(16 + 16) = 4√2</span><br><span class=\"ltr\">EG = √((−3 + 3)² + (−5 − 3)²) = √64 = 8</span><br>ضلعان متساويان (<span class=\"ltr\">EF = FG</span>)، إذن المثلث <b>متطابق الضلعين</b>.", "نساوي ضلعين: <span class=\"ltr\">10x − 6 = 7x + 3</span><br><span class=\"ltr\">3x = 9 ⇐ x = 3</span><br>طول الضلع <span class=\"ltr\">= 8x = 8(3) = 24</span>، وللتحقق: <span class=\"ltr\">10(3) − 6 = 24</span> و <span class=\"ltr\">7(3) + 3 = 24</span> ✓", "الزاوية الداخلية المجاورة للزاوية <span class=\"ltr\">110°</span> <span class=\"ltr\">= 180° − 110° = 70°</span>.<br>الضلعان المعلَّمان متطابقان، فالزاويتان المقابلتان لهما متطابقتان.<br>إذن <span class=\"ltr\">m∠1 = 70°</span>.", "الزاوية الثالثة في المثلث <span class=\"ltr\">= 180° − 70° − 70° = 40°</span>.<br><span class=\"ltr\">∠2</span> تكمّل هذه الزاوية على المستقيم: <span class=\"ltr\">m∠2 = 180° − 40° = 140°</span>.", "الزاوية المقابلة بالرأس للزاوية <span class=\"ltr\">40°</span> قياسها <span class=\"ltr\">40°</span>، وهي في المثلث القائم.<br><span class=\"ltr\">m∠3 = 90° − 40° = 50°</span>.", "<span class=\"ltr\">m∠MNP = 50° ÷ 2 = 25°</span><br><span class=\"ltr\">m∠MPN = 100° ÷ 2 = 50°</span><br>في <span class=\"ltr\">△MNP</span>: <span class=\"ltr\">m∠M = 180° − 25° − 50° = 105°</span>", "نطابق الرؤوس بالترتيب: <span class=\"ltr\">D ↔ E</span> ، <span class=\"ltr\">J ↔ G</span> ، <span class=\"ltr\">L ↔ S</span><br>إذن <span class=\"ltr\">DL</span> تناظر <span class=\"ltr\">ES</span>.", "من علامات الشكل: <span class=\"ltr\">AB ≅ CB</span> ، <span class=\"ltr\">BE ≅ BD</span> ، <span class=\"ltr\">AE ≅ CD</span><br>نرتّب الرؤوس المتناظرة: <span class=\"ltr\">A ↔ C</span> ، <span class=\"ltr\">B ↔ B</span> ، <span class=\"ltr\">E ↔ D</span><br>إذن <span class=\"ltr\">△ABE ≅ △CBD</span> بالمسلّمة SSS.", "نطابق علامات الزوايا: الزاوية بقوس واحد ↔ قوس واحد، وقوسين ↔ قوسين، وثلاثة ↔ ثلاثة.<br>نطابق علامات الأضلاع بالطريقة نفسها، فنجد: <span class=\"ltr\">A ↔ F</span> ، <span class=\"ltr\">B ↔ D</span> ، <span class=\"ltr\">C ↔ G</span><br>إذن <span class=\"ltr\">△ABC ≅ △FDG</span>.", "<span class=\"ltr\">∠C ↔ ∠A</span> إذن <span class=\"ltr\">m∠C = 50°</span><br>في <span class=\"ltr\">△CJW</span>: <span class=\"ltr\">m∠W = 180° − 50° − 45° = 85°</span><br><span class=\"ltr\">∠W ↔ ∠S</span> إذن <span class=\"ltr\">16x + 5 = 85</span><br><span class=\"ltr\">16x = 80 ⇐ x = 5</span>", "<span class=\"ltr\">EG ≅ JA</span> (معطى) — ضلع<br><span class=\"ltr\">∠EGA ≅ ∠JAG</span> (معطى) — الزاوية المحصورة بين الضلعين<br><span class=\"ltr\">GA ≅ AG</span> (ضلع مشترك) — ضلع<br>ضلع – زاوية محصورة – ضلع ⇐ المسلّمة <b>SAS</b>.", "في <span class=\"ltr\">△ABC</span> و <span class=\"ltr\">△DEF</span>: الساقان المتطابقان معلَّمان، والزاوية القائمة محصورة بينهما.<br>في <span class=\"ltr\">△XYZ</span> و <span class=\"ltr\">△MNO</span> المعطى ساق ووتر، والزاوية القائمة غير محصورة بينهما، فلا تصلح SAS.<br>إذن <span class=\"ltr\">△ABC ≅ △DEF</span>.", "<span class=\"ltr\">KL ≅ ML</span> ⇐ زاويتا القاعدة <span class=\"ltr\">∠LKP ≅ ∠LMN</span> (نظرية المثلث المتطابق الضلعين).<br><span class=\"ltr\">∠1 ≅ ∠2</span> (معطى).<br><span class=\"ltr\">KL ≅ ML</span> ضلع غير محصور بين الزاويتين ⇐ المسلّمة <b>AAS</b>.", "<span class=\"ltr\">∠1</span> في <span class=\"ltr\">△MLT</span> و <span class=\"ltr\">∠2</span> في <span class=\"ltr\">△MNT</span> زاويتان متناظرتان (عند الرأس <span class=\"ltr\">M</span>).<br>بما أن المثلثين متطابقان فالعناصر المتناظرة متطابقة ⇐ <span class=\"ltr\">∠1 ≅ ∠2</span>.", "الطيّ الأول يعطي مربعًا <span class=\"ltr\">8 × 8</span>.<br>القطر ينصّف الزاوية القائمة: <span class=\"ltr\">90° ÷ 2 = 45°</span>.<br>المثلث فيه زاوية قائمة وزاويتان <span class=\"ltr\">45°</span>: <span class=\"ltr\">45°, 45°, 90°</span>.", "الزاوية الحادة الأخرى في المثلث القائم <span class=\"ltr\">= 90° − 40° = 50°</span>.<br>القطعتان المعلَّمتان متطابقتان، فالمثلث الصغير عند الرأس العلوي متطابق الضلعين، وزاويتا قاعدته متطابقتان.<br>إذن <span class=\"ltr\">m∠1 = 50°</span>.", "<span class=\"ltr\">10x + 20 = 60</span><br><span class=\"ltr\">10x = 40 ⇐ x = 4</span>", "<span class=\"ltr\">A(0, 0)</span> و <span class=\"ltr\">B(b, 0)</span> لأن طول القاعدة <span class=\"ltr\">b</span>.<br>منتصف القاعدة إحداثيه السيني <span class=\"ltr\">b/2</span>.<br><span class=\"ltr\">C</span> فوق المنتصف مباشرة: <span class=\"ltr\">C(b/2, c)</span>.", "<span class=\"ltr\">A(0, b)</span> و <span class=\"ltr\">B(b, 0)</span> ⇐ <span class=\"ltr\">P((0 + b)/2 , (b + 0)/2) = P(b/2, b/2)</span><br><span class=\"ltr\">AB = √(b² + b²) = b√2</span><br><span class=\"ltr\">CP = √((b/2)² + (b/2)²) = b√2 / 2</span><br>إذن <span class=\"ltr\">AB = 2CP</span>."];
+Q.forEach(function(q,i){q.e=EXP[i];q.tg='السؤال '+(i+1)});
+var LET=['A','B','C','D'],i=0,shown=[],N=Q.length;
+var $=function(x){return document.getElementById(x)};
+function dots(){var d=$('dots');d.innerHTML='';for(var k=0;k<N;k++){var e=document.createElement('i');e.className=(k===i?'on':(shown[k]?'seen':''));e.onclick=(function(k){return function(){go(k)}})(k);d.appendChild(e)}}
+function go(k){if(k<0)return;if(k>=N){$('qa').style.display='none';$('end').style.display='block';$('cnt').textContent='✔';$('show').disabled=true;$('nx').disabled=true;i=N;dots();return}
+i=k;$('qa').style.display='';$('end').style.display='none';var q=Q[i];$('cnt').textContent='السؤال '+(i+1)+' من '+N;$('tag').textContent=q.tg;$('q').innerHTML=q.q;$('f').innerHTML=q.f||'';var mx=Math.max.apply(null,q.o.map(function(t){return t.replace(/<[^>]+>/g,'').length}));$('lay').className=(q.f&&!q.wide?'side':'')+(mx>(q.f&&!q.wide?20:30)?' one':'');
+$('o').innerHTML=q.o.map(function(t,j){return '<div class="op" data-j="'+j+'"><b>'+LET[j]+'</b><span>'+t+'</span></div>'}).join('');
+$('e').innerHTML='<h3>الإجابة الصحيحة: ('+LET[q.a]+')</h3>'+(q.e||'');$('e').className='';$('show').disabled=false;$('nx').disabled=false;$('pv').disabled=i===0;
+if(shown[i])reveal();dots();fit();window.scrollTo(0,0)}
+function reveal(){if(i>=N)return;shown[i]=1;var q=Q[i];[].forEach.call(document.querySelectorAll('.op'),function(e){e.className='op '+(+e.dataset.j===q.a?'ok':'dim')});$('e').className='show';$('show').disabled=true;dots();fit();setTimeout(function(){var r=$('e').getBoundingClientRect();if(r.bottom>innerHeight-$('bar').offsetHeight)window.scrollBy({top:r.bottom-innerHeight+$('bar').offsetHeight+16,behavior:'smooth'})},50)}
+$('show').onclick=reveal;$('nx').onclick=function(){go(i+1)};$('pv').onclick=function(){go(i-1)};
+function isFs(){return document.fullscreenElement||document.webkitFullscreenElement||document.body.classList.contains('big')}
+$('fs').onclick=function(){var d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;
+if(isFs()){document.body.classList.remove('big');var ex=document.exitFullscreen||document.webkitExitFullscreen;if((document.fullscreenElement||document.webkitFullscreenElement)&&ex)ex.call(document);setTimeout(fit,300);return}
+var p=null;try{p=rq?rq.call(d):null}catch(e){p=null}
+var fb=function(){document.body.classList.add('big');window.scrollTo(0,1);setTimeout(fit,300)};
+if(!rq)fb();else if(p&&p.catch)p.catch(fb);setTimeout(function(){if(!document.fullscreenElement&&!document.webkitFullscreenElement)fb();else fit()},400)};
+document.addEventListener('fullscreenchange',function(){setTimeout(fit,200)});document.addEventListener('webkitfullscreenchange',function(){setTimeout(fit,200)});
+document.addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft'||ev.key==='PageDown')go(i+1);else if(ev.key==='ArrowRight'||ev.key==='PageUp')go(i-1);else if(ev.key===' '||ev.key==='Enter'){ev.preventDefault();if(i<N&&!shown[i])reveal();else go(i+1)}});
+function fit(){var qa=$('qa'),av=innerHeight-$('top').offsetHeight-$('dots').offsetHeight-$('bar').offsetHeight-12,v=1;qa.style.setProperty('--s',1);
+var hh=function(){return qa.scrollHeight-($('e').className==='show'?$('e').offsetHeight+20:0)};
+while(hh()>av&&v>0.6){v-=0.04;qa.style.setProperty('--s',v)}}
+addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+go(0);
+</script></body></html>
