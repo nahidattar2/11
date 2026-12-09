@@ -31,10 +31,11 @@
 .x{float:left;font-size:22px;border:0;background:#eee8fb;border-radius:50%;width:36px;height:36px;cursor:pointer}
 .mm{direction:ltr;unicode-bidi:isolate;display:inline-block}
 @media(max-width:800px){.dbox{grid-template-columns:1fr}}
-</style></head><body>
-<div class="top"><h1>💬 ملاحظات الطالبات على التصحيح</h1><p>اختبار فصل المثلثات المتطابقة</p></div>
-<div id="lockC" class="lock"><b style="font-size:18px">رمز المعلمة</b><p style="color:#6b5f8c">لعرض أوراق الطالبات</p><input id="code" inputmode="numeric" maxlength="6"><br><button class="btn" id="open">دخول</button><div id="lm" style="color:#c0392b;font-weight:800;margin-top:8px"></div></div>
+</style><style data-cairo-btn>@font-face{font-family:Cairo;src:url(fonts-Cairo.ttf) format("truetype");font-weight:200 1000;font-display:swap}body,button,input,select,textarea,.btn{font-family:Cairo,"Geeza Pro",Tahoma,sans-serif!important}</style></head><body>
+<div class="top"><h1>💬 ملاحظات الطالبات على التصحيح</h1><p id="sub">ملاحظات الطالبات حسب الاختبار</p></div>
+<div id="lockC" class="lock" style="max-width:560px"><b style="font-size:20px">اختاري الاختبار</b><div id="tests" style="display:grid;gap:12px;margin-top:14px"></div><div id="lm" style="color:#c0392b;font-weight:800;margin-top:8px"></div></div>
 <div class="wrap" id="main" style="display:none">
+ <div class="bar"><button id="back" style="font-weight:800">↩ الاختبارات</button></div>
  <div class="bar" id="flt"><button data-f="all" class="on">الكل</button><button data-f="new">⏳ قيد المراجعة</button><button data-f="yes">✅ عُدّلت</button><button data-f="no">لا تعديل</button><span class="kp" id="kp"></span></div>
  <div class="list" id="list"></div>
 </div>
@@ -42,7 +43,7 @@
  <div class="acts"><button class="btn" id="yes" style="background:linear-gradient(180deg,#5fd39a,#1a9e5a)">✅ تستحق التعديل</button><button class="btn" id="no" style="background:linear-gradient(180deg,#b9b0d6,#8a80aa)">❌ لا تعديل</button></div>
  <p style="font-size:13px;color:#8a80aa">بعد قراركِ تظهر النتيجة للطالبة في صفحة الملاحظة. لتعديل الدرجة في جدول الدرجات والتقرير أخبري Claude بأسماء من اعتمدتِ لهن التعديل.</p></div></div></div>
 <script>
-const API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="ملاحظات الطالبات",TEST="المثلثات المتطابقة";
+const API="https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",TAB="ملاحظات الطالبات",TESTS=[{id:"المثلثات المتطابقة",title:"اختبار الفصل ٣: المثلثات المتطابقة",c:"435618"}];let TEST=TESTS[0].id;
 const Q=[{"t": "صنّفي المثلث القائم الذي فيه زاوية 45°", "k": "B", "a": "قائم الزاوية ومتطابق الضلعين", "s": "الزاوية الثالثة = 180° − 90° − 45° = 45°، فيه زاويتان متطابقتان ⇐ ضلعان متطابقان."}, {"t": "أطوال أضلاع △EFG وتصنيفه", "k": "A", "a": "EF = FG = 4√2 , EG = 8؛ متطابق الضلعين", "s": "EF = √(4² + 4²) = 4√2، FG = √(4² + 4²) = 4√2، EG = √(0² + 8²) = 8."}, {"t": "قيمة x وطول ضلع △ABC المتطابق الأضلاع", "k": "C", "a": "x = 3، طول الضلع 24", "s": "10x − 6 = 7x + 3 ⇐ x = 3، والضلع 8(3) = 24."}, {"t": "m∠1", "k": "D", "a": "70°", "s": "الزاوية الداخلية عند الرأس = 180° − 110° = 70°، والضلعان المعلَّمان متطابقان فالزاويتان المقابلتان لهما متطابقتان ⇐ m∠1 = 70°."}, {"t": "m∠2", "k": "B", "a": "140°", "s": "الزاوية الثالثة في المثلث = 180° − 70° − 70° = 40°، و∠2 تكملها على المستقيم ⇐ 180° − 40° = 140°."}, {"t": "m∠3", "k": "A", "a": "50°", "s": "الزاوية المقابلة بالرأس للزاوية 40° في المثلث القائم ⇐ m∠3 = 90° − 40° = 50°."}, {"t": "m∠M في الشكل الرباعي MNQP", "k": "D", "a": "105°", "s": "NP ينصّف ∠N و∠P: m∠MNP = 25°، m∠MPN = 50° ⇐ m∠M = 180° − 25° − 50° = 105°."}, {"t": "القطعة المناظرة لـ DL", "k": "B", "a": "ES", "s": "D↔E و L↔S ⇐ DL يناظر ES."}, {"t": "المثلثان المتطابقان في الشكل", "k": "C", "a": "△ABE ≅ △CBD", "s": "AB ≅ CB، BE ≅ BD، AE ≅ CD ⇐ SSS بترتيب A↔C، B↔B، E↔D."}, {"t": "عبارة التطابق الصحيحة", "k": "C", "a": "△ABC ≅ △FDG", "s": "مطابقة علامات الأضلاع والزوايا: A↔F، B↔D، C↔G."}, {"t": "قيمة x", "k": "A", "a": "5", "s": "m∠S = m∠W = 180° − 50° − 45° = 85° ⇐ 16x + 5 = 85 ⇐ x = 5."}, {"t": "المسلّمة التي تثبت △EGA ≅ △JAG", "k": "B", "a": "SAS", "s": "EG ≅ JA، ∠EGA ≅ ∠JAG، و GA ضلع مشترك ⇐ SAS."}, {"t": "المثلثان المتطابقان بـ SAS", "k": "D", "a": "△ABC ≅ △DEF", "s": "ساقان متطابقتان والزاوية القائمة محصورة بينهما."}, {"t": "النظرية والمسلّمة", "k": "A", "a": "نظرية المثلث المتطابق الضلعين؛ AAS", "s": "KL ≅ ML ⇐ ∠K ≅ ∠M، ومع ∠1 ≅ ∠2 و KL ≅ ML ⇐ AAS."}, {"t": "ما يثبت ∠1 ≅ ∠2", "k": "C", "a": "العناصر المتناظرة في المثلثين المتطابقين متطابقة", "s": "∠1 و∠2 عنصران متناظران في △MLT ≅ △MNT."}, {"t": "زوايا المثلث الناتج من طي الورقة", "k": "D", "a": "45°, 45°, 90°", "s": "طي المربع حول قطره يعطي مثلثًا قائمًا متطابق الضلعين."}, {"t": "m∠1", "k": "B", "a": "50°", "s": "الزاوية 1 هي الزاوية الحادة الأخرى في المثلث القائم ⇐ 90° − 40° = 50°."}, {"t": "قيمة x", "k": "D", "a": "4", "s": "المثلث متطابق الأضلاع فكل زاوية 60° ⇐ 10x + 20 = 60 ⇐ x = 4."}, {"t": "إحداثيات رؤوس المثلث المتطابق الضلعين", "k": "A", "a": "A(0, 0), B(b, 0), C(b/2, c)", "s": "الرأس C يقع فوق منتصف القاعدة."}, {"t": "إحداثيا P والعلاقة بين AB و CP", "k": "B", "a": "P(b/2, b/2) ؛ AB = 2CP", "s": "AB = b√2، CP = √((b/2)² + (b/2)²) = b√2/2 ⇐ AB = 2CP."}];
 const $=i=>document.getElementById(i),AR=n=>String(n).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d]);
 const esc=s=>String(s??"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
@@ -56,10 +57,13 @@ async function blob(n){if(CACHE[n])return CACHE[n];const r=await fetch("notes3/"
  const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:b.slice(0,12)},KEY,b.slice(12));return CACHE[n]=JSON.parse(new TextDecoder().decode(p))}
 const nrm=s=>String(s||"").replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/\s+/g," ").trim();
 let NAMES=null;
-async function unlock(code){$("lm").textContent="جارٍ التحقق…";try{KEY=await derive(code);await blob("آية منصور مساوى");}catch(e){KEY=null;$("lm").textContent="الرمز غير صحيح";return false}
- try{localStorage.setItem("notes-code",code)}catch(e){};$("lockC").style.display="none";$("main").style.display="block";load();setInterval(load,15000);return true}
-$("open").onclick=()=>unlock($("code").value.trim());$("code").onkeydown=e=>{if(e.key==="Enter")$("open").click()};
-try{const c=localStorage.getItem("notes-code");if(c)unlock(c)}catch(e){}
+let TIMER=null;
+async function unlock(t){TEST=t.id;$("lm").textContent="جارٍ الفتح…";try{KEY=await derive(t.c);await blob("آية منصور مساوى");}catch(e){KEY=null;$("lm").textContent="تعذّر فتح أوراق هذا الاختبار";return false}
+ $("lm").textContent="";$("sub").textContent=t.title;$("lockC").style.display="none";$("main").style.display="block";ROWS=[];draw();load();clearInterval(TIMER);TIMER=setInterval(load,15000);return true}
+function showTests(){clearInterval(TIMER);$("main").style.display="none";$("det").style.display="none";$("lockC").style.display="block";$("sub").textContent="ملاحظات الطالبات حسب الاختبار";
+ const box=$("tests");box.innerHTML="";TESTS.forEach(t=>{const b=document.createElement("button");b.className="btn";b.style.cssText="width:100%;font-size:18px;padding:16px;background:linear-gradient(135deg,#c2185b,#e0559a 55%,#f48fc4)";b.innerHTML="📝 "+t.title+' <span id="n-'+t.c+'" style="opacity:.9"></span>';b.onclick=()=>unlock(t);box.appendChild(b)});
+ jsonp(API+"?tab="+encodeURIComponent(TAB)).then(d=>{const r=d.rows||[];TESTS.forEach(t=>{const n=r.filter(x=>x["النوع"]==="ملاحظة"&&x["الاختبار"]===t.id).length,e=document.getElementById("n-"+t.c);if(e)e.textContent="· "+AR(n)+" ملاحظة"})}).catch(()=>{})}
+$("back").onclick=showTests;showTests();
 async function load(){try{const d=await jsonp(API+"?tab="+encodeURIComponent(TAB));const r=d.rows||[];DEC={};
  r.filter(x=>x["النوع"]==="قرار").forEach(x=>DEC[x["رقم الملاحظة"]]=x["القرار"]);
  ROWS=r.filter(x=>x["النوع"]==="ملاحظة"&&x["الاختبار"]===TEST).reverse();draw()}catch(e){}}
