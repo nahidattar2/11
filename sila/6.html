@@ -166,6 +166,7 @@ function home(){
           </button>`).join("")}
       </div>
       <button class="big" id="all">Play all levels ▶</button>
+      <a href="index.html" style="display:block;text-align:center;margin-top:14px;color:#8a5cf6;font-weight:700;font-size:18px;text-decoration:none">⬅ All games</a>
     </div>`;
   app.querySelectorAll(".lvl").forEach(b => b.onclick = () => start(+b.dataset.i, false));
   document.getElementById("all").onclick = () => start(0, true);
