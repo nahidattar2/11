@@ -137,4 +137,11 @@ function drawRace(){if(!RT||!RD)return;var w0=wkStart(),now=new Date(),wt=weekTe
  el.innerHTML='<h2 class="gold">👋 أهلًا '+esc(two(localStorage.getItem("ka-name")).split(" ")[0])+' — أسبوعكِ</h2><div class="mg"><div><b>'+ar(mq)+'</b><small>سؤالًا حللتِها</small></div><div><b>'+ar(m?m.ok:0)+'</b><small>إجابة صحيحة</small></div><div><b>'+(rk?ar(rk)+"/"+ar(L.length):"—")+'</b><small>ترتيبكِ</small></div><div><b>'+ar(gp)+'٪</b><small>من هدف الأسبوع</small></div></div><p class="msg">'+msg+'</p>'}
 function loadRace(){["متابعة تدريب كاوست","سؤال اليوم كاوست"].forEach(function(tab,i){var cb="kr"+i+Date.now(),sc=document.createElement("script");window[cb]=function(d){delete window[cb];sc.remove();if(i)RD=(d&&d.rows)||[];else RT=(d&&d.rows)||[];drawRace()};sc.onerror=function(){sc.remove();if(i)RD=[];else RT=[];drawRace()};sc.src=API+"?tab="+encodeURIComponent(tab)+"&callback="+cb+"&_="+Date.now();document.body.appendChild(sc)})}
 load();loadDQ();loadRace();setInterval(function(){load();loadDQ();loadRace()},60000);
-</script><script src="shell.js?v=4"></script></body></html>
+</script><script src="shell.js?v=4"></script><!--back-btn--><style data-back-btn>#stBack{direction:rtl;position:fixed;bottom:14px;right:14px;z-index:99999;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#5a2ec0,#4a22a3);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:800 15px Cairo,Tahoma,sans-serif;box-shadow:0 6px 18px rgba(74,34,163,.35);cursor:pointer}#stBack:hover{filter:brightness(1.1)}@media print{#stBack{display:none}}</style>
+<button id="stBack" type="button" aria-label="رجوع">→ رجوع</button>
+<script>(function(){var b=document.getElementById('stBack');if(!b)return;var QUIZ=false,HOME='index.html';
+b.onclick=function(){if(QUIZ&&!confirm('هل تريدين الرجوع؟ إن كان الاختبار مفتوحًا فقد لا تُحفظ إجاباتك.'))return;
+try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+var same=document.referrer&&document.referrer.indexOf(location.origin)===0;
+if(same&&history.length>1){history.back();setTimeout(function(){location.href=HOME},700)}else{location.href=HOME}};})();</script>
+</body></html>

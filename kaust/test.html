@@ -91,4 +91,11 @@ function finish(){clearInterval(tick);var s=0,by={1:[0,0],2:[0,0],3:[0,0]};T.q.f
  '<div class="act" style="justify-content:center"><button class="btn" onclick="start()">↻ أعيدي التدريب</button><a class="btn ghost" href="board.html">📊 لوحة المتابعة</a><a class="btn ghost" href="index.html">🏠 الرئيسية</a></div>'+
  '<div class="rv"><h3 style="color:var(--gold2);margin:18px 0 6px">مراجعة الحلول</h3>'+T.q.map(function(q,i){var ok=ans[i]===q.a;return '<details><summary>'+(ok?'✅':'❌')+' السؤال '+ar(i+1)+' · '+q.tg+'</summary><div class="qt" style="font-size:16px">'+q.q+'</div>'+(q.f||'')+'<div class="box sol"><b>الإجابة ('+LT[q.a]+'): </b>'+q.o[q.a]+'<br>'+q.s+'</div></details>'}).join('')+'</div></div>'}
 intro();
-</script><script src="shell.js?v=4"></script></body></html>
+</script><script src="shell.js?v=4"></script><!--back-btn--><style data-back-btn>#stBack{direction:rtl;position:fixed;bottom:14px;right:14px;z-index:99999;display:inline-flex;align-items:center;gap:6px;background:linear-gradient(135deg,#5a2ec0,#4a22a3);color:#fff;border:0;border-radius:999px;padding:9px 18px;font:800 15px Cairo,Tahoma,sans-serif;box-shadow:0 6px 18px rgba(74,34,163,.35);cursor:pointer}#stBack:hover{filter:brightness(1.1)}@media print{#stBack{display:none}}</style>
+<button id="stBack" type="button" aria-label="رجوع">→ رجوع</button>
+<script>(function(){var b=document.getElementById('stBack');if(!b)return;var QUIZ=true,HOME='index.html';
+b.onclick=function(){if(QUIZ&&!confirm('هل تريدين الرجوع؟ إن كان الاختبار مفتوحًا فقد لا تُحفظ إجاباتك.'))return;
+try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}
+var same=document.referrer&&document.referrer.indexOf(location.origin)===0;
+if(same&&history.length>1){history.back();setTimeout(function(){location.href=HOME},700)}else{location.href=HOME}};})();</script>
+</body></html>
