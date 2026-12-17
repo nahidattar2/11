@@ -74,7 +74,9 @@ async function mine(){if(!NAME)return;try{const d=await jsonp(API+"?tab="+encode
  const m=r.filter(x=>x["النوع"]==="ملاحظة"&&x["الاختبار"]===TEST&&nrm(x["اسم الطالبة"])===nrm(NAME));
  if(!m.length)return;$("mineC").style.display="block";
  $("mine").innerHTML=m.map(x=>{const dd=dec[x["رقم الملاحظة"]];const st=dd==="عُدّلت"?'<span class="st" style="background:#1f9d55">✅ عُدّلت الدرجة</span>':dd==="لا تعديل"?'<span class="st" style="background:#8a80aa">لا تعديل</span>':'<span class="st" style="background:#e0a106">⏳ قيد المراجعة</span>';
-  return `<div><b>السؤال ${AR(x["السؤال"])}</b> · ${x["نوع الملاحظة"]} ${st}</div>`}).join("")}catch(e){}}
+  return `<div><b>السؤال ${AR(x["السؤال"])}</b> · ${x["نوع الملاحظة"]} ${st}</div>`}).join("");
+ const ds=r.filter(x=>x["النوع"]==="قرار"&&x["الاختبار"]===TEST&&nrm(x["اسم الطالبة"])===nrm(NAME));let sc="";for(let i=ds.length-1;i>=0;i--){const v=ds[i]["الدرجة بعد التعديل"];if(v!==""&&v!=null){sc=v;break}}
+ if(sc!==""&&m.some(x=>dec[x["رقم الملاحظة"]]==="عُدّلت"))$("mine").innerHTML+=`<div style="margin-top:8px;padding:10px;border-radius:12px;background:#e8f7ee;color:#16653a;font-weight:900;text-align:center;font-size:19px">درجتكِ بعد التعديل: ${AR(sc)} / ٢٠</div>`}catch(e){}}
 mine();
 $("send").onclick=()=>{const t="";
  if(!A){$("msg").className="msg err";$("msg").textContent="اختاري الحرف الذي اخترتِه في ورقتكِ.";return}

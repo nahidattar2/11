@@ -108,11 +108,12 @@ async function load(fresh){
   document.getElementById("ttl").textContent="متابعة تنفيذ الخطط — "+C.t;
   document.getElementById("sub").textContent="من نفّذت الخطة العلاجية ومن نفّذت الخطة الإثرائية";
   try{
-    const [g,p,o]=await Promise.all([C.quiz?jsonp(GRADES_API+"?quiz="+encodeURIComponent(C.quiz)):Promise.resolve({rows:[]}),
+    const [g,p,o,nt]=await Promise.all([C.quiz?jsonp(GRADES_API+"?quiz="+encodeURIComponent(C.quiz)):Promise.resolve({rows:[]}),
       jsonp(PLANS_API+"?tab="+encodeURIComponent("كل النتائج")+"&ss="+PLANS_SS),
-      jsonp(PLANS_API+"?tab="+encodeURIComponent("فتح تقارير الفصول")).catch(()=>({rows:[]}))]);
+      jsonp(PLANS_API+"?tab="+encodeURIComponent("فتح تقارير الفصول")).catch(()=>({rows:[]})),
+      jsonp(PLANS_API+"?tab="+encodeURIComponent("ملاحظات الطالبات")).catch(()=>({rows:[]}))]);
     const opened=(o.rows||[]).filter(r=>norm(r["فصل الكتاب"])===norm(C.book)).map(r=>({name:r["اسم الطالبة"],cls:r["الفصل"],score:null}));
-    DATA={grades:(g.rows||[]).concat(opened),plans:(p.rows||[]).filter(r=>norm(r["فصل الكتاب"])===norm(C.book))};
+    DATA={grades:(g.rows||[]).concat(opened),plans:(p.rows||[]).filter(r=>norm(r["فصل الكتاب"])===norm(C.book)),adj:(()=>{const last={};(nt.rows||[]).filter(r=>r["النوع"]==="قرار"&&norm(r["الاختبار"])===norm(C.book)).forEach(r=>last[r["رقم الملاحظة"]]=r);const a={};Object.values(last).forEach(r=>{if(r["القرار"]!=="عُدّلت")return;const k=norm(r["اسم الطالبة"]);(a[k]=a[k]||new Set()).add(+r["السؤال"])});return a})()};
     build();
   }catch(e){document.getElementById("app").innerHTML='<div class="empty">تعذّر تحميل النتائج الآن — تأكدي من الاتصال واضغطي «تحديث».</div>'}
 }
@@ -129,7 +130,7 @@ function build(){
     return roster.find(x=>x.c===c&&same(x.n,nm))||roster.find(x=>{if(x.c!==c)return false;const b=norm(x.n).split(" ");if(!tk(a[0],b[0]))return false;let j=1;for(let i=1;i<a.length;i++){while(j<b.length&&!tk(a[i],b[j]))j++;if(j>=b.length)return false;j++}return true})||null};
   // درجات الاختبار تُربط بالأسماء الرسمية فقط (تُهمل الأسماء الإنجليزية وغير المطابقة)
   DATA.grades.forEach(r=>{const nm=String(r.name||"").trim();if(!/[؀-ۿ]/.test(nm))return;const s=match(nm,clsNum(r.cls));
-    if(s&&s.p==null&&r.score!==null){s.p=Math.round(100*(+r.score)/(+r.total||C.total||1));s.full=(+r.score)>=(C.total||+r.total||1e9)}});
+    if(s&&s.p==null&&r.score!==null){const ad=Object.keys(DATA.adj||{}).filter(k=>same(k,nm)).reduce((t,k)=>t+DATA.adj[k].size,0),sc=Math.min(+r.score+ad,C.total||+r.total||1e9);s.p=Math.round(100*sc/(+r.total||C.total||1));s.full=sc>=(C.total||+r.total||1e9)}});
   // درجات كاملة اعتمدتها المعلمة (تصحيح يدوي)
   (FULL_FIX[chId]||[]).forEach(nm=>{const s=roster.find(x=>same(x.n,nm));if(s)s.full=true});
   // سجل الخطط

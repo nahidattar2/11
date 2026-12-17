@@ -52,6 +52,7 @@ input:focus{border-color:#7a68d6}
  </div>
  <div class="card" id="done" style="display:none">
   <div class="who"><b id="nm"></b><span id="cl"></span></div>
+  <div id="adj" style="display:none;margin:10px 0;padding:12px 14px;border-radius:14px;background:#e8f7ee;border:2px solid #7fd3a3;color:#16653a;font-weight:800;line-height:1.7;text-align:center"></div>
   <a class="btn" id="open" target="_blank">فتح التقرير</a>
   <a class="btn g" id="dl">تنزيل التقرير (PDF)</a>
   <a class="btn" href="reports3/model.pdf" target="_blank" style="background:linear-gradient(180deg,#ffd77a 0%,#e0a106 45%,#b97f00 calc(100% - 5px),#7a5400 calc(100% - 5px))">نموذج الإجابة</a>
@@ -86,6 +87,14 @@ function drawPlans(done){if(!PL.length){$("plans").style.display="none";return;}
     const ic=ok?"✅":(p.m==="r"?"🩺":"🚀"),ty=p.m==="r"?"خطة علاجية":"خطة إثرائية";
     return `<a class="pb ${cls}" href="${p.u}"><span class="ic">${ic}</span><span class="tx">${ty}: ${SKN[p.s]||("المهارة "+p.s)}</span>${ok?'<span class="st">نُفّذت ✓</span>':''}</a>`}).join("");
   $("plans").style.display="block";}
+async function showAdj(){if(!ME)return;const box=$("adj");
+  try{const d=await jsonp(PLANS_API+"?tab="+encodeURIComponent("ملاحظات الطالبات"));const me=nrm(ME),rows=(d.rows||[]).filter(r=>r["النوع"]==="قرار"&&nrm(r["اسم الطالبة"])===me&&r["الاختبار"]==="المثلثات المتطابقة");
+    const last={};rows.forEach(r=>last[r["رقم الملاحظة"]]=r);const qs=new Set();Object.values(last).forEach(r=>{if(r["القرار"]==="عُدّلت")qs.add(+r["السؤال"])});
+    let sc="";for(let i=rows.length-1;i>=0;i--){if(rows[i]["الدرجة بعد التعديل"]!==""&&rows[i]["الدرجة بعد التعديل"]!=null){sc=rows[i]["الدرجة بعد التعديل"];break}}
+    if(!qs.size){box.style.display="none";return}
+    const A=n=>String(n).replace(/\d/g,x=>"٠١٢٣٤٥٦٧٨٩"[x]),ql=[...qs].sort((a,b)=>a-b).map(A).join("، ");
+    box.innerHTML="✅ راجعت المعلمة ملاحظتكِ وعُدّلت درجتكِ"+(sc!==""?'<br><span style="font-size:22px">درجتكِ بعد التعديل: '+A(sc)+" / ٢٠</span>":"")+'<br><small style="font-weight:700">أُضيفت درجة '+(qs.size>1?"الأسئلة: ":"السؤال ")+ql+" · الدرجة المكتوبة في ملف التقرير هي الدرجة قبل التعديل</small>";box.style.display="block";
+  }catch(e){}}
 async function refreshPlans(){if(!ME||!PL.length)return;
   try{const d=await jsonp(PLANS_API+"?tab="+encodeURIComponent("كل النتائج")+"&ss="+PLANS_SS);const me=nrm(ME),done={};
     (d.rows||[]).forEach(r=>{if(nrm(r["اسم الطالبة"])!==me||nrm(r["فصل الكتاب"])!==nrm(BOOK))return;
@@ -115,7 +124,7 @@ async function go(){
     const pdf=new Blob([plain.slice(4+ml)],{type:"application/pdf"});
     if(url) URL.revokeObjectURL(url); url=URL.createObjectURL(pdf);
     try{fetch("https://script.google.com/macros/s/AKfycbzsP_TgAj852n0P5ocWo8rg08w5xNAkRzfRI90wo2dyhJKs-eWFqNWIQh3fhhBMtgZqwQ/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({tab:"فتح تقارير الفصول",row:{"فصل الكتاب":"المثلثات المتطابقة","اسم الطالبة":meta.name,"الفصل":meta.cls}})})}catch(e){}
-    ME=meta.name; PL=readPlans(plain.slice(4+ml)); drawPlans(null); refreshPlans();
+    ME=meta.name; PL=readPlans(plain.slice(4+ml)); drawPlans(null); refreshPlans(); showAdj();
     $("nm").textContent=meta.name;window.MECLS=meta.cls;$("qnb").innerHTML=Array.from({length:20},(_,i)=>`<button onclick="openNote(${i+1})" style="font:inherit;cursor:pointer;text-align:center;font-weight:900;color:#4b33b5;background:#f1edff;border:2px solid #d9d0f7;border-radius:10px;padding:6px 0">${String(i+1).replace(/\d/g,d=>"٠١٢٣٤٥٦٧٨٩"[d])}</button>`).join("")+`<a href="tatabuq-note.html?name=${encodeURIComponent(meta.name)}&cls=${encodeURIComponent(meta.cls)}" style="grid-column:1/-1;text-align:center;font-weight:800;color:#d63fa0;margin-top:4px">📋 ملاحظاتي السابقة ونتيجتها</a>`; $("cl").textContent="فصل "+meta.cls;
     $("open").href=url; $("dl").href=url; $("dl").download=meta.name+" - تقرير اختبار المثلثات المتطابقة.pdf";
     $("login").style.display="none"; $("done").style.display="block";
@@ -126,7 +135,7 @@ async function go(){
   $("go").disabled=false;
 }
 $("go").onclick=go; $("id").addEventListener("keydown",e=>{if(e.key==="Enter")go();});
-$("back").onclick=()=>{$("done").style.display="none";$("login").style.display="block";$("viewer").style.display="none";$("id").value="";$("msg").className="msg";};
+$("back").onclick=()=>{$("adj").style.display="none";$("done").style.display="none";$("login").style.display="block";$("viewer").style.display="none";$("id").value="";$("msg").className="msg";};
 </script>
 
 <div id="nmod" style="position:fixed;inset:0;background:rgba(30,15,70,.55);display:none;z-index:50;overflow:auto;padding:14px">
