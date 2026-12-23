@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مراجعة سريعة — الفصل الرابع: العلاقات في المثلث</title><link rel="icon" href="app-icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><style>@font-face{font-family:Cairo;src:url(fonts-Cairo.ttf);font-weight:200 1000;font-display:swap}
+:root{--p:#6a3fc8;--p2:#efe7fd;--pk:#d6408f;--ok:#1b8a4b;--okb:#e2f6ea;--no:#c0392b;--nob:#fde7e4;--tx:#2a1d4a;--mu:#6e6290;--bd:#e2d8f5}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Cairo,sans-serif;color:var(--tx);background:linear-gradient(160deg,#f6f0ff,#fdeef6);min-height:100vh;line-height:1.8}
+.w{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+.back{position:fixed;top:12px;right:12px;z-index:9;background:#fff;color:var(--p);border:2px solid var(--bd);border-radius:999px;padding:4px 16px;font:800 16px Cairo;text-decoration:none;box-shadow:0 4px 14px #6a3fc822}
+.hero{text-align:center;padding:46px 10px 10px}.hero h1{margin:0;font-size:30px;font-weight:900;background:linear-gradient(90deg,var(--p),var(--pk));-webkit-background-clip:text;color:transparent}
+.hero p{margin:2px 0;color:var(--mu);font-weight:700}
+.card{background:#fff;border:1.5px solid var(--bd);border-radius:20px;padding:18px;margin:12px 0;box-shadow:0 6px 20px #6a3fc814}
+.m{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;font-weight:700}
+button,.btn{font:800 18px Cairo;border:0;border-radius:14px;padding:10px 18px;cursor:pointer;background:linear-gradient(135deg,var(--p),var(--pk));color:#fff;text-decoration:none;display:inline-block;text-align:center}
+button.sec{background:var(--p2);color:var(--p)}button:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.chips button{background:#fff;color:var(--p);border:2px solid var(--bd);font-size:16px;padding:6px 14px}.chips button.on{background:var(--p);color:#fff;border-color:var(--p)}
+.tag{display:inline-block;background:var(--p2);color:var(--p);border-radius:999px;padding:0 12px;font-size:14px;font-weight:800}
+.qn{display:inline-grid;place-items:center;min-width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--p),var(--pk));color:#fff;font-weight:900;margin-left:8px}
+.stem{font-size:20px;font-weight:800;margin:10px 0}
+.fig{display:block;max-width:100%;max-height:230px;margin:6px auto 12px;background:#fff;border-radius:10px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#fbf9ff;color:var(--tx);border:2px solid var(--bd);margin:8px 0;font:700 18px Cairo;padding:10px 14px;border-radius:14px}
+.opt b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:10px;background:var(--p2);color:var(--p);flex:none}
+.opt.ok{border-color:var(--ok);background:var(--okb)}.opt.ok b{background:var(--ok);color:#fff}.opt.no{border-color:var(--no);background:var(--nob)}.opt.no b{background:var(--no);color:#fff}
+.sol{border-radius:14px;padding:10px 14px;margin-top:10px}.law{background:#f3edff;border-inline-start:5px solid var(--p)}.stp{background:#fff4fa;border-inline-start:5px solid var(--pk);margin-top:8px}
+.sol h4{margin:0 0 4px;font-size:16px}.sol ul,.sol ol{margin:0;padding-inline-start:22px}.sol li{margin:2px 0}
+.hint{background:#fff6dc;border-inline-start:5px solid #d4a017;border-radius:12px;padding:8px 12px;margin:8px 0;color:#5a4500;font-weight:700}
+.fb{font-weight:900;font-size:19px;margin-top:8px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar{height:10px;background:var(--p2);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--p),var(--pk));transition:width .3s}
+.row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.nav{display:flex;gap:10px;margin-top:14px}.nav>*{flex:1}
+.big{font-size:54px;font-weight:900;text-align:center;margin:0;color:var(--p)}.mu{color:var(--mu);font-weight:700;text-align:center}
+.hide{display:none!important}
+@media print{.back,.chips,.noprint{display:none!important}body{background:#fff}.card{break-inside:avoid;box-shadow:none}}</style><style>.k{display:grid;gap:10px}.k div{background:#fff;border:1.5px solid var(--bd);border-radius:16px;padding:12px 14px;font-weight:700}
+.k b{color:var(--p)}.ch h2{margin:0 0 6px;font-size:22px;color:var(--pk)}.h{display:none;background:var(--p2);border-radius:12px;padding:8px 12px;margin:8px 0;font-weight:700}
+.sol{display:none;background:var(--okb);color:var(--ok);border-radius:12px;padding:10px 12px;margin-top:8px;font-weight:800}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.done{text-align:center;color:var(--mu);font-weight:700;margin-top:18px}</style></head><body><div class="w">
+<div class="hero"><h1>مراجعة سريعة</h1><p>الفصل الرابع: العلاقات في المثلث</p><p class="tag">دقيقتان فقط ⏱️</p></div>
+<div class="card ch"><h2>📌 أهم الأفكار</h2><div class="k"><div><b>الأعمدة المنصفة</b> تلتقي في نقطة تبعد المسافة نفسها عن <b>الرؤوس</b>. <b>منصفات الزوايا</b> تلتقي في نقطة تبعد المسافة نفسها عن <b>الأضلاع</b>.</div><div><b>المتوسطات</b> تلتقي في <b>مركز المثلث</b>، وهو يبعد عن كل رأس <span class="m">2/3</span> طول المتوسط. <b>الارتفاعات</b> تلتقي في ملتقى الارتفاعات.</div><div><b>أكبر زاوية</b> تقابل أطول ضلع، و<b>أصغر زاوية</b> تقابل أقصر ضلع.</div><div><b>متباينة المثلث:</b> مجموع أي ضلعين أكبر من الثالث، فيكون: الفرق &lt; الضلع الثالث &lt; المجموع.</div></div></div>
+<div class="card ch"><h2>🧠 تحدّي الموهوبات</h2><p style="font-weight:800;font-size:19px">مثلث طولا ضلعين فيه <span class="m">5 cm</span> و <span class="m">9 cm</span>. كم عددًا صحيحًا يصلح طولًا للضلع الثالث؟</p><div class="h" id="h0">💡 تلميح 1: استخدمي متباينة المثلث.</div><div class="h" id="h1">💡 تلميح 2: <span class="m">9 − 5 &lt; x &lt; 9 + 5</span></div><div class="h" id="h2">💡 تلميح 3: <span class="m">4 &lt; x &lt; 14</span> ، فعُدّي الأعداد الصحيحة بينهما.</div>
+<div class="row"><button class="sec" id="hb" onclick="hint()">تلميح 💡</button><button onclick="document.getElementById('s').style.display='block'">أظهري الحل</button></div>
+<div class="sol" id="s">✅ الأعداد من <span class="m">5</span> إلى <span class="m">13</span> ، أي <span class="m">9</span> أعداد</div></div>
+<p class="done">بعد المراجعة: حلّي اختبار التدريب القصير (٣ أسئلة) في قسم الاختبارات بمنصة طويق 🌟<br>معلمتكن: ناهد عطار</p>
+</div><script>let hi=0;function hint(){const e=document.getElementById('h'+hi);if(e){e.style.display='block';hi++}if(!document.getElementById('h'+hi))document.getElementById('hb').disabled=true}</script></body></html>
