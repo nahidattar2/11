@@ -34,7 +34,7 @@ button.sec{background:var(--p2);color:var(--p)}button:disabled{opacity:.45;curso
 <div id="start" class="card"><div class="mu" style="margin-bottom:8px">اختاري الأسئلة التي تتدرّبين عليها</div>
 <div class="chips" id="chs"></div>
 <div class="chips" style="margin-top:10px"><button id="shf">🔀 ترتيب عشوائي للأسئلة</button></div>
-<div style="text-align:center;margin-top:16px"><button id="go" style="min-width:220px;font-size:20px">ابدئي التدريب ✏️</button></div>
+<div style="text-align:center;margin-top:16px"><button id="res" class="hide" style="min-width:220px;font-size:20px;background:linear-gradient(135deg,#1f9d6e,#0f7a55);margin:0 4px 8px">▶ أكملي من حيث توقفتِ</button><button id="go" style="min-width:220px;font-size:20px;margin:0 4px 8px">ابدئي التدريب ✏️</button></div>
 <p class="mu" id="best" style="margin:10px 0 0"></p></div>
 <div id="quiz" class="hide"><div class="card"><div class="row"><span class="tag" id="chn"></span><b id="cnt"></b></div><div class="bar"><i id="pb"></i></div><div class="strip noprint" id="strip"></div>
 <div class="stem"><span class="qn" id="qn"></span><span id="qs"></span></div><img class="fig hide" id="qf" alt="شكل السؤال"><div id="ops"></div>
@@ -53,6 +53,11 @@ $("chs").innerHTML=opts.map(([k,t])=>`<button data-k="${k}" class="${k==sel?"on"
 $("chs").onclick=e=>{const b=e.target.closest("button");if(!b)return;sel=b.dataset.k;[...$("chs").children].forEach(x=>x.classList.toggle("on",x===b))};
 $("shf").onclick=()=>{shuf=!shuf;$("shf").classList.toggle("on",shuf)};
 function best(){try{const b=JSON.parse(localStorage.getItem("bankf_best")||"null");if(b)$("best").textContent="أفضل نتيجة لكِ في كل الأسئلة: "+AR(b)+" من ٤٠"}catch(e){}}best();
+function sv(){try{localStorage.setItem("bankf_prog",JSON.stringify({r:round.map(q=>q.n),i,ans}))}catch(e){}}
+function ld(){try{const p=JSON.parse(localStorage.getItem("bankf_prog")||"null");if(p&&p.r&&p.r.length&&p.r.every(n=>D[n-1]))return p}catch(e){}return null}
+function resBtn(){const p=ld();$("res").classList.toggle("hide",!p);if(p)$("res").textContent="▶ أكملي من السؤال "+AR(p.r[p.i])+" ("+AR(Object.keys(p.ans).length)+" من "+AR(p.r.length)+" محلولة)"}
+function resume(){const p=ld();if(!p)return false;round=p.r.map(n=>D[n-1]);i=Math.min(p.i,round.length-1);ans=p.ans||{};$("start").classList.add("hide");$("end").classList.add("hide");$("quiz").classList.remove("hide");show();scrollTo(0,0);return true}
+$("res").onclick=resume;
 function start(q){round=q;if(shuf)round=round.slice().sort(()=>Math.random()-.5);i=0;ans={};$("start").classList.add("hide");$("end").classList.add("hide");$("quiz").classList.remove("hide");show();scrollTo(0,0)}
 $("go").onclick=()=>start(D.filter(q=>sel=="all"||q.ch==sel));
 function show(){const q=round[i];$("chn").textContent=CH[q.ch];$("cnt").textContent=AR(i+1)+" / "+AR(round.length);$("pb").style.width=(100*(i+1)/round.length)+"%";
@@ -60,20 +65,21 @@ function show(){const q=round[i];$("chn").textContent=CH[q.ch];$("cnt").textCont
  $("ht").classList.add("hide");$("ht").innerHTML="💡 "+M(q.l[0]);
  const a=ans[q.n];$("ops").innerHTML=q.o.map((o,k)=>`<button class="opt${a!=null?(k==q.a?" ok":k==a?" no":""):""}" data-k="${k}" ${a!=null?"disabled":""}><b>${L[k]}</b><span>${M(o)}</span></button>`).join("");
  $("strip").style.gridTemplateColumns="repeat("+Math.min(round.length,innerWidth<700?10:20)+",1fr)";$("strip").innerHTML=round.map((x,j)=>{const v=ans[x.n];return `<button data-j="${j}" class="${j==i?"cur":v==null?"":v==x.a?"ok":"no"}">${AR(x.n)}</button>`}).join("");
- fbk();$("pv").disabled=i==0;$("nx").textContent=i==round.length-1?"إنهاء الجولة ✔":"التالي"}
+ fbk();sv();$("pv").disabled=i==0;$("nx").textContent=i==round.length-1?"إنهاء الجولة ✔":"التالي"}
 function fbk(){const q=round[i],a=ans[q.n];if(a==null){$("fb").innerHTML="";return}
  const ok=a==q.a;$("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"✔ أحسنتِ! إجابة صحيحة":"✘ الإجابة الصحيحة: ("+L[q.a]+")"}</div>
  <div class="sol law"><h4>📘 القوانين والنظريات</h4><ul>${q.l.map(x=>"<li>"+M(x)+"</li>").join("")}</ul></div>
  <div class="sol stp"><h4>🪜 خطوات الحل</h4><ol>${q.st.map(x=>"<li>"+M(x)+"</li>").join("")}</ol></div>`}
 $("ops").onclick=e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;ans[round[i].n]=+b.dataset.k;show()};
 $("strip").onclick=e=>{const b=e.target.closest("button");if(!b)return;i=+b.dataset.j;show()};
-$("bk").onclick=e=>{if($("start").classList.contains("hide")){e.preventDefault();$("quiz").classList.add("hide");$("end").classList.add("hide");$("start").classList.remove("hide");best();scrollTo(0,0)}};
+$("bk").onclick=e=>{if($("start").classList.contains("hide")){e.preventDefault();$("quiz").classList.add("hide");$("end").classList.add("hide");$("start").classList.remove("hide");best();resBtn();scrollTo(0,0)}};
 $("hb").onclick=()=>$("ht").classList.toggle("hide");
 $("pv").onclick=()=>{if(i>0){i--;show()}};
 $("nx").onclick=()=>{if(i<round.length-1){i++;show();scrollTo(0,0)}else finish()};
-function finish(){const c=round.filter(q=>ans[q.n]==q.a).length,n=round.length;$("quiz").classList.add("hide");$("end").classList.remove("hide");
+function finish(){try{localStorage.removeItem("bankf_prog")}catch(e){}const c=round.filter(q=>ans[q.n]==q.a).length,n=round.length;$("quiz").classList.add("hide");$("end").classList.remove("hide");
  $("sc").textContent=AR(c)+" / "+AR(n);const p=c/n;$("msg").textContent=p==1?"🌟 ممتاز! أتقنتِ كل الأسئلة":p>=.8?"👏 رائع! راجعي الأخطاء القليلة وستصلين للدرجة الكاملة":p>=.5?"💪 جيد! أعيدي الأسئلة الخاطئة حتى تتقنيها":"🌱 بداية طيبة! راجعي الدليل ثم أعيدي التدريب";
  if(n==40){try{const b=+localStorage.getItem("bankf_best")||0;if(c>b)localStorage.setItem("bankf_best",c)}catch(e){}}
  const w=round.filter(q=>ans[q.n]!=q.a);$("wrong").disabled=!w.length;$("wrong").onclick=()=>start(w);scrollTo(0,0)}
-$("again").onclick=()=>{$("end").classList.add("hide");$("start").classList.remove("hide");best()};
+$("again").onclick=()=>{$("end").classList.add("hide");$("start").classList.remove("hide");best();resBtn()};
+if(!resume())resBtn();
 </script></body></html>
