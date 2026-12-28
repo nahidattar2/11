@@ -25,8 +25,8 @@ button.sec{background:var(--p2);color:var(--p)}button:disabled{opacity:.45;curso
 .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.nav{display:flex;gap:10px;margin-top:14px}.nav>*{flex:1}
 .big{font-size:54px;font-weight:900;text-align:center;margin:0;color:var(--p)}.mu{color:var(--mu);font-weight:700;text-align:center}
 .hide{display:none!important}
-.strip{display:grid;gap:4px;margin:6px 0 4px;background:#ffffffb0;border:1.5px solid var(--bd);border-radius:16px;padding:8px}
-.strip button{min-width:0;height:32px;padding:0;border-radius:9px;font:800 15px Cairo;background:#fff;color:var(--mu);border:2px solid var(--bd);line-height:1}
+.strip{display:grid;gap:5px;margin:8px 0 4px;justify-content:center}
+.strip button{min-width:0;height:auto;aspect-ratio:1;padding:0;border-radius:9px;font:800 15px Cairo;background:#fff;color:var(--mu);border:2px solid var(--bd);line-height:1}
 .strip button.ok{background:var(--okb);border-color:#8fd3aa;color:var(--ok)}
 .strip button.no{background:var(--nob);border-color:#f0a59c;color:var(--no)}
 .strip button.cur{background:linear-gradient(135deg,var(--p),var(--pk));border-color:transparent;color:#fff;transform:scale(1.12);box-shadow:0 3px 10px #6a3fc855}
@@ -64,7 +64,7 @@ function show(){const q=round[i];$("chn").textContent=CH[q.ch];$("cnt").textCont
  $("qn").textContent=AR(q.n);$("qs").innerHTML=M(q.s);const f=$("qf");if(q.f){f.src="bankf/fig-"+q.f+".png";f.classList.remove("hide")}else f.classList.add("hide");
  $("ht").classList.add("hide");$("ht").innerHTML="💡 "+M(q.l[0]);
  const a=ans[q.n];$("ops").innerHTML=q.o.map((o,k)=>`<button class="opt${a!=null?(k==q.a?" ok":k==a?" no":""):""}" data-k="${k}" ${a!=null?"disabled":""}><b>${L[k]}</b><span>${M(o)}</span></button>`).join("");
- $("strip").style.gridTemplateColumns="repeat("+Math.min(round.length,innerWidth<700?10:20)+",1fr)";$("strip").innerHTML=round.map((x,j)=>{const v=ans[x.n];return `<button data-j="${j}" class="${j==i?"cur":v==null?"":v==x.a?"ok":"no"}">${AR(x.n)}</button>`}).join("");
+ $("strip").style.gridTemplateColumns="repeat("+Math.min(round.length,innerWidth<700?10:20)+",minmax(0,36px))";$("strip").innerHTML=round.map((x,j)=>{const v=ans[x.n];return `<button data-j="${j}" class="${j==i?"cur":v==null?"":v==x.a?"ok":"no"}">${AR(x.n)}</button>`}).join("");
  fbk();sv();$("pv").disabled=i==0;$("nx").textContent=i==round.length-1?"إنهاء الجولة ✔":"التالي"}
 function fbk(){const q=round[i],a=ans[q.n];if(a==null){$("fb").innerHTML="";return}
  const ok=a==q.a;$("fb").innerHTML=`<div class="fb ${ok?"ok":"no"}">${ok?"✔ أحسنتِ! إجابة صحيحة":"✘ الإجابة الصحيحة: ("+L[q.a]+")"}</div>
