@@ -25,7 +25,7 @@ button.sec{background:var(--p2);color:var(--p)}button:disabled{opacity:.45;curso
 .row{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}.nav{display:flex;gap:10px;margin-top:14px}.nav>*{flex:1}
 .big{font-size:54px;font-weight:900;text-align:center;margin:0;color:var(--p)}.mu{color:var(--mu);font-weight:700;text-align:center}
 .hide{display:none!important}
-.strip{display:grid;gap:4px;margin:4px 0 10px}
+.strip{display:grid;gap:4px;margin:6px 0 4px;background:#ffffffb0;border:1.5px solid var(--bd);border-radius:16px;padding:8px}
 .strip button{min-width:0;height:32px;padding:0;border-radius:9px;font:800 15px Cairo;background:#fff;color:var(--mu);border:2px solid var(--bd);line-height:1}
 .strip button.ok{background:var(--okb);border-color:#8fd3aa;color:var(--ok)}
 .strip button.no{background:var(--nob);border-color:#f0a59c;color:var(--no)}
@@ -36,7 +36,7 @@ button.sec{background:var(--p2);color:var(--p)}button:disabled{opacity:.45;curso
 <div class="chips" style="margin-top:10px"><button id="shf">🔀 ترتيب عشوائي للأسئلة</button></div>
 <div style="text-align:center;margin-top:16px"><button id="res" class="hide" style="min-width:220px;font-size:20px;background:linear-gradient(135deg,#1f9d6e,#0f7a55);margin:0 4px 8px">▶ أكملي من حيث توقفتِ</button><button id="go" style="min-width:220px;font-size:20px;margin:0 4px 8px">ابدئي التدريب ✏️</button></div>
 <p class="mu" id="best" style="margin:10px 0 0"></p></div>
-<div id="quiz" class="hide"><div class="card"><div class="row"><span class="tag" id="chn"></span><b id="cnt"></b></div><div class="bar"><i id="pb"></i></div><div class="strip noprint" id="strip"></div>
+<div id="quiz" class="hide"><div class="strip noprint" id="strip"></div><div class="card"><div class="row"><span class="tag" id="chn"></span><b id="cnt"></b></div><div class="bar"><i id="pb"></i></div>
 <div class="stem"><span class="qn" id="qn"></span><span id="qs"></span></div><img class="fig hide" id="qf" alt="شكل السؤال"><div id="ops"></div>
 <div class="row noprint" style="margin-top:6px"><button class="sec" id="hb" style="font-size:15px;padding:6px 14px">💡 تلميح</button><span></span></div><div class="hint hide" id="ht"></div>
 <div id="fb"></div><div class="nav"><button class="sec" id="pv">السابق</button><button id="nx">التالي</button></div></div></div>
