@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نبض التعلّم — قارئ النص لتسجيل الصوت</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800&display=swap" rel="stylesheet">
+<style>body{margin:0;font-family:Cairo,Tahoma,sans-serif;background:#1f1340;color:#fff}
+.w{max-width:1000px;margin:0 auto;padding:14px}
+video{width:100%;border-radius:14px;background:#000}
+#now{margin:12px 0;min-height:120px;background:#fff;color:#3d2a6b;border-radius:16px;padding:16px 20px;font-size:28px;font-weight:800;line-height:1.7;text-align:center}
+#nx{color:#c9b8f0;font-size:18px;text-align:center;min-height:30px}
+button{font:inherit;font-size:20px;font-weight:800;border:0;border-radius:12px;padding:10px 22px;background:#C2287A;color:#fff;margin:4px}
+.tip{font-size:15px;opacity:.85;line-height:1.8;text-align:center}
+</style></head><body><div class="w">
+<video id="v" src="nabd/nabd-video.mp4" playsinline muted></video>
+<div id="now">اضغطي «ابدئي»، وبعد العدّ ٣–٢–١ اقرئي النص الذي يظهر هنا</div>
+<div id="nx"></div>
+<div style="text-align:center"><button id="go">▶ ابدئي</button><button id="rs" style="background:#5B2FB0">⟲ من البداية</button></div>
+<p class="tip">سجّلي بتطبيق «المذكرات الصوتية» في الجوال في مكان هادئ، والجوال قريب منكِ. الفيديو هنا صامت حتى لا يدخل صوت الموسيقى في تسجيلك.</p>
+</div><script>
+const L=[[0,"«نبض التعلّم»… قياسٌ إلكتروني لحظي، وعلاجٌ موجَّه ذكي، في درس إثبات تطابق المثلثات."],
+[7,"في آخر كل درس، تحلّ كل طالبة اختبارًا إلكترونيًا قصيرًا على جهازها، بترتيبٍ مختلف للأسئلة والخيارات."],
+[14.5,"ولكل سؤال تلميح، يوجّه تفكيرها دون أن يعطيها الإجابة."],
+[16.5,"وإذا أخطأت، تُصحَّح إجابتها فورًا…"],
+[18.5,"وتظهر لها معلومةٌ علاجية وسؤالٌ علاجي، تطبّق به ما تعلّمته في الحال."],
+[23,"وفي اللحظة نفسها، كلما سلّمت طالبة، يظهر عمودها على السبورة في لوحة النتائج الحيّة، دون أسماءٍ محرجة."],
+[36,"تكشف اللوحة نسبة الإتقان لكل سؤال، فأعرف فورًا السؤال الأكثر إخفاقًا…"],
+[42.5,"أعرضه مكبّرًا على السبورة، نناقشه معًا، ثم نعرض الحل والتبرير، فيُصحَّح المفهوم في الحصة نفسها."],
+[49,"وفي اختبار الفصل الورقي، أصحّح الأوراق وأحلّل نتائج كل طالبة حسب المهارات."],
+[54,"ثم تفتح الطالبة «مساحة الرياضيات»، وتكتب رقم هويتها، ليفتح لها تقريرها الخاص بها وحدها."],
+[61,"ترى تحليل مهاراتها، وبجوار كل مهارة زرُّ خطتها: علاجيةٌ للضعيفة، وإثرائيةٌ للمتقنة."],
+[67,"وترى ورقة اختبارها مصحّحة…"],
+[71,"وطريقة حلّ كل سؤال أخطأت فيه، خطوةً بخطوة."],
+[76,"ثم تنفّذ خطتها حتى الإتقان، فيتحوّل زرّها إلى الأخضر."],
+[80,"وتحصل على شهادتها، ويحصل وليّ أمرها على شهادة شكر."],
+[85,"وكانت النتيجة: ارتفع متوسط الطالبات من سبعةٍ وأربعين ونصف بالمئة، إلى واحدٍ وسبعين بالمئة… قِس، اعرض، عالِج، وأعِد القياس."]];
+const v=document.getElementById("v"),now=document.getElementById("now"),nx=document.getElementById("nx");
+function upd(){const t=v.currentTime;let i=-1;L.forEach((l,k)=>{if(t>=l[0])i=k});if(i>=0){now.textContent=L[i][1];nx.textContent=L[i+1]?"التالي: "+L[i+1][1].slice(0,60)+"…":"✓ انتهى النص"}}
+v.ontimeupdate=upd;
+document.getElementById("go").onclick=async()=>{for(const n of ["٣","٢","١"]){now.textContent=n;await new Promise(r=>setTimeout(r,1000))}v.play();upd()};
+document.getElementById("rs").onclick=()=>{v.pause();v.currentTime=0;now.textContent="اضغطي «ابدئي» عندما تكونين جاهزة";nx.textContent=""};
+</script></body></html>
